@@ -875,7 +875,8 @@ class Overlay {
     
 
     this.finishButton.addEventListener('click',async (e)=>{
-
+      
+      
 
       let permition = this.addClass()
       // this.addClass();
@@ -1218,6 +1219,7 @@ class Overlay {
               sizes: baseVariant?.sizes
                 ? baseVariant.sizes.map(s => ({
                     ...s,
+                    stock_id: '',
                     stock: 0
                   }))
                 : []
@@ -1230,6 +1232,22 @@ class Overlay {
             object = createVariant(color);
           }else{
             const base = this.variants[0];
+            console.log(base,base.sizes.length);
+
+            const firstSizeOnly = {
+              ...base,
+              sizes: base.sizes.length
+                ? [
+                    {
+                      ...base.sizes[0],
+                      stock: null // or '' if you prefer empty string
+                    }
+                  ]
+                : []
+            };
+
+
+            
             object = createVariant(color, base.sizes.length > 0 || base.images?.length ? base : null);
           }
           this.imageURLPlaceholder.push(createImageUrlPlaceholder());
@@ -1444,6 +1462,7 @@ class Overlay {
     this.populateOverlay();
 
   }
+
 
   async openOverlayData(productOverlay,overlay,dataPromise){
     console.log(this.sliderData,this.catalogData);

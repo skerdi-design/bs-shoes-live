@@ -2375,18 +2375,29 @@ async function prepareUpdateImages(client, variantId, images, filesMap) {
 }
 
 async function saveStocks(client, variantId, sizes) {
+  
 
   for (const size of sizes) {
 
     if (size.stock_id) {
-      await client.query(`
+      const query = `
         UPDATE stocks
         SET stock=$1
         WHERE id=$2
-      `, [
-        size.stock,
-        size.stock_id
-      ]);
+      `;
+
+      // console.log('[DEBUG UPDATE TARGET]', {
+      //   stock_id: size.stock_id,
+      //   stock: size.stock
+      // });
+
+      const params = [size.stock, size.stock_id];
+
+      // console.log('[saveStocks] Running UPDATE query', { query, params });
+      const result = await client.query(query, params);
+      // console.log('[saveStocks] UPDATE success', {
+      //   rowCount: result.rowCount
+      // });
 
     } else {
       await client.query(`
@@ -2420,6 +2431,8 @@ async function updateCloudinary(file) {
     streamifier.createReadStream(file.buffer).pipe(stream);
   })
 }
+
+
 
 
 
