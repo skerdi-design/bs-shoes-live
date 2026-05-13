@@ -1,0 +1,205 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+
+.d-topmenu{
+  // border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  background-color: $main-white-color;
+  border-radius: 8px;
+  position: relative;
+
+  &:hover{
+    background-color: $main-grey-color;
+  }
+
+  .text{
+    color: $main-dark-color;
+    font-size: toRem(14);
+  }
+  .icon{
+    width: 16px;
+    height: 16px;
+    path{
+      fill: $main-dark-color;
+    }
+  }
+}
+
+
+
+
+
+
+.d-dropmenu-filter{
+  position: absolute;
+  border: 1px solid rgb(235, 235, 235);
+  border-radius: 4px;
+  width: 250px;
+  background: $main-white-color;
+  top: 100%;
+  left: 0;
+  transform: translateY(4px) scale(0.9);
+  transform-origin: left top;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0.5rem;
+  z-index: 2;
+
+
+  &.open{
+    transform: translateY(4px) scale(1);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &__category{
+    background-color: $main-white-color;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem 0.6rem;
+
+    &:hover{
+      background-color: $main-grey-color;
+    }
+
+  }
+  &__text{
+    color: $main-dark-color;
+    font-size: toRem(16);
+  }
+}
+
+
+
+
+.d-dropmenu{
+  background-color: $main-white-color;
+  z-index: 2;
+  position: absolute;
+  border: 1px solid rgb(235, 235, 235);
+  border-radius: 4px;
+  width: 250px;
+  background: $main-white-color;
+  top: 100%;
+  left: 0;
+  transition: 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0.5rem;
+
+  transform: translateY(4px) scale(0.9);
+  transform-origin: left top;
+  opacity: 0;
+  pointer-events: none;
+
+  &.open{
+    transform: translateY(4px) scale(1);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &__remove{
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    color: $main-red-color;
+    font-size: toRem(14);
+    padding: 0.2rem 0.4rem;
+    cursor: pointer;
+  }
+  &__filter-name{
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  &__name{
+    font-size: toRem(12);
+    color: $main-dark-color;
+    pointer-events: none;
+  }
+
+
+
+
+  &__filter-search{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    position: relative;
+
+  }
+  &__input{
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    color: $main-dark-color;
+    font-size: toRem(15);
+    outline: none;
+    border: none;
+    background-color: $main-grey-color;
+  }
+  &__input:focus ~ .label{
+    opacity: 0;
+  }
+  &__input:not(:placeholder-shown) ~ &__label{
+    opacity: 0;
+  }
+  &__label{
+    position: absolute;
+    left: 0.8rem;
+    color: $main-dark-color-alpha;
+    opacity: 0.5;
+    font-size: toRem(15);
+    pointer-events: none;
+  }
+
+
+
+
+  &__filter-categories{
+    margin-top: 0.2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-height: 156px;
+    overflow-y: auto;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__category{
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem 0.6rem;
+    background-color: $main-white-color;
+    &.hide{
+      display: none;
+    }
+
+    &:hover{
+      background-color: $main-grey-color;
+    }
+
+  }
+  &__text{
+    pointer-events: none;
+    color: $main-dark-color-alpha;
+    font-size: toRem(14);
+  }
+}

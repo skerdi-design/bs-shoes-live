@@ -1,0 +1,32 @@
+{
+  "name": "bs-shoes",
+  "version": "1.0.0",
+  "description": "Official website",
+  "license": "ISC",
+  "author": "Skerdi Causholli",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [],
+  "scripts": {
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "scss": "sass --watch  public/scss/main.scss public/css/style.css"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "client-sessions": "^0.8.0",
+    "cloudinary": "^2.9.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "pg": "^8.20.0",
+    "resend": "^6.12.3",
+    "streamifier": "^0.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "sass": "^1.98.0"
+  }
+}

@@ -1,0 +1,334 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+
+.card{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+
+  &__image-parent{
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+
+
+  &:hover &__image-child{
+    .image{
+      transform: scale(1.06);
+    }
+  }
+  &:hover &__wishlist{
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  &:hover &__status{
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  &:hover &__cart-button{
+    transform: translate(-50%,0%);
+    opacity: 1;
+  }
+
+  &__image-child{
+    width: 100%;
+    aspect-ratio: 1/1.13;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    .image{
+      width: 100%;
+      position: absolute;
+      transition: 0.4s;
+    }
+  }
+  
+
+
+
+
+
+  &__wishlist{
+    background-color: $main-white-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    height: 34px;
+    width: 34px;
+    border-radius: 4px;
+    transition:transform 0.35s cubic-bezier(0.86,0,0.07,1),opacity 0.35s cubic-bezier(0.86,0,0.07,1), 
+    background-color 0.15s ease-in-out,;
+    transform: translateX(50%);
+    opacity: 0;
+
+    @include bp-max(phone){
+      height: 30px;
+      width: 30px;
+      transform: translateX(0%);
+      opacity: 1;
+      right: 8px;
+      top: 8px;
+    }
+
+    .icon{
+      width: 65%;
+      height: 65%;
+      pointer-events: none;
+      path{
+        fill: $main-red-color;
+        transition: 0.15s ease-in-out;
+      }
+    }
+
+    &:hover{
+      background-color: $main-red-color;
+      .icon{
+        path{
+          fill: $main-white-color;
+        }
+      }
+    }
+
+    &.clicked{
+      background-color: $main-red-color;
+      .icon{
+        path{
+          fill: $main-white-color;
+        }
+      }
+    }
+  }
+
+
+
+
+
+
+
+
+
+  &__status{
+    background-color: $main-white-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    height: 34px;
+    border-radius: 4px;
+    transition: 0.35s cubic-bezier(0.86,0,0.07,1);
+    transform: translateX(-50%);
+    opacity: 0;
+
+    @include bp-max(phone){
+      height: 30px;
+      transform: translateX(0%);
+      opacity: 1;
+      left: 8px;
+      top: 8px;
+    }
+
+    &.new{
+      .text-new{
+        display: block;
+      }
+      width: 68px;
+      @include bp-max(phone){
+        width: 60px;
+      }
+    }
+    &.sale{
+      .text-sale{
+        display: block;
+      }
+      width: 76px;
+      @include bp-max(phone){
+        width: 62px;
+      }
+    }
+    &.stock{
+      .text-stock{
+        display: block;
+      }
+      width: 76px;
+      background-color: $main-red-color;
+      @include bp-max(phone){
+        width: 62px;
+      }
+    }
+
+
+    .text-new{
+      color: $main-dark-color;
+      font-size: toRem(14);
+      display: none;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+    .text-sale{
+      color: $main-red-color;
+      font-size: toRem(14);
+      display: none;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+    .text-stock{
+      color: $main-white-color;
+      font-size: toRem(14);
+      display: none;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+  }
+
+
+
+
+
+
+
+  &__cart-button{
+    background-color: $main-white-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 65%;
+    border-radius: 2px;
+    transition: transform 0.35s cubic-bezier(0.86,0,0.07,1),opacity 0.35s cubic-bezier(0.86,0,0.07,1),
+    background-color 0.15s ease-in-out;
+    padding: 0.7rem 0;
+    transform: translate(-50%,100%);
+    opacity: 0;
+
+    @include bp-max(phone){
+      display: none;
+    }
+
+    .text{
+      color: $main-dark-color;
+      font-size: toRem(13);
+      transition: 0.15s ease-in-out;
+    }
+
+    &:hover{
+      background-color: $main-red-color;
+      .text{
+        color: $main-white-color;
+      }
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+  &__info-parent{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 4px;
+    padding-top: 8px;
+    // border: 1px solid black;
+  }
+  &__name-wraper{
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    .name{
+      font-size: toRem(14.5);
+      font-weight: 600;
+      color: $main-dark-color;
+      text-align: left;
+      width: 60%;
+      @include bp-max(phone){
+        font-size: toRem(13.5);
+      }
+    }
+    .price{
+      font-size: toRem(15);
+      color: $main-dark-color;
+      text-align: right;
+      @include bp-max(phone){
+        font-size: toRem(14);
+      }
+    }
+  }
+  &__color-wraper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .type{
+      font-size: toRem(14);
+      color: $main-red-color;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+    .discount{
+      font-size: toRem(14);
+      color: $main-red-color;
+      text-decoration: line-through;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+    .colors{
+      margin-right: 1px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .color{
+      width: 14px;
+      aspect-ratio: 1/1;
+      border-radius: 2px;
+      @include bp-max(phone){
+        width: 12px;
+      }
+    }
+    .color:nth-child(1){
+      outline: 1px solid $main-dark-color;
+      background-color: $main-dark-color;
+    }
+    .color:nth-child(2){
+      outline: 1px solid $main-red-color;
+      background-color: $main-red-color;
+    }
+    .color:nth-child(3){
+      outline: 1px solid $main-dark-color;
+      background-color: $main-white-color;
+    }
+  }
+}

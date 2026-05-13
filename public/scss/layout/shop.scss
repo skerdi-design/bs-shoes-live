@@ -1,0 +1,470 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.overlay__filter-sort.open{
+  transform: translateX(0%);
+  pointer-events: all;
+  opacity: 1;
+}
+.overlay__filter-sort{
+  z-index: 3;
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  background: $main-white-color;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1rem;
+  transform: translateX(100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.5s cubic-bezier(0.23,1,0.32,1);
+
+  @include bp-max(phone){
+    display: flex;
+  }
+
+  &__container{
+    width: 100%;
+    height: 100%;
+    // border: 1px solid black;
+  }
+
+  &__title-wraper{
+    // border: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .text{
+      font-size: toRem(16);
+      color: $main-red-color;
+    }
+  }
+}
+
+.sort-filter{
+  // border: 1px solid black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    // border: 1px solid black;
+  }
+  &__button-wraper{
+    // border: 1px solid black;
+    display: flex;
+    align-items: center;
+    visibility: hidden;
+
+    @include bp-max(phone){
+      visibility: visible;
+    }
+
+    .text{
+      font-size: toRem(16);
+      font-weight: 600;
+      color: $main-dark-color;
+    }
+    .icon{
+      width: 24px;
+      height: 24px;
+      path{
+        fill: $main-dark-color;
+      }
+    }
+  }
+  &__products-wraper{
+    // border: 1px solid black;
+    display: flex;
+
+    .text{
+      font-size: toRem(14);
+      font-weight: 500;
+      color: $main-dark-color-alpha;
+    }
+  }
+}
+
+
+.sort{
+  width: 100%;
+  // border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -16px;
+
+  @include bp-max(phone){
+    display: none;
+  }
+
+  &__container{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3vw 0rem 3vw;
+    }
+  }
+  &__parent{
+    // border: 1px solid black;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+  }
+  &__dropdown-container{
+    // border: 1px solid black;
+    width: 300px;
+    min-height: 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}
+
+
+
+.filter-msg{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  display: none;
+
+  @include bp-max(phone){
+    display: flex;
+  }
+
+  &__container{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0rem 2rem 0rem 2rem;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3vw 0rem 3vw;
+    }
+  }
+
+  &__parent{
+    padding: 0.2rem 0.1rem 0.2rem 0.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  & .js-clearMsg-button{
+    padding: 0.2rem 0.1rem 0.2rem 0.1rem;
+    display: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+
+    &.open{
+      display: flex;
+    }
+  }
+
+  &__child.clear{
+    background-color: $main-grey-color;
+    font-size: toRem(14);
+
+    .text{
+      color: $main-dark-color;
+    }
+  }
+  &__child{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.2rem;
+    background-color: $main-lightred-color;
+
+    .text{
+      font-size: toRem(13);
+      color: $main-red-color;
+      padding: 0.1rem;
+    }
+    .remove{
+      font-size: toRem(16);
+      color: $main-red-color;
+      border: none;
+      // border: 1px solid black;
+      background: none;
+      padding: 0.1rem 0.4rem;
+      cursor: pointer;
+    }
+  }
+}
+
+
+//========================================================= shop =========================================================
+
+.shop{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  // border: 1px solid black;
+
+  &__container{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3vw 0rem 3vw;
+    }
+  }
+
+  &__parent.loading{
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    // border: 1px solid black;
+    align-items: flex-start;
+    transition: 0.4s cubic-bezier(0.22,0.61,0.36,1) 0.2s;
+    opacity: 1;
+    transform: translateY(0px);
+    position: relative;
+    padding-bottom: 7rem;
+    @include bp-max(phone){
+      padding-bottom: 5rem;
+    }
+  }
+
+  &__filters-wraper{
+    // border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    width: 350px;
+    position: sticky;
+    top: 80px;
+    padding: 1rem;
+
+    @include bp-max(phone){
+      display: none;
+    }
+
+  }
+
+
+  
+
+
+
+
+
+
+
+
+  &__products-wraper{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(211px,1fr));
+    gap: 12px;
+    justify-content: start;
+    padding: 12px;
+
+    @include bp-max(md){
+      grid-template-columns: repeat(3, minmax(211px,1fr));
+    }
+    @include bp-max(phone){
+      grid-template-columns: repeat(2, minmax(140px,1fr));
+      padding: 4px;
+    }
+    @include bp-max(xsm){
+      grid-template-columns: repeat(2, minmax(140px,1fr));
+      gap: 6px;
+      padding: 0px;
+    }
+  }
+
+  &__card{
+    user-select: none;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  &__pagination-wraper{
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__buttons-wraper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    @include bp-max(phone){
+      gap: 4px;
+    }
+
+    .icon{
+      width: 20px;
+      height: 20px;
+      path{
+        fill: $main-white-color;
+      }
+      @include bp-max(phone){
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .button{
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      @include bp-max(phone){
+        width: 38px;
+        height: 38px;
+      }
+
+      .text{
+        color: $main-dark-color;
+        font-size: toRem(16);
+        @include bp-max(phone){
+          font-size: toRem(14);
+        }
+      }
+    }
+
+    .button:hover{
+      background-color: $main-grey-color;
+    }
+    .button.selected{
+      background-color: $main-red-color;
+      .text{
+        color: $main-white-color;
+      }
+    }
+    .button.none{
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  }
+}
+
+
+
+//========================================================= wishlist =========================================================
+
+.wishlist{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  // border: 1px solid black;
+
+  &__container{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3vw 0rem 3vw;
+    }
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    // border: 1px solid black;
+    align-items: flex-start;
+    transition: 0.4s cubic-bezier(0.22,0.61,0.36,1) 0.2s;
+    opacity: 1;
+    transform: translateY(0px);
+    position: relative;
+    padding-bottom: 7rem;
+    @include bp-max(phone){
+      padding-bottom: 5rem;
+    }
+  }
+
+  &__products-wraper{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px,1fr));
+    gap: 12px;
+    justify-content: center;
+    padding: 12px;
+    // border: 1px solid black;
+
+    @include bp-max(md){
+      grid-template-columns: repeat(4, minmax(150px,1fr));
+    }
+    @include bp-max(phone){
+      grid-template-columns: repeat(2, minmax(130px,1fr));
+      padding: 4px;
+    }
+    @include bp-max(xsm){
+      grid-template-columns: repeat(2, minmax(140px,1fr));
+      gap: 6px;
+      padding: 0px;
+    }
+  }
+
+  .wishlist__card{
+    user-select: none;
+    cursor: pointer;
+    margin-top: 16px;
+    border: 1px solid black;
+  }
+
+}

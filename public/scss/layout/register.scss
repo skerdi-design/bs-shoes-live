@@ -1,0 +1,123 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.register{
+  // border: 1px solid black;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &__container{
+    // border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 370px;
+    gap: 20px;
+    align-items:  center;
+    padding: 1rem;
+  }
+
+  h1{
+    font-size: toRem(30);
+    color: $main-dark-color;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  &__input-parent{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+
+    input:focus{
+      border: 1px solid $main-dark-color-alpha;
+    }
+    input:focus ~ label{
+      opacity: 0;
+    }
+    input:not(:placeholder-shown) ~ label{
+      opacity: 0;
+    }
+  
+    &.wrong{
+      input{
+        border: 1px solid $main-red-color;
+      }
+      .wrong-msg{
+        opacity: 1;
+      }
+      .icon{
+        opacity: 1;
+      }
+    }
+
+    label{
+      position: absolute;
+      font-size: toRem(16);
+      color: $main-dark-color-alpha;
+      padding: 0.9rem;
+      pointer-events: none;
+      transition: 0.1s ease-in-out;
+    }
+    input{
+      border-radius: 2px;
+      background-color: $main-grey-color;
+      border: 1px solid $main-grey-color;
+      width: 100%;
+      font-size: toRem(16);
+      color: $main-dark-color;
+      padding: 0.9rem;
+      outline: none;
+      transition: 0.1s ease-in-out;
+    }
+    .icon{
+      position: absolute;
+      right: 2rem;
+      @include bp-max(phone){
+        right: 1rem;
+      }
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      transition: 0.1s ease-in-out;
+      path{
+        fill: $main-red-color;
+        transition: 0.1s ease-in-out;
+      }
+    }
+    .wrong-msg{
+      position: absolute;
+      font-size: toRem(13);
+      color: $main-red-color;
+      bottom: 0;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &__button{
+    margin-top: 24px;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $main-red-color;
+    transition: 0.1s ease-in-out;
+    padding: 1rem;
+    border: 1px solid $main-red-color;
+
+    span{
+      color: $main-white-color;
+      font-size: toRem(16);
+    }
+
+  }
+}

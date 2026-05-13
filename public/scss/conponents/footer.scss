@@ -1,0 +1,181 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.footer{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: $main-red-color;
+  margin-top: 6rem;
+  padding: 6rem 0rem 6rem 0rem;
+  @include bp-max(phone){
+    margin-top: 4rem;
+    padding: 4rem 0rem 4rem 0rem;
+  }
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+    padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    border: 2px solid $main-white-color;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 1rem;
+
+    @include bp-max(phone){
+      flex-direction: column;
+    }
+
+  }
+  &__left-wraper{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5rem 3rem;
+    gap: 40px;
+    @include bp-max(phone){
+      align-items: center;
+      gap: 32px;
+      padding: 2.5rem;
+    }
+
+    .logo{
+      color: $main-white-color;
+      font-weight: 600;
+      font-size: toRem(40);
+      line-height: 28px;
+      @include bp-max(phone){
+        font-size: toRem(36);
+      }
+    }
+    .text{
+      color: $main-white-color;
+      font-size: toRem(15);
+      max-width: 400px;
+      line-height: 29px;
+      @include bp-max(phone){
+        width: 100%;
+        text-align: center;
+        line-height: 22px;
+        font-size: toRem(13);
+      }
+    }
+    .button{
+      background-color: $main-white-color;
+      outline: 1px solid $main-white-color;
+      border: none;
+      padding: 1rem 3rem;
+      cursor: pointer;
+      transition: 0.4s cubic-bezier(0.86,0,0.07,1);
+      @include bp-max(phone){
+        padding: 1rem 2.5rem;
+      }
+
+      span{
+        color: $main-red-color;
+        font-size: toRem(14);
+        transition: 0.4s cubic-bezier(0.86,0,0.07,1);
+      }
+      @include bp-max(phone){
+        width: 100%;
+      }
+    }
+    .button:hover{
+      background-color: $main-red-color;
+      span{
+        color: $main-white-color;
+      }
+    }
+  }
+
+
+  &__right-wraper{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    padding: 1rem;
+    gap: (8px);
+
+    @include bp-max(phone){
+      justify-content: center;
+    }
+
+  }
+  &__wraper{
+    display: flex;
+    flex-direction: column;
+    gap: (20px);
+  }
+  &__header{
+    color: $main-white-color;
+    font-size: toRem(24);
+    font-weight: 600;
+    @include bp-max(phone){
+      font-size: toRem(18);
+    }
+  }
+  &__text{
+    font-size: toRem(16);
+    color: $main-white-color;
+    font-weight: 300;
+    @include bp-max(phone){
+      font-size: toRem(14);
+    }
+  }
+  &__child:last-child{
+    justify-content: space-between;
+  }
+  &__child{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: (4px);
+
+    .text{
+      font-size: toRem(16);
+      color: $main-white-color;
+      font-weight: 300;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+
+    .icon{
+      width: 24px;
+      height: 24px;
+      path{
+        fill: $main-white-color;
+      }
+      @include bp-max(phone){
+        width: 20px;
+        height: 20px;
+      }
+    }
+    .icon-social{
+      width: 24px;
+      height: 24px;
+      path{
+        stroke: $main-white-color;
+        stroke-width: 3;
+      }
+      @include bp-max(phone){
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+
+}

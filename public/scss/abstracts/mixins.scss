@@ -1,0 +1,31 @@
+@use "sass:map";
+
+$breaking-points: (
+  xsm: 375px,
+  sm: 425px,
+  phone:767px,
+  md: 1025px,
+  xmd: 1100px,
+  lg: 1440px,
+);
+
+@mixin bp-max($size){
+
+  @if map.has-key($map: $breaking-points, $key: $size) {
+    @media (max-width: map.get($breaking-points,$size)) {
+      //smaller then the px
+      @content;
+    }
+  };
+
+};
+
+@mixin bp-min($size){
+
+  @if map.has-key($map: $breaking-points, $key: $size) {
+    @media (min-width: map.get($breaking-points,$size)) {
+      //larger then the px
+      @content;
+    }
+  };
+};

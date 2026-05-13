@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="cart-overlay" id="overlay-option"> <!--open-->
+    <div class="cart-overlay__title">
+      <div class="cart-overlay__title-wraper">
+        <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M11.0507 3.97376C12.2054 2.82389 13.7705 2.18117 15.4 2.18755C18.7846 2.18862 21.5279 4.93267 21.5279 8.31747V9.25497H19.6529V8.31747C19.6529 5.96754 17.7479 4.06255 15.398 4.06255H15.394V4.06254C14.2624 4.05774 13.1756 4.50391 12.3737 5.30238C11.5718 6.10086 11.1211 7.18585 11.1211 8.31746L11.1211 9.25496L9.2461 9.25498L9.24609 8.31748C9.24608 6.68721 9.89547 5.12409 11.0507 3.97376Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.9707 12.791H19.9007V14.666H17.9707V12.791Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9609 12.791H12.8909V14.666H10.9609V12.791Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.05469 27.8135L26.9473 27.8135L25.7228 7.64453L4.27925 7.64453L3.05469 27.8135ZM6.04386 9.51953L23.9581 9.51953L24.955 25.9385L5.04698 25.9385L6.04386 9.51953Z" fill="#3D3D3D"/>
+        </svg>
+        <div class="text">Cart</div>
+      </div>
+      <div id="remove-overlay-butt" class="cart-overlay__close-wraper js-remove-butt">
+        <svg class="icon close" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2871 9.23427L9.25576 23.2656L6.71289 20.7228L20.7443 6.69141L23.2871 9.23427Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2443 6.68555L23.285 20.7292L20.7419 23.2718L6.70117 9.22815L9.2443 6.68555Z" fill="white"/>
+        </svg>
+        <div class="text close">Close</div>
+      </div>
+    </div>
+    <div class="cart-overlay__items js-cart-parent">
+
+    </div>
+    <div class="cart-overlay__total">
+      <div class="line"></div>
+      <div class="cart-overlay__total__total">
+        <p class="total-text">Totali</p>
+        <p class="total-number js-total-amount">6.000.00Lek</p>
+      </div>
+      <p class="text">Taksat dhe shpenzimet e transportit llogariten në arkë</p>
+      <a href="/checkout" class="button"><span>Perfundo porosine</span></a>
+      <a href="/cart" class="lookCart">Shiko shporten</a>
+    </div>
+  </div>
+
+  <div class="menu-overlay js-menu-overlay" id="overlay-menu">
+
+    <div class="menu-overlay__title">
+      <div class="menu-overlay__title-wraper">
+        <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 22H27.7129V24H3.71289V22Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 14H27.7129V16H3.71289V14Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 6H27.7129V8H3.71289V6Z" fill="#3D3D3D"/>
+        </svg>
+        <div class="text">menu</div>
+      </div>
+      <div id="remove-menu-butt " class="menu-overlay__close-wraper js-remove-menu">
+        <svg class="icon close" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2871 9.23427L9.25576 23.2656L6.71289 20.7228L20.7443 6.69141L23.2871 9.23427Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2443 6.68555L23.285 20.7292L20.7419 23.2718L6.70117 9.22815L9.2443 6.68555Z" fill="white"/>
+        </svg>
+        <div class="text close">Close</div>
+      </div>
+    </div>
+
+    <div class="menu-overlay__options-wraper">
+      <a href="/shop?categorie=1" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Atlete</p>
+      </a>
+      <a href="/shop?categorie=2" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Kepuce</p>
+      </a>
+      <a href="/shop?categorie=3" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Cizme</p>
+      </a>
+      <a href="/shop?categorie=4" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Sandale</p>
+      </a>
+      <a href="/shop?categorie=5" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Kambale</p>
+      </a>
+      <a href="/shop?categorie=6" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Shapka</p>
+      </a>
+    </div>
+
+    <div class="menu-overlay__contact-wraper">
+      <div class="menu-overlay__option">
+        <div class="line"></div>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
+        </svg>
+        <p class="text">+355 69 555 5555</p>
+      </div>
+      <div class="menu-overlay__option">
+        <div class="line"></div>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6.16667 7.79688L12.0399 12.5695L17.9131 7.79688L18.8591 8.96099L12.0399 14.5023L5.2207 8.96099L6.16667 7.79688Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M1.25 2.25H22.75V21.75H1.25V2.25ZM2.75 3.75V20.25H21.25V3.75H2.75Z" fill="white"/>
+        </svg>
+        <p class="text">Bshoes@gmail.com</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    <div class="copyright__container">
+      <div class="copyright__content">
+        <p class="text js-coyright-text">@2025 BS SHoes. Te gjitha te drejtat e rezervuara</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="navBar">
+    <div class="navBar__container">
+
+
+      <div class="navBar--desktop loading">
+        <div class="navBar--desktop__parents-wraper">
+          <a href="/" class="navBar--desktop__logo-parent">
+            <h1 class="logo">Logo</h1>
+          </a>
+          <div class="navBar--desktop__options-parent">
+            <a href="/shop?categorie=1" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Atlete</p>
+                <div class="line"></div>
+              </div>
+            </a>
+            <a href="/shop?categorie=2" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Kepuce</p>
+                <div class="line"></div>
+              </div>
+            </a>
+            <a href="/shop?categorie=3" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Cizme</p>
+                <div class="line"></div>
+              </div>
+            </a>
+            <a href="/shop?categorie=4" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Sandale</p>
+                <div class="line"></div>
+              </div>
+            </a>
+            <a href="/shop?categorie=5" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Kambale</p>
+                <div class="line"></div>
+              </div>
+            </a>
+            <a href="/shop?categorie=6" class="navBar--desktop__options-child">
+              <div class="navBar--desktop__wraper">
+                <p class="text">Shapka</p>
+                <div class="line"></div>
+              </div>
+            </a>
+          </div>
+          <div class="navBar--desktop__links-parent">
+            <div id="navbar-cart-butt" class="navBar--desktop__links-child js-openCart-butt">
+              <div class="navBar--desktop__icon-wraper">
+                <div class="notification">
+                  <span class="number js-cart-number">0</span>
+                </div>
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.0507 3.97376C12.2054 2.82389 13.7705 2.18117 15.4 2.18755C18.7846 2.18862 21.5279 4.93267 21.5279 8.31747V9.25497H19.6529V8.31747C19.6529 5.96754 17.7479 4.06255 15.398 4.06255H15.394V4.06254C14.2624 4.05774 13.1756 4.50391 12.3737 5.30238C11.5718 6.10086 11.1211 7.18585 11.1211 8.31746L11.1211 9.25496L9.2461 9.25498L9.24609 8.31748C9.24608 6.68721 9.89547 5.12409 11.0507 3.97376Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.9707 12.791H19.9007V14.666H17.9707V12.791Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9609 12.791H12.8909V14.666H10.9609V12.791Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.05469 27.8135L26.9473 27.8135L25.7228 7.64453L4.27925 7.64453L3.05469 27.8135ZM6.04386 9.51953L23.9581 9.51953L24.955 25.9385L5.04698 25.9385L6.04386 9.51953Z" fill="#3D3D3D"/>
+                </svg>
+              </div>
+            </div>
+            <a href="/wishlist" class="navBar--desktop__links-child">
+              <div class="navBar--desktop__icon-wraper">
+                <div class="notification">
+                  <span class="number js-wishlist-number">0</span>
+                </div>
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#3D3D3D"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="navBar--mobile loading">
+        <div class="navBar--mobile__parent-wraper">
+          <div class="navBar--mobile__options-parent">
+            <div class="navBar--mobile__options-child js-menu-overlay-butt" id="menu-butt">
+              <div class="navBar--mobile__icon-wraper">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 22H27.7129V24H3.71289V22Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 14H27.7129V16H3.71289V14Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 6H27.7129V8H3.71289V6Z" fill="#3D3D3D"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <a href="/" class="navBar--mobile__logo-parent">
+            <div class="logo">Logo</div>
+          </a>
+          <div class="navBar--mobile__links-parent">
+            <div class="navBar--mobile__links-child js-openCart-butt">
+              <div class="navBar--mobile__icon-wraper">
+                <div class="notification">
+                  <span class="number js-cart-number-mobile">0</span>
+                </div>
+                <svg id="navbar-cart-butt-mobile" class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.0507 3.97376C12.2054 2.82389 13.7705 2.18117 15.4 2.18755C18.7846 2.18862 21.5279 4.93267 21.5279 8.31747V9.25497H19.6529V8.31747C19.6529 5.96754 17.7479 4.06255 15.398 4.06255H15.394V4.06254C14.2624 4.05774 13.1756 4.50391 12.3737 5.30238C11.5718 6.10086 11.1211 7.18585 11.1211 8.31746L11.1211 9.25496L9.2461 9.25498L9.24609 8.31748C9.24608 6.68721 9.89547 5.12409 11.0507 3.97376Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.9707 12.791H19.9007V14.666H17.9707V12.791Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9609 12.791H12.8909V14.666H10.9609V12.791Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.05469 27.8135L26.9473 27.8135L25.7228 7.64453L4.27925 7.64453L3.05469 27.8135ZM6.04386 9.51953L23.9581 9.51953L24.955 25.9385L5.04698 25.9385L6.04386 9.51953Z" fill="#3D3D3D"/>
+                </svg>
+              </div>
+            </div>
+            <a href="/" class="navBar--mobile__links-child">
+              <div class="navBar--mobile__icon-wraper">
+                <div class="notification">
+                  <span class="number js-wishlist-number-mobile">0</span>
+                </div>
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#3D3D3D"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <div class="description">
+    <div class="description__container">
+      <div class="description__parent">
+        <div class="description__breadcrumbs">
+          <p class="link"><a href="/">Home</a> <span>/</span> <a href="/shop">Shop</a> <span>/</span> <span class="js-product-link"></span></p>
+        </div>
+        <div class="description__title">
+          <h1 class="title">Produkti</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product__container">
+      <div class="product__parent">
+
+
+        <div class="product__image-container">
+          <div class="product__image-parent">
+            <div class="product__image-child">
+              <section id="img-slide" class="splide product__imgFade" aria-label="Splide Basic HTML Example">
+                <div class="splide__track product__imgFade__track">
+                  <ul class="splide__list">
+                    
+                    <li class="splide__slide product__imgFade__img-wraper">
+                      <img src="" class="js-image-link" alt="">
+                    </li>
+                    <li class="splide__slide product__imgFade__img-wraper">
+                      <img src="" class="js-image-link" alt="">
+                    </li>
+                    <li class="splide__slide product__imgFade__img-wraper">
+                      <img src="" class="js-image-link" alt="">
+                    </li>
+
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="product__info-container">
+
+          <div class="product__small-label">
+            <p class="text js-id-text"></p>
+          </div>
+          <div class="product__product-name">
+            <h1 class="head js-product-text"></h1>
+            <p class="stock js-totalstock-text"></p>
+          </div>
+          <div class="product__product-gender">
+            <p class="gender js-gender-text"></p>
+          </div>
+          <div class="product__product-price">
+            <p class="price js-price-text"></p>
+            <p class="discount js-priceoriginal-text"></p>
+          </div>
+          <div class="product__small-label">
+            <p class="sale js-discount-text"></p>
+          </div>
+          <div class="product__product-description">
+            <p class="text js-description-text"></p>
+            <p class="text js-material-text"><span>• Materiali:</span> Pershkrim i shkurter rreth produktit "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod</p>
+          </div>
+          <div class="product__line">
+            <div class="line"></div>
+          </div>
+          
+          <div class="product__type-selector">
+            <p class="name js-variant-text"></p>
+            <p class="stock js-variant-stock"></p>
+          </div>
+          
+          <div class="product__color-selector js-variants-parent">
+            <!-- <div class="child selected">
+              <img class="img" src="/image/slider1.png" alt="">
+            </div> -->
+          </div>
+          
+          <div class="product__type-selector">
+            <p class="name js-stock-text"></p>
+            <p class="stock js-stock-stock"></p>
+          </div>
+          
+          <div class="product__size-selector js-sizes-parent">
+            <!-- <div class="child selected">
+              <p class="text">38</p>
+            </div> -->
+          </div>
+
+          <div class="product__buttons-wraper">
+            <div class="product__amount js-amount-buttons">
+              <div class="butt js-remove-amount"><span>-</span></div>
+              <div class="amount-butt"><span class="js-amount-text">1</span></div>
+              <div class="butt js-add-amount"><span>+</span></div>
+            </div>
+            <button class="submit-butt js-submit-button">
+              <p class="text">Shto ne Shporte</p>
+              <!-- <div class="loader"></div> -->
+              <!------------------------------------------- loader ------------------------------------------->
+            </button>
+            <div class="wishlist-butt js-wishlist-button">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
+              </svg>
+              <div class="text">Wishlist</div>
+            </div>
+          </div>
+
+          <div class="product__shiping-info">
+            <p class="text">Free shiping</p>
+            <p class="id js-sku-text">Brand:BS Shoes Sku:T5616S</p>
+          </div>
+          <!-- <div class="product__section">
+            <div class="label">Id: prd_002</div>
+          </div>
+          <div class="product__section padding">
+            <div class="header">Run 84 Shoes</div>
+            <div class="text">(20) in stock</div>
+          </div>
+          <div class="product__section">
+            <div class="text">Atlete per meshkuj</div>
+          </div>
+          <div class="product__section price">
+            <div class="header">1300.00 Lek</div>
+            <div class="price">1500.00 Lek</div>
+          </div>
+          <div class="product__section padding">
+            <div class="text">10% Ulje</div>
+          </div>
+          <div class="product__section padding">
+            <div class="text">Pershkrim i shkurter rreth produktit "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod</div>
+          </div>
+
+          <div class="lineSeperator">
+            <div class="lineSeperator__line"></div>
+          </div>
+
+          <div class="product__section">
+            <div class="option">Modelet : Black</div>
+            <div class="text">(8) in stock</div>
+          </div>
+
+          <div class="product__options-wraper">
+
+            <div class="image-holder"></div>
+            <div class="image-holder"></div>
+
+          </div>
+
+          <div class="product__section">
+            <div class="option">Masat : 36</div>
+            <div class="text">(2) in stock</div>
+          </div>
+
+          <div class="product__options-wraper">
+
+            <div class="sizes-holder"></div>
+            <div class="sizes-holder"></div>
+
+          </div>
+
+          <div class="product__section">
+            <div class="label">Show size Guidelines</div>
+          </div> -->
+
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="lineSeperator">
+    <div class="lineSeperator__container">
+      <div class="lineSeperator__line"></div>
+    </div>
+  </div>
+
+  <div class="sectionHeader" id="slider-section">
+    <div class="sectionHeader__container">
+      <div class="sectionHeader__parent loading">
+        <div class="sectionHeader__child">
+          <h3 class="sectionHeader__header">Koleksioni</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider" id="slider">
+    <div class="slider__container">
+      <div class="slider__parent loading">
+        <section id="slider-slide" class="splide slider__child" aria-label="Splide Basic HTML Example">
+          <div class="splide__track slider__track">
+            <ul class="splide__list slider__list">
+              <li class="splide__slide slider__card">
+
+              </li>
+              <li class="splide__slide slider__card">
+            
+              </li>
+              <li class="splide__slide slider__card">
+             
+              </li>
+              <li class="splide__slide slider__card">
+               
+              </li>
+              <li class="splide__slide slider__card">
+              
+              </li>
+              <li class="splide__slide slider__card">
+            
+              </li>
+              <li class="splide__slide slider__card">
+              
+              </li>
+              <li class="splide__slide slider__card">
+               
+              </li>
+              <li class="splide__slide slider__card">
+             
+              </li>
+              <li class="splide__slide slider__card">
+               
+              </li>
+              <li class="splide__slide slider__card">
+              
+              </li>
+              <li class="splide__slide slider__card">
+              
+              </li>
+              <li class="splide__slide slider__card">
+               
+              </li>
+              <li class="splide__slide slider__card">
+              
+              </li>
+              
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer__container">
+      <div class="footer__parent">
+        <div class="footer__left-wraper">
+          <h2 class="logo">Logo</h2>
+          <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <button class="button"><span>Zbulo produktet</span></button>
+        </div>
+        <div class="footer__right-wraper">
+          <div class="footer__wraper">
+            <h4 class="footer__header">Kategorite:</h4>
+            <a href="/shop?categories=1" class="footer__text">Atlete</a>
+            <a href="/shop?categories=2" class="footer__text">Kepuce</a>
+            <a href="/shop?categories=3" class="footer__text">Cizme</a>
+            <a href="/shop?categories=4" class="footer__text">Sandale</a>
+            <a href="/shop?categories=5" class="footer__text">Kambale</a>
+            <a href="/shop?categories=6" class="footer__text">Shapka</a>
+          </div>
+          <div class="footer__wraper">
+            <h4 class="footer__header">Kontakt:</h4>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0007 1.76172L23.1244 11.2934L22.1483 12.4324L12.0007 3.73708L1.85297 12.4324L0.876953 11.2934L12.0007 1.76172Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.84375 9.41016V20.5011H19.1613V9.41016H20.6613V22.0011H3.34375V9.41016H4.84375Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.75 11.9551L12.75 16.8635L11.25 16.8635L11.25 11.9551L12.75 11.9551Z" fill="white"/>
+              </svg>
+              <p class="text">Rruga 5 maji Tirane</p>
+            </div>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+               <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
+              </svg>
+              <p class="text">+355 69 555 5555</p>
+            </div>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.16667 7.79688L12.0399 12.5695L17.9131 7.79688L18.8591 8.96099L12.0399 14.5023L5.2207 8.96099L6.16667 7.79688Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M1.25 2.25H22.75V21.75H1.25V2.25ZM2.75 3.75V20.25H21.25V3.75H2.75Z" fill="white"/>
+              </svg>
+              <p class="text">Bshoes@gmail.com</p>
+            </div>
+            <h4 class="footer__header">Rrjetet Sociale:</h4>
+            <div class="footer__child">
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35 13H35.02M14 4H34C39.5228 4 44 8.47715 44 14V34C44 39.5228 39.5228 44 34 44H14C8.47715 44 4 39.5228 4 34V14C4 8.47715 8.47715 4 14 4ZM32 22.74C32.2468 24.4045 31.9625 26.1044 31.1875 27.598C30.4125 29.0916 29.1863 30.3028 27.6833 31.0593C26.1802 31.8159 24.4769 32.0792 22.8156 31.8119C21.1543 31.5445 19.6195 30.7602 18.4297 29.5703C17.2398 28.3805 16.4555 26.8457 16.1881 25.1844C15.9208 23.5231 16.1841 21.8198 16.9407 20.3167C17.6972 18.8137 18.9084 17.5875 20.402 16.8125C21.8956 16.0375 23.5955 15.7532 25.26 16C26.9578 16.2518 28.5297 17.0429 29.7434 18.2566C30.9571 19.4703 31.7482 21.0422 32 22.74Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36 4H30C27.3478 4 24.8043 5.05357 22.9289 6.92893C21.0536 8.8043 20 11.3478 20 14V20H14V28H20V44H28V28H34L36 20H28V14C28 13.4696 28.2107 12.9609 28.5858 12.5858C28.9609 12.2107 29.4696 12 30 12H36V4Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M46 6.00058C44.0848 7.35153 41.9642 8.3848 39.72 9.06058C38.5155 7.6756 36.9147 6.69396 35.1341 6.24843C33.3535 5.8029 31.479 5.91497 29.7642 6.56949C28.0493 7.224 26.5769 8.38938 25.546 9.90801C24.515 11.4266 23.9754 13.2253 24 15.0606V17.0606C20.4853 17.1517 17.0025 16.3722 13.862 14.7915C10.7215 13.2107 8.02063 10.8779 6 8.00058C6 8.00058 -2 26.0006 16 34.0006C11.8811 36.7965 6.97431 38.1984 2 38.0006C20 48.0006 42 38.0006 42 15.0006C41.9982 14.4435 41.9446 13.8878 41.84 13.3406C43.8812 11.3276 45.3217 8.78601 46 6.00058Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="copyright__container">
+      <div class="copyright__content">
+        <p class="text">@2025 BS SHoes. Te gjitha te drejtat e rezervuara</p>
+        <p class="text">Te gjitha materialet dhe grafikate e ketij website jane te mdrojutra nga e drejta e autorit. Nuk lejohet kopjimi apo perdorimi i tyre, as pjeserisht, pa lejen perkatese</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/product"></script>
+</body>
+</html>

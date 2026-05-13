@@ -1,0 +1,43 @@
+// @font-face {
+//     font-family: 'tan-pearl';
+//     src: url('fonts/tan-pearl-webfont.woff2') format('woff2'),
+//          url('fonts/tan-pearl-webfont.ttf') format('ttf'),
+//          url('fonts/tan-pearl-webfont.woff') format('woff');
+// }
+// @font-face {
+//     font-family: 'dream-avenue';
+//     src: url('fonts/dream-avenue-webfont.woff2') format('woff2'),
+//          url('fonts/dream-avenue-webfont.ttf') format('ttf'),
+//          url('fonts/dream-avenue-webfont.woff') format('woff');
+// }
+// @font-face {
+//     font-family: 'Montserrat';
+//     src: url('/fonts/encode-regular-webfont.woff2') format('woff2'),
+//          url('fonts/encode-regular-webfont.ttf') format('ttf'),
+//          url('fonts/encode-regular-webfont.woff') format('woff');
+// }
+
+$font-path: '/fonts/Montserrat/';
+$font-name: 'Montserrat';
+
+$weights: (
+  100: 'Thin',
+  200: 'ExtraLight',
+  300: 'Light',
+  400: 'Regular',
+  500: 'Medium',
+  600: 'SemiBold',
+  700: 'Bold',
+  800: 'ExtraBold',
+  900: 'Black'
+);
+
+@each $weight, $name in $weights {
+  @font-face {
+    font-family: $font-name;
+    src: url('/fonts/Montserrat-#{$name}.ttf') format('truetype');
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
+}

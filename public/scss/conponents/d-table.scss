@@ -1,0 +1,330 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.d-table{
+  // border: 1px solid black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    // border: 1px solid black;
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    // border: 1px solid black;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  &__track-holder{
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    padding-bottom: 3rem;
+  }
+
+   &__track-holder::-webkit-scrollbar{
+    height: 4px;
+  }
+
+   &__track-holder::-webkit-scrollbar-track {
+    border-radius: 8px;
+    background-color: #e7e7e7;
+    border: 1px solid #cacaca;
+  }
+
+   &__track-holder::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background-color: #929292;
+  }
+
+  &__track{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-left: 2rem;
+  }
+
+  &__head-names{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1px;
+
+
+    #name{
+      width: 160px;
+    }
+    #category{
+      width: 140px;
+    }
+    #material{
+      width: 130px;
+    }
+    #gender{
+      width: 120px;
+    }
+    #stock{
+      width: 94px;
+    }
+    #price{
+      width: 110px;
+    }
+    #discount{
+      width: 90px;
+    }
+    #variations{
+      width: 100px;
+    }
+    #date{
+      width: 130px;
+    }
+    #shop{
+      width: 100px;
+    }
+    #description{
+      width: 180px;
+    }
+    .number-input{
+      width: 100px;
+    }
+
+    .name-wraper{
+      // outline: 1px solid rgb(235, 235, 235);
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0.3rem 0.5rem;
+
+      &:hover{
+        background-color: $main-grey-color;
+      }
+
+      .name{
+        color: $main-dark-color;
+        font-size: toRem(15);
+      }
+
+      .icon{
+        width: 18px;
+        height: 18px;
+        path{
+          fill: $main-dark-color;
+        }
+      }
+      .arrow{
+        right: 0.5rem;
+        position: absolute;
+      }
+    }
+  }
+
+
+
+
+
+
+
+
+  &__table{
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+
+    .row{
+      position: relative;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      cursor: pointer;
+      gap: 1px;
+
+      &.selected{
+        background-color: $main-grey-color;
+
+        .select{
+          opacity: 1;
+          background-color: $main-dark-color;
+        }
+      }
+
+      &:hover{
+        background-color: $main-grey-color;
+
+        .column{
+          overflow: visible;
+          .value{
+            overflow: visible;
+            z-index: 1;
+            background-color: $main-grey-color;
+          }
+        }
+        .select{
+          opacity: 1;
+        }
+      }
+    }
+
+    .select{
+      position: absolute;
+      right: 100%;
+      width: 20px;
+      height: 20px;
+      transform: translateX(-50%);
+      opacity: 0.2;
+      border: 1px solid $main-dark-color-alpha;
+    }
+
+    #c-name{
+      width: 160px;
+    }
+    #c-category{
+      width: 140px;
+    }
+    #c-material{
+      width: 130px;
+    }
+    #c-gender{
+      width: 120px;
+    }
+    #c-stock{
+      width: 94px;
+    }
+    #c-price{
+      width: 110px;
+    }
+    #c-discount{
+      width: 90px;
+    }
+    #c-variations{
+      width: 100px;
+    }
+    #c-date{
+      width: 130px;
+    }
+    #c-shop{
+      width: 100px;
+    }
+    .c-number-input{
+      width: 100px;
+    }
+
+    .column{
+      display: flex;
+      align-items: center;
+      outline: 1px solid rgb(235, 235, 235);
+      overflow: hidden;
+      padding: 0.3rem 0.5rem;
+      cursor: pointer;
+      height: 34px;
+
+
+      .input-value{
+        border: 1px solid black;
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: toRem(14);
+        background-color: rgb(235, 235, 235,0);
+        background-color: $green-bg;
+        color: $green-fg;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+      }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      .value{
+        // border: 1px solid black;
+        background-color: $main-white-color;
+        z-index: 0;
+        overflow: hidden;
+        padding: 0.1rem 0.2rem;
+        color: $main-dark-color;
+        font-size: toRem(15);
+      }
+      .bg-value{
+        // border: 1px solid black;
+        background-color: $main-white-color;
+        overflow: hidden;
+        padding: 0.1rem 0.2rem;
+        background-color: $green-bg;
+        color: $green-fg;
+        border-radius: 5px;
+        font-size: toRem(15);
+      }
+
+
+      .checkbox-wraper{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        &.checked{
+          .checkbox{
+            background-color: $green-fg;
+          }
+        }
+
+        .checkbox-name{
+          color: $main-dark-color;
+          font-size: toRem(15);
+          padding: 0.1rem 0.2rem;
+        }
+
+        .checkbox{
+          width: 18px;
+          height: 18px;
+          border-radius: 3px;
+          border: 1px solid $green-fg;
+        }
+      }
+    }
+  }
+}

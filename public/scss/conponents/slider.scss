@@ -1,0 +1,76 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.slider{
+  // border: 1px solid black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+    
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent.loading{
+    opacity: 0.5;
+    transform: translateY(15px);
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3rem;
+    transition: 0.3s cubic-bezier(0.22,0.61,0.36,1) 0.1s;
+    opacity: 1;
+    transform: translateY(0px);
+    
+    @include bp-max(phone){
+      padding-bottom: 2rem;
+    }
+    // border: 1px solid black;
+  }
+  &__child{
+    // visibility: visible !important;
+    // border: 2px solid red;
+    width: 100%;
+  }
+  &__track{
+    // border: 2px solid green;
+    width: 100%;
+  }
+  &__list{
+    // border: 2px solid blue;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  &__card{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    cursor: pointer;
+    width: 18%;
+    min-width: 230px;
+    overflow: hidden;
+    // border: 1px solid black;
+
+    @include bp-max(phone){
+      min-width: 200px;
+    }
+    @include bp-max(xsm){
+      min-width: 160px;
+    }
+
+  }
+}

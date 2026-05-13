@@ -1,0 +1,8 @@
+@function multiply ($num,$times) {
+    @return $num * $times
+};
+  
+@function toRem($value) {
+    $remValue: calc($value / 16) + rem;
+    @return $remValue;
+}

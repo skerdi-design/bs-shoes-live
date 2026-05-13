@@ -1,0 +1,192 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+
+.sectionHeader{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: $main-white-color;
+  // border: 1px solid black;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent.loading{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    // border: 1px solid black;
+    padding: 5rem 0 2.5rem 0;
+    transition: 0.2s cubic-bezier(0.22,0.61,0.36,1) 0.1s;
+    opacity: 1;
+    transform: translateY(0px);
+
+    @include bp-max(phone){
+      padding: 4rem 0 2rem 0;
+    }
+  }
+
+  &__child{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__header{
+    font-size: toRem(34);
+    color: $main-red-color;
+    font-weight: 600;
+    letter-spacing: -3%;
+
+    @include bp-max(phone){
+      font-size: toRem(24);
+    }
+  }
+
+  &__wraper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem 0.2rem 0.5rem 0.5rem;
+  }
+
+  &__wraper:hover &__text{
+    color: $main-red-color;
+  }
+  &__wraper:hover &__icon{
+    transform: translateX(8%);
+    & path{
+      fill: $main-red-color;
+    }
+  }
+
+  &__text{
+    font-size: toRem(15);
+    color: $main-dark-color-alpha;
+    font-weight: 500;
+    transition: 0.1s ease-out;
+    text-decoration: underline;
+    @include bp-max(phone){
+      font-size: toRem(13);
+      color: $main-dark-color;
+    }
+  }
+
+  &__icon{
+    width: 20px;
+    height: 20px;
+    transition: 0.2s cubic-bezier(0.86,0,0.07,1);
+    & path{
+      fill: $main-dark-color-alpha;
+      transition: 0.1s ease-out;
+    }
+
+    @include bp-max(phone){
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+//===============================================================  line Seperator  ===============================================================
+
+.lineSeperator{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__line{
+    width: 100%;
+    height: 1px;
+    background-color: $main-dark-color-alpha;
+    opacity: 0.5;
+    
+    margin: 0.6rem 0;
+  }
+}
+
+
+//===============================================================  shop button seperator  ===============================================================
+
+.buttonSeperator.loading{
+  opacity: 0.5;
+}
+.buttonSeperator{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  // border: 1px solid black;
+  padding: 3rem 0;
+  gap: 12px;
+  transition: 0.2s cubic-bezier(0.22,0.61,0.36,1) 0.1s;
+  opacity: 1;
+
+
+  &__button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem 1.5rem;
+  }
+  &__button:hover &__text{
+    color: $main-red-color;
+  }
+  &__button:hover &__icon{
+    color: $main-red-color;
+    transform: translateX(8%);
+    & path{
+      fill: $main-red-color;
+    }
+  }
+  &__text{
+    font-size: toRem(15);
+    color: $main-dark-color-alpha;
+    font-weight: 500;
+    transition: 0.1s ease-out;
+    text-decoration: underline;
+    @include bp-max(phone){
+      font-size: toRem(13);
+      color: $main-dark-color;
+    }
+  }
+  &__icon{
+    width: 20px;
+    height: 20px;
+    transition: 0.2s cubic-bezier(0.86,0,0.07,1);
+    & path{
+      fill: $main-dark-color-alpha;
+      transition: 0.1s ease-out;
+    }
+
+    @include bp-max(phone){
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+//sass --watch  public/scss/main.scss public/css/style.css
+
+
+@use 'base/reset.scss';
+@use 'base/typography.scss';
+
+
+@use 'conponents/navbar.scss';
+@use 'conponents/sectionHeader.scss';
+@use 'conponents/slider.scss';
+@use 'conponents/footer.scss';
+@use 'conponents/cartOverlay.scss';
+@use 'conponents/description.scss';
+@use 'conponents/filters.scss';
+@use 'conponents/dropdown.scss';
+@use 'conponents/card.scss';
+@use 'conponents/d-drop.scss';
+@use 'conponents/d-table.scss';
+@use 'conponents/d-product-overlay.scss';
+
+
+// @use './layout/home.scss';
+@use './layout/testingroute.scss';
+@use './layout/home.scss';
+@use './layout/shop.scss';
+@use './layout/product.scss';
+@use './layout/cart.scss';
+@use './layout/checkout.scss';
+@use './layout/register.scss';
+@use './layout/login.scss';
+@use './layout/dashboard.scss';
+@use './layout/orders.scss';
+

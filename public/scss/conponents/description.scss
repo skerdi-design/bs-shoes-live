@@ -1,0 +1,71 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.description{
+  // border-top: 1px solid $main-red-color;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+
+  }
+  &__parent{
+    // border: 1px solid black;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 1rem;
+  }
+  .description__breadcrumbs{
+    width: 100%;
+    // border: 1px solid black;
+    display: flex;
+    align-items: center;
+
+    .link{
+      font-size: toRem(14);
+      color: $main-dark-color;
+      font-weight: 400;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+    span{
+      margin: 0px 4px;
+    }
+    a{
+      color: $main-dark-color;
+      font-weight: 400;
+    }
+  }
+  .description__title{
+    width: 100%;
+    // border: 1px solid black;
+    display: flex;
+    align-items: center;
+    padding-bottom: 3rem;
+    @include bp-max(phone){
+      padding-bottom: 2rem;
+    }
+
+    .title{
+      font-size: toRem(36);
+      color: $main-red-color;
+      font-weight: 600;
+      @include bp-max(phone){
+        font-size: toRem(32);
+      }
+    }
+  }
+}

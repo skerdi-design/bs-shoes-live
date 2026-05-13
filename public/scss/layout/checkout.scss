@@ -1,0 +1,488 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+
+.checkout{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  // border: 1px solid black;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+    // border: 1px solid black;
+
+    @include bp-max(phone){
+    padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    // border: 1px solid black;
+    gap: 20px;
+
+    @include bp-max(phone){
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__credentials{
+    // border: 1px solid black;
+    width: 80%;
+    padding: 1.4rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include bp-max(phone){
+      width: 100%;
+      padding: 1.4rem 0.5rem;
+    }
+  }
+
+
+
+  &__name-wraper{
+    // border: 1px solid black;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    @include bp-max(phone){
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+  &__input-parent{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+
+    input:focus{
+      border: 1px solid $main-dark-color-alpha;
+    }
+    input:focus ~ label{
+      opacity: 0;
+    }
+    input:not(:placeholder-shown) ~ label{
+      opacity: 0;
+    }
+  
+    &.wrong{
+      input{
+        border: 1px solid $main-red-color;
+      }
+      .wrong-msg{
+        opacity: 1;
+      }
+      .icon{
+        opacity: 1;
+      }
+    }
+
+    label{
+      position: absolute;
+      font-size: toRem(16);
+      color: $main-dark-color-alpha;
+      padding: 0.9rem;
+      pointer-events: none;
+      transition: 0.1s ease-in-out;
+    }
+    input{
+      border-radius: 2px;
+      background-color: $main-grey-color;
+      border: 1px solid $main-grey-color;
+      width: 100%;
+      font-size: toRem(16);
+      color: $main-dark-color;
+      padding: 0.9rem;
+      outline: none;
+      transition: 0.1s ease-in-out;
+    }
+    .icon{
+      position: absolute;
+      right: 2rem;
+      @include bp-max(phone){
+        right: 1rem;
+      }
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      transition: 0.1s ease-in-out;
+      path{
+        fill: $main-red-color;
+        transition: 0.1s ease-in-out;
+      }
+    }
+    .wrong-msg{
+      position: absolute;
+      font-size: toRem(13);
+      color: $main-red-color;
+      bottom: 0;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &__transport-wraper{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .input{
+      width: 100%;
+      padding: 0.9rem;
+      background-color: $main-grey-color;
+      border-radius: 2px;
+    }
+    .text{
+      font-size: toRem(16);
+      color: $main-red-color;
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &__payment-wraper{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .input{
+      width: 100%;
+      padding: 0.9rem;
+      background-color: $main-grey-color;
+      border-radius: 2px;
+    }
+    .text{
+      font-size: toRem(16);
+      color: $main-red-color;
+      transition: 0.1s ease-in-out;
+    }
+  }
+  
+  .submit-butt{
+    width: 100%;
+    padding: 1.1rem;
+    background-color: $main-red-color;
+    border-radius: 2px;
+    border: 1px solid $main-grey-color;
+    cursor: pointer;
+
+    &:hover{
+      background-color: $main-hoverred-color;
+    }
+
+    span{
+      font-size: toRem(14);
+      color: $main-white-color;
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  &__products-wraper{
+    // border: 1px solid black;
+    width: 20%;
+    min-width: 425px;
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 1.4rem;
+    gap: 16px;
+
+    @include bp-max(xmd){
+      min-width: 375px;
+    }
+    @include bp-max(phone){
+      width: 100%;
+      min-width: 10px;
+      padding: 1.4rem 0.5rem;
+      position: relative;
+      top: 0;
+    }
+  }
+//===============================================================================================
+  &__product-parent{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    // border: 1px solid black;
+    max-height: 500px;
+    width: 100%;
+    gap: 12px;
+    overflow-y: auto;
+
+  }
+
+  &__product{
+    width: 100%;
+    display: flex;
+    // border: 1px solid black;
+    gap: 8px;
+    padding: 0.5rem;
+    background-color: $main-grey-color;
+  }
+
+  &__image-wraper{
+    // border: 1px solid black;
+    width: 70px;
+    min-width: 70px;
+    aspect-ratio: 1/1.13;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    // overflow: hidden;
+
+    .img{
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+
+      img{
+        width: 100%;
+        position: absolute;
+      }
+    }
+  }
+  &__number{
+    border: 2px solid $main-red-color;
+    border-radius: 3px;
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(30%,-30%);
+    background-color: $main-white-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+
+    .num{
+      color: $main-red-color;
+      font-size: toRem(13);
+    }
+  }
+
+
+
+
+
+
+  &__info-wraper{
+    width: 100%;
+    // border: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    @include bp-max(phone){
+      flex-direction: column;
+    }
+
+    .name-wraper{
+      // border: 1px solid black;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .name{
+      font-size: toRem(15);
+      color: $main-dark-color;
+      font-weight: 600;
+    }
+    .color{
+      font-size: toRem(13);
+      color: $main-dark-color;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+    .size{
+      font-size: toRem(13);
+      color: $main-dark-color;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+    .discount{
+      margin-top: auto;
+      font-size: toRem(13);
+      color: $main-dark-color;
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+
+    .price{
+      font-size: toRem(15);
+      color: $main-dark-color;
+      font-weight: 500;
+      text-align: right;
+      @include bp-max(phone){
+        text-align: left;
+      }
+    }
+  }
+
+
+
+
+
+
+  &__total-wraper{
+    // border: 1px solid black;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 8px;
+
+    .line{
+      width: 100%;
+      height: 1px;
+      top: -8px;
+      left: 0;
+      position: absolute;
+      background-color: $main-dark-color-alpha;
+      opacity: 0.5;
+    }
+
+
+    .subtotal, .transport, .total{
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      // border: 1px solid black;
+    }
+    
+    .text{
+      color: $main-dark-color-alpha;
+      font-size: toRem(13);
+    }
+    .total{
+      margin-top: 1rem;
+
+      .big-text{
+        font-size: toRem(20);
+        color: $main-red-color;
+        font-weight: 500;
+      }
+      .price{
+        font-size: toRem(28);
+        color: $main-red-color;
+        font-weight: 600;
+
+        @include bp-max(phone){
+          font-size: toRem(26);
+        }
+      }
+    }
+  }
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.perchase-message{
+  position: fixed;
+  bottom: 0%;
+  left: 50%;
+  transform: translate(-50%,0%);
+  background-color: $main-white-color;
+  border: 1px solid $main-dark-color-alpha;
+  z-index: 3;
+  padding: 1rem 1.5rem;
+  opacity: 0;
+  min-width: 288px;
+
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  gap: 8px;
+  transition: 0.2s ease-in-out;
+
+  @include bp-max(phone){
+    padding: 1rem;
+  }
+
+  &.show{
+    opacity: 1;
+    bottom: 3%;
+    transform: translate(-50%,0%);
+  }
+
+  .text{
+    font-size: toRem(15);
+    color: $main-dark-color;
+    font-weight: 500;
+  }
+
+  .icon{
+    width: 22px;
+    height: 22px;
+    path{
+      fill: rgb(66, 209, 0);
+    }
+  }
+}

@@ -1,0 +1,630 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.d-username{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  background-color: $red-bg;
+  height: 150px;
+  align-items: center;
+  padding: 1rem 0;
+
+  &__name{
+    color: $main-red-color;
+    font-size: toRem(28);
+    font-weight: 600;
+    // margin-bottom: 1rem;
+    text-align: center;
+
+    @include bp-max(phone){
+      font-size: toRem(22);
+    }
+  }
+
+  &__account-buttons{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    @include bp-max(phone){
+      gap: 0px;
+    }
+
+
+    .logout-button{
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.8rem 1.1rem;
+      color: $main-dark-color-alpha;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+      font-weight: 500;
+      user-select: none;
+      &:hover{
+        color: $main-red-color;
+      }
+    }
+    .register-button{
+      border-radius: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.8rem 1.1rem;
+      color: $main-dark-color-alpha;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+      font-weight: 500;
+      user-select: none;
+      &:hover{
+        color: $main-red-color;
+      }
+    }
+  }
+
+}
+
+
+//================================================================  routes  ================================================================
+
+
+.d-routes{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 2.5rem 1rem;
+
+    @include bp-max(phone){
+      gap: 2.5vw;
+      padding: 1.5rem 0.5rem;
+    }
+  }
+
+  &__route{
+    position: relative;
+    width: 300px;
+    height: 150px;
+    border-radius: 6px;
+    background-color: $main-grey-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    cursor: pointer;
+    transition: 0.1s ease-in-out;
+    user-select: none;
+
+    &.current{
+      background-color: $orange-bg;
+      .text{
+        transform: translateY(-10%);
+      }
+    }
+
+    &:hover{
+      background-color: $orange-bg;
+      .text{
+        transform: translateY(-10%);
+      }
+    }
+
+    @include bp-max(phone){
+      height: auto;
+      aspect-ratio: 1/1;
+      padding: 0.35rem;
+    }
+
+    .text{
+      transition: 0.1s ease-in-out;
+      color: $main-red-color;
+      font-size: toRem(16);
+      font-weight: 500;
+      text-align: center;
+
+      @include bp-max(phone){
+        font-size: toRem(12);
+      }
+    }
+  }
+}
+
+
+//================================================================  header  ================================================================
+
+
+.d-header{
+  // border: 1px solid black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1.5rem 0;
+
+    @include bp-max(phone){
+      gap: 32px;
+      flex-direction: column;
+    }
+  }
+
+  &__title-wraper{
+    height: 50px;
+    // border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    @include bp-max(phone){
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .title{
+      font-size: toRem(28);
+      color: $main-red-color;
+      font-weight: 600;
+    }
+
+    .icon{
+      width: 28px;
+      height: 28px;
+
+      path{
+        fill: $main-red-color;
+      }
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  &__upload-wraper{
+    // border: 1px solid black;
+    display: flex;
+    // display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .drop-area {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px dashed $main-red-color;
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      transition: 0.2s;
+      background: $main-grey-color;
+      cursor: pointer;
+
+      @include bp-max(phone){
+        position: relative;
+        left: 0;
+        transform: translateX(0%);
+      }
+    }
+
+    .drop-area.dragover {
+      background: $blue-bg;
+      border-color: $blue-fg;
+    }
+
+    .drop-area p {
+      margin: 0;
+      color: $main-dark-color-alpha;
+      font-size: toRem(15);
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .file-item {
+      // margin: 5px 0;
+      color: #333;
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  &__download-wraper{
+    height: 50px;
+    // border: 1px solid black;
+    display: flex;
+    // display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    .mark-all{
+      border: none;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      // border: 1px solid $main-red-color;
+      background-color: $main-grey-color;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+
+      &:hover{
+        background-color: $red-bg;
+      }
+
+      span{
+        color: $main-dark-color;
+        font-size: toRem(14);
+      }
+    }
+    .download{
+      border: none;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      // border: 1px solid $main-red-color;
+      background-color: $main-grey-color;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+
+      &:hover{
+        background-color: $red-bg;
+      }
+
+      span{
+        color: $main-dark-color;
+        font-size: toRem(14);
+      }
+    }
+
+  }
+}
+
+
+
+//================================================================  search  ================================================================
+
+
+.d-search{
+  // border: 1px solid black;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    // border: 1px solid black;
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    // border: 1px solid black;
+    padding: 1rem 0;
+    @include bp-max(phone){
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &__search-wraper{
+    // border: 1px solid black;
+    display: flex;
+    position: relative;
+    align-items: center;
+    @include bp-max(phone){
+      width: 100%;
+    }
+
+    .input{
+      font-size: toRem(14);
+      color: $main-dark-color;
+      padding: 0.7rem 2rem;
+      outline: none;
+      border: 1px solid $main-grey-color;
+      background-color: $main-grey-color;
+      transition: 0.1s ease-in-out;
+      border-radius: 2px;
+      @include bp-max(phone){
+        width: 100%;
+      }
+    }
+    .input:focus{
+      border: 1px solid $main-dark-color-alpha;
+    }
+    .input:focus ~ .label{
+      opacity: 0;
+    }
+    .input:not(:placeholder-shown) ~ .label{
+      opacity: 0;
+    }
+    .label{
+      pointer-events: none;
+      font-size: toRem(14);
+      color: $main-dark-color-alpha;
+      position: absolute;
+      left: 2rem;
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &__barcode-wraper{
+    // border: 1px solid black;
+    margin-right: auto;
+    display: flex;
+    position: relative;
+    align-items: center;
+    @include bp-max(phone){
+      width: 100%;
+    }
+
+    .input{
+      font-size: toRem(14);
+      color: $main-dark-color;
+      padding: 0.7rem 2rem;
+      outline: none;
+      border: 1px solid $main-grey-color;
+      background-color: $main-grey-color;
+      transition: 0.1s ease-in-out;
+      border-radius: 2px;
+      @include bp-max(phone){
+        width: 100%;
+      }
+    }
+    .input:focus{
+      border: 1px solid $main-dark-color-alpha;
+    }
+    .input:focus ~ .label{
+      opacity: 0;
+    }
+    .input:not(:placeholder-shown) ~ .label{
+      opacity: 0;
+    }
+    .label{
+      pointer-events: none;
+      font-size: toRem(14);
+      color: $main-dark-color-alpha;
+      position: absolute;
+      left: 2rem;
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+
+  &__filter-wraper{
+    // border: 1px solid black;
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 12px;
+
+
+    @include bp-max(phone){
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .delete-wraper{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0.6rem;
+      background-color: $main-red-color;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+      border-radius: 2px;
+      visibility: hidden;
+      @include bp-max(phone){
+        width: 30%;
+      }
+
+      &.open{
+        visibility: visible;
+      }
+
+      .text{
+        font-size: toRem(15);
+        color: $main-white-color;
+      }
+      .icon{
+        width: 22px;
+        height: 22px;
+        path{
+          fill: $main-white-color;
+        }
+      }
+    }
+
+    .add-wraper{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0.6rem;
+      background-color: $main-grey-color;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+      border-radius: 2px;
+      @include bp-max(phone){
+        width: 100%;
+      }
+
+      &:hover{
+        background-color: $red-bg;
+      }
+    }
+    .filter-wraper{
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 0.6rem;
+      background-color: $main-grey-color;
+      cursor: pointer;
+      transition: 0.1s ease-in-out;
+
+      &:hover{
+        background-color: $red-bg;
+      }
+
+      @include bp-max(phone){
+        width: 100%;
+        & .d-dropmenu{
+          width: 100%;
+        }
+      }
+    }
+
+    .notification{
+      position: absolute;
+      right: -5px;
+      top: -5px;
+      width: 16px;
+      height: 16px;
+      background-color: $main-red-color;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+
+      .number{
+        font-size: toRem(13);
+        color: $main-white-color;
+      }
+    }
+
+    .text{
+      font-size: toRem(15);
+      color: $main-dark-color-alpha;
+      pointer-events: none;
+    }
+    .icon{
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      path{
+        fill: $main-dark-color-alpha;
+      }
+      @include bp-max(phone){
+        display: none;
+      }
+    }
+  }
+}
+
+
+//================================================================  filters  ================================================================
+
+.d-filters{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &__container{
+    // border: 1px solid black;
+    width: 100%;
+    max-width: 1380px;
+    padding: 0rem 2rem 0rem 2rem;
+
+    @include bp-max(phone){
+      padding: 0rem 3.5vw 0rem 3.5vw;
+    }
+  }
+
+  &__parent{
+    // border: 1px solid black;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 1rem 0;
+
+    @include bp-max(sm){
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+
+  &__dropMenuParent{
+    // border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+  }
+}

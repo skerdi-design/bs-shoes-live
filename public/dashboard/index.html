@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/css">
+
+</head>
+<body>
+  
+  <div class="overlay"></div>
+<!-- openProduct -->
+  <div class="d-productOverlay js-product-overlay">
+    <div class="d-productOverlay__product-parent">
+
+      <div class="d-productOverlay__product-container">
+        <div class="d-productOverlay__product-image">
+          <div class="image-wraper js-image-overlay">
+            <span class="placeholder">Vendos <br> Imazhin</span>
+            <img src="" alt="" class="img">
+          </div>
+        </div>
+        <div class="d-productOverlay__product-information">
+
+          <div class="d-productOverlay__name-infowraper">
+            <input type="text" class="name-input js-name-input" value="" placeholder="Emri...">
+            <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+            </svg>
+          </div>
+
+          <div class="d-productOverlay__category-infowraper">
+            <div class="category-label">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 2.64258H10.3574V11.1426H1.85742V2.64258ZM3.35742 4.14258V9.64258H8.85742V4.14258H3.35742Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1016 1.6875L22.3119 3.88746L20.112 12.0978L11.9016 9.89787L14.1016 1.6875ZM15.1622 3.52462L13.7387 8.83721L19.0513 10.2607L20.4748 4.94812L15.1622 3.52462Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 13.6426H10.3574V22.1426H1.85742V13.6426ZM3.35742 15.1426V20.6426H8.85742V15.1426H3.35742Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8574 13.6426H21.3574V22.1426H12.8574V13.6426ZM14.3574 15.1426V20.6426H19.8574V15.1426H14.3574Z" fill="white"/>
+              </svg>
+              <span class="label">Kategoria:</span>
+            </div>
+            <div class="category-value js-category-value">
+              <p class="text">Select:</p>
+              <div class="d-dropmenu js-category-drop">
+                <div class="d-dropmenu__filter-categories">
+                  
+                </div>
+              </div>
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__category-infowraper">
+            <div class="category-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.77344 18.8281C5.89683 18.8281 4.375 20.35 4.375 22.2266C4.375 24.1032 5.89643 25.625 7.77344 25.625C9.65005 25.625 11.1719 24.1032 11.1719 22.2266C11.1719 20.3496 9.65011 18.8281 7.77344 18.8281ZM2.5 22.2266C2.5 19.3144 4.8613 16.9531 7.77344 16.9531C10.6855 16.9531 13.0469 19.3139 13.0469 22.2266C13.0469 25.1387 10.6856 27.5 7.77344 27.5C4.86076 27.5 2.5 25.1386 2.5 22.2266Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M22.2266 18.8281C20.35 18.8281 18.8281 20.35 18.8281 22.2266C18.8281 24.1032 20.3496 25.625 22.2266 25.625C24.1032 25.625 25.625 24.1032 25.625 22.2266C25.625 20.3496 24.1032 18.8281 22.2266 18.8281ZM16.9531 22.2266C16.9531 19.3144 19.3144 16.9531 22.2266 16.9531C25.1386 16.9531 27.5 19.3139 27.5 22.2266C27.5 25.1387 25.1387 27.5 22.2266 27.5C19.3139 27.5 16.9531 25.1386 16.9531 22.2266Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15 4.375C13.1234 4.375 11.6016 5.89683 11.6016 7.77344C11.6016 9.65011 13.123 11.1719 15 11.1719C16.8766 11.1719 18.3984 9.65005 18.3984 7.77344C18.3984 5.89643 16.8767 4.375 15 4.375ZM9.72656 7.77344C9.72656 4.8613 12.0879 2.5 15 2.5C17.9121 2.5 20.2734 4.86076 20.2734 7.77344C20.2734 10.6856 17.9121 13.0469 15 13.0469C12.0873 13.0469 9.72656 10.6855 9.72656 7.77344Z" fill="white"/>
+              </svg>
+              <span class="label">Materiali:</span>
+            </div>
+            <div class="category-value js-material-value">
+              <!-- <input type="text" class="category-input" value="v11-36"> -->
+              <p class="text">Select</p>
+              <div class="d-dropmenu js-material-drop">
+                <div class="d-dropmenu__filter-categories">
+          
+                </div>
+              </div>
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__gender-infowraper">
+            <div class="gender-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9574 4.375C12.423 4.375 10.3687 6.42843 10.3687 8.96216C10.3687 11.4959 12.423 13.5493 14.9574 13.5493C17.4901 13.5493 19.5446 11.4961 19.5446 8.96216C19.5446 6.42825 17.4901 4.375 14.9574 4.375ZM8.49365 8.96216C8.49365 5.39218 11.3882 2.5 14.9574 2.5C18.5253 2.5 21.4196 5.39236 21.4196 8.96216C21.4196 12.532 18.5253 15.4243 14.9574 15.4243C11.3882 15.4243 8.49365 12.5322 8.49365 8.96216Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.34861 23.9811C9.57857 25.1527 12.1742 25.6319 14.9976 25.625H15.0021C17.8255 25.6319 20.4211 25.1527 22.651 23.9811C21.3704 20.9239 18.5118 19.452 15.0023 19.461H14.9975C11.4835 19.452 8.62952 20.9203 7.34861 23.9811ZM14.9999 17.586C10.6256 17.5755 6.72936 19.6101 5.30238 24.1225L5.08081 24.8231L5.70826 25.2057C8.46372 26.8854 11.667 27.5079 14.9999 27.5C18.3327 27.5079 21.536 26.8854 24.2915 25.2057L24.9189 24.8232L24.6973 24.1225C23.2718 19.6145 19.3698 17.5755 14.9999 17.586Z" fill="white"/>
+              </svg>
+              <span class="label">Gjinia:</span>
+            </div>
+            <div class="gender-value js-gender-value">
+              <p class="text">Select:</p>
+              <div class="d-dropmenu js-gender-drop">
+                <div class="d-dropmenu__filter-categories">
+                  
+                </div>
+              </div>
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__stock-infowraper">
+            <div class="stock-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.0169 27.2957C13.0789 27.7059 15.2162 27.4954 17.1585 26.6909C19.1009 25.8863 20.761 24.5239 21.929 22.7758C23.0971 21.0278 23.7205 18.9726 23.7205 16.8702V15.9327H14.0282V6.24046L13.0907 6.24046C10.9883 6.24046 8.93318 6.86388 7.18513 8.0319C5.43707 9.19991 4.07463 10.8601 3.27009 12.8024C2.46554 14.7447 2.25504 16.882 2.66519 18.944C3.07534 21.006 4.08773 22.9 5.57433 24.3866C7.06093 25.8732 8.95497 26.8856 11.0169 27.2957ZM16.441 24.9586C14.8413 25.6212 13.081 25.7946 11.3827 25.4568C9.68448 25.119 8.12453 24.2852 6.90015 23.0608C5.67578 21.8364 4.84197 20.2765 4.50416 18.5782C4.16636 16.8799 4.33973 15.1196 5.00236 13.5199C5.66499 11.9202 6.78711 10.5529 8.22682 9.5909C9.40528 8.80348 10.7532 8.31658 12.1532 8.16579V17.8077H21.7951C21.6444 19.2077 21.1575 20.5557 20.37 21.7341C19.408 23.1738 18.0407 24.296 16.441 24.9586Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9717 14.0684L27.5389 14.0684L27.5389 13.1309C27.5389 10.3117 26.419 7.60795 24.4256 5.61448C22.4321 3.62101 19.7284 2.50109 16.9092 2.50109H15.9717L15.9717 14.0684ZM17.8467 12.1934L17.8467 4.4264C19.8239 4.63929 21.6804 5.52096 23.0997 6.9403C24.5191 8.35965 25.4007 10.2162 25.6136 12.1934L17.8467 12.1934Z" fill="white"/>
+              </svg>
+              <span class="label">Stoku:</span>
+            </div>
+            <div class="stock-value js-stock-value">
+              <p class="text">0</p>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__price-infowraper">
+            <div class="price-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 5.27734H27.5V24.7274H2.5V5.27734ZM4.375 7.15234V22.8524H25.625V7.15234H4.375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 11.2891H27.5V13.1641H2.5V11.2891Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M17.625 18.2383H23.8441V20.1133H17.625V18.2383Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3438 18.2422H15.1536V20.1172H12.3438V18.2422Z" fill="#3D3D3D"/>
+              </svg>
+
+              <span class="label">Cmimi:</span>
+            </div>
+            <div class="price-value">
+              <input type="number" class="price-input js-price-input" value="0" placeholder="0">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__discount-infowraper">
+            <div class="discount-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.9871 12.0758L12.068 18.9949L10.7422 17.6691L17.6613 10.75L18.9871 12.0758Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M16.6406 16.6523H18.5254V18.5273H16.6406V16.6523Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2031 11.2109H13.0879V13.0859H11.2031V11.2109Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.0009 1.88672L15.7479 2.87192C17.4564 5.12516 20.2477 6.28135 23.0491 5.89617L24.274 5.72776L24.1055 6.95263C23.7204 9.75403 24.8766 12.5453 27.1298 14.2538L28.115 15.0009L27.1298 15.7479C24.8766 17.4564 23.7204 20.2477 24.1055 23.0491L24.274 24.274L23.0491 24.1055C20.2477 23.7204 17.4564 24.8766 15.7479 27.1298L15.0009 28.115L14.2538 27.1298C12.5453 24.8766 9.75403 23.7204 6.95263 24.1055L5.72776 24.274L5.89617 23.0491C6.28135 20.2477 5.12516 17.4564 2.87192 15.7479L1.88672 15.0009L2.87192 14.2538C5.12517 12.5453 6.28135 9.75403 5.89617 6.95263L5.72776 5.72776L6.95263 5.89617C9.75403 6.28135 12.5453 5.12517 14.2538 2.87192L15.0009 1.88672ZM7.84267 7.84267C7.89193 10.5355 6.81658 13.1316 4.87765 15.0009C6.81658 16.8701 7.89193 19.4663 7.84267 22.1591C10.5355 22.1098 13.1316 23.1851 15.0009 25.1241C16.8701 23.1851 19.4662 22.1098 22.159 22.1591C22.1098 19.4663 23.1851 16.8701 25.1241 15.0009C23.1851 13.1316 22.1098 10.5355 22.1591 7.84267C19.4663 7.89193 16.8701 6.81658 15.0009 4.87765C13.1316 6.81658 10.5355 7.89193 7.84267 7.84267Z" fill="#3D3D3D"/>
+              </svg>
+              <span class="label">Ulje:</span>
+            </div>
+            <div class="discount-value">
+              <input type="number" class="discount-input js-discount-input" value="0" placeholder="0">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__date-infowraper">
+            <div class="date-label">
+              <svg class="icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.25781 6.63672H15.7482V7.76172H2.25781V6.63672Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5195 9.34375H12.651V10.4688H11.5195V9.34375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.44141 9.34375H9.57283V10.4688H8.44141V9.34375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5.35547 9.34375H6.4869V10.4688H5.35547V9.34375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5195 12.043H12.651V13.168H11.5195V12.043Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.44141 12.043H9.57283V13.168H8.44141V12.043Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5.35547 12.043H6.4869V13.168H5.35547V12.043Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3672 1.5V4.90799H11.2422V1.5H12.3672Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.76562 1.5V4.90799H5.64062V1.5H6.76562Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.19531 2.59375H15.8078V16.4982H2.19531V2.59375ZM3.32031 3.71875V15.3732H14.6828V3.71875H3.32031Z" fill="#3D3D3D"/>
+              </svg>
+              <span class="label">Data:</span>
+            </div>
+            <div class="date-value js-date-input">
+              <p class="text ">11/03/2026</p>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__shop-infowraper">
+            <div class="shop-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 4.8125H27.5V13.452H26.5625C25.6757 13.452 24.9832 14.1527 24.9832 15.0012C24.9832 15.8491 25.6751 16.5492 26.5625 16.5492H27.5V25.1875H2.5V16.5492H3.4375C4.32489 16.5492 5.01679 15.8491 5.01679 15.0012C5.01679 14.201 4.37458 13.5497 3.4375 13.5497H2.5V4.8125ZM4.375 6.6875V11.7955C5.7984 12.1706 6.89179 13.3881 6.89179 15.0012C6.89179 16.5813 5.82358 17.8945 4.375 18.297V23.3125H25.625V18.297C24.1764 17.8945 23.1082 16.5813 23.1082 15.0012C23.1082 13.4215 24.1761 12.1071 25.625 11.7043V6.6875H4.375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.0017 8.83594L16.8452 12.3299L20.7378 13.0035L17.9845 15.8364L18.5468 19.7467L15.0017 18.0035L11.4566 19.7467L12.019 15.8364L9.26562 13.0035L13.1583 12.3299L15.0017 8.83594ZM15.0017 12.854L14.3864 14.0203L13.0871 14.2451L14.0061 15.1907L13.8184 16.496L15.0017 15.9141L16.1851 16.496L15.9974 15.1907L16.9164 14.2451L15.6171 14.0203L15.0017 12.854Z" fill="#3D3D3D"/>
+              </svg>
+              <span class="label">Ne Shop:</span>
+            </div>
+            <div class="shop-checkbox js-shop-input">
+              <p class="checkbox-text">No</p>
+              <div class="checkbox"></div>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__description-infowraper">
+            <div class="description-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M9.89453 12.0977V21.5099H8.01953V12.0977H9.89453Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9375 8.48828V21.5072H14.0625V8.48828H15.9375Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M21.9805 16.082V21.5114H20.1055V16.082H21.9805Z" fill="#3D3D3D"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 27.5L2.5 2.5L27.5 2.5L27.5 27.5L2.5 27.5ZM4.375 25.625L25.625 25.625L25.625 4.375L4.375 4.375L4.375 25.625Z" fill="#3D3D3D"/>
+              </svg>
+              <span class="label">Pershkrim:</span>
+            </div>
+            <div class="description-value">
+              <textarea class="description-input js-description-input" name="" id="" placeholder="Shkruaj pershkrimin..."></textarea>
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+
+          <div class="d-productOverlay__images-infowraper">
+            <div class="images-label">
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.8089 9.08789C9.90809 9.08814 9.17725 9.81841 9.17725 10.72C9.17725 11.6217 9.90834 12.3521 10.8093 12.3521C11.7112 12.3521 12.4411 11.6223 12.4414 10.7205C12.4403 9.81948 11.7099 9.08902 10.8089 9.08789ZM7.30225 10.72C7.30225 8.78206 8.87347 7.21289 10.8093 7.21289H10.8102C12.7457 7.21479 14.3145 8.78358 14.3164 10.7191L14.3164 10.72C14.3164 12.6576 12.7469 14.2271 10.8093 14.2271C8.87347 14.2271 7.30225 12.6579 7.30225 10.72Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M17.7644 13.6289H18.9389L27.5811 25.8195L26.0515 26.9039L18.3665 16.0635L13.3557 23.355H12.2475L9.1235 20.5513L4.10538 27.223L2.60693 26.0959L8.46361 18.3094H9.43263L12.5967 21.149L17.7644 13.6289Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 27.5L2.5 2.5L27.5 2.5L27.5 27.5L2.5 27.5ZM4.375 25.625L25.625 25.625L25.625 4.375L4.375 4.375L4.375 25.625Z" fill="white"/>
+              </svg>
+              <span class="label">Imazhet:</span>
+            </div>
+            <div class="images-value js-image-input">
+              <div data-index="0" class="image-input selected">
+                <span class="placeholder">Select <br> image</span>
+                <img src="" alt="" class="img">
+              </div>
+              <div data-index="1" class="image-input">
+                <span class="placeholder">Select <br> image</span>
+                <img src="" alt="" class="img">
+              </div>
+              <div data-index="2" class="image-input">
+                <span class="placeholder">Select <br> image</span>
+                <img src="" alt="" class="img">
+              </div>
+              <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.3675 3.69922H15.6398L27.6844 24.8402L26.5738 26.2997H3.35652L2.33203 24.813L14.3675 3.69922ZM15.0034 6.36989L4.71158 24.4247H25.2897L15.0034 6.36989Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.959 13.082V18.4583H14.084V13.082H15.959Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0762 20.0664H15.9625V21.9414H14.0762V20.0664Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d-productOverlay__drop-infowraper js-drop-area">
+            <div class="drop-label">
+              <span class="label">Imazhi 1:</span>
+            </div>
+            <div class="drop-value">
+              <span class="placeholder">Drag & Drop files here <br> or click to select</span>
+              <input type="file" id="fileInput" class="drop-input js-image-upload" accept=".jpg,.jpeg,.png,.pdf">
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+
+
+
+      <div class="d-productOverlay__variant-container">
+        <div class="d-productOverlay__buttons">
+          <div class="d-productOverlay__left-buttons">
+            <button class="slider-button js-slider-button">
+              <span>Slider</span>
+            </button>
+            <button class="catalog-button js-catalog-button">
+              <span>Katalog</span>
+            </button>
+          </div>
+          <div class="d-productOverlay__right-buttons">
+            <button class="delete-button js-delete-variant">
+              <span>Fshij</span>
+            </button>
+            <button class="size-button js-size-button">
+              <span>Shto mase</span>
+
+              <div class="d-dropmenu js-size-drop">
+                <div class="d-dropmenu__filter-categories">
+                 
+                </div>
+              </div>
+
+            </button>
+            <button class="add-button js-variant-button">
+              <span>Shto Variant</span>
+
+              <div class="d-dropmenu js-variant-drop">
+                <div class="d-dropmenu__filter-categories">
+                 
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="d-productOverlay__table-parent">
+          <div class="d-table">
+            <div class="d-table__container">
+              <div class="d-table__parent">
+                <div class="d-table__track-holder">
+                  <div class="d-table__track">
+                    <div class="d-table__head-names js-head-data">
+                      <div class="name-wraper" id="name">
+                        <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M8.60352 17.9199H21.3973V19.7949H8.60352V17.9199Z" fill="white"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 3.6543H12.5873L15.4144 7.12796H27.5V26.3456H2.5V3.6543ZM4.375 5.5293V24.4706H25.625V9.00296H14.5229L11.6958 5.5293H4.375Z" fill="white"/>
+                        </svg>
+                        <div class="name">Ngjyra</div>
+                      </div>
+                      <div class="spacer js-head-spacer"></div>
+                      <!-- <div class="name-wraper number-input">
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 2.64258H10.3574V11.1426H1.85742V2.64258ZM3.35742 4.14258V9.64258H8.85742V4.14258H3.35742Z" fill="white"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1016 1.6875L22.3119 3.88746L20.112 12.0978L11.9016 9.89787L14.1016 1.6875ZM15.1622 3.52462L13.7387 8.83721L19.0513 10.2607L20.4748 4.94812L15.1622 3.52462Z" fill="white"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 13.6426H10.3574V22.1426H1.85742V13.6426ZM3.35742 15.1426V20.6426H8.85742V15.1426H3.35742Z" fill="white"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8574 13.6426H21.3574V22.1426H12.8574V13.6426ZM14.3574 15.1426V20.6426H19.8574V15.1426H14.3574Z" fill="white"/>
+                        </svg>
+                        <div class="name">38</div>
+                      </div> -->
+                    </div>
+
+                    <div class="d-table__table js-table-data">
+                      <!-- <div class="row">
+                        <div class="select"></div>
+                        <div class="column" id="c-_id">
+                          <span class="value">123456</span>
+                        </div>
+                        <div class="column" id="c-name">
+                          <span class="bg-value">Red</span>
+                        </div>
+                        <div class="table-spacer js-table-spacer"></div>
+                        <div class="column c-number-input">
+                          <input type="number" class="input-value" value="35">
+                        </div>
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+
+
+    <div class="d-productOverlay__button-parent">
+      <button class="finish-product js-finish-button">
+        <span>Perfundo</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="copyright__container">
+      <div class="copyright__content">
+        <p class="text">@2025 BS SHoes. Te gjitha te drejtat e rezervuara</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-username">
+    <div class="d-username__account-buttons">
+      <div class="d-username__parent">
+        <div class="logout-button">Log out</div>
+        <a href="register" class="register-button">Register</a>
+      </div>
+    </div>
+    <p class="d-username__name">Welcome: User#1</p>
+  </div>
+
+  <div class="d-routes">
+    <div class="d-routes__container">
+      <div class="d-routes__parent">
+        <a href="dashboard" class="d-routes__route current">
+          <div class="text">Produktet</div>
+        </a>
+        <a href="/orders" class="d-routes__route">
+          <div class="text">Orders</div>
+        </a>
+        <div class="d-routes__route">
+          <div class="text">Faqja kryesore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-header">
+    <div class="d-header__container">
+      <div class="d-header__parent">
+        <div class="d-header__title-wraper">
+          <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.875 19.4199H18.5541V21.2949H9.875V19.4199Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.87109 14.6934H15.9747V16.5684H9.87109V14.6934Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.46875 2.5H18.6092L25.5304 9.7081V27.5H4.46875V2.5ZM6.34375 4.375V25.625H23.6554V10.4625L17.8101 4.375H6.34375Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.5508 3.19336V9.87514H24.9346V11.7501H16.6758V3.19336H18.5508Z" fill="white"/>
+          </svg>
+          <h1 class="title">Produktet</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-search">
+    <div class="d-search__container">
+      <div class="d-search__parent">
+        <!-- <div class="d-search__search-wraper">
+          <input type="text" id="search" class="input js-search-input" placeholder=" ">
+          <label for="search" class="label">Search Product</label>
+        </div> -->
+        <div class="d-search__filter-wraper">
+          <!-- open -->
+          <div class="delete-wraper js-delete-button">
+            <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M4.75098 8.31641H25.2486L23.4113 27.5006H6.58836L4.75098 8.31641ZM6.81414 10.1914L8.29236 25.6256H21.7073L23.1855 10.1914H6.81414Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.82715 2.5H21.173V4.375H8.82715V2.5Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9375 14.0625L15.9375 21.7538L14.0625 21.7538L14.0625 14.0625L15.9375 14.0625Z" fill="white"/>
+            </svg>
+            <p class="text">Fshij</p>
+          </div>
+          <div class="filter-wraper js-filter-button">
+            <div class="notification js-filter-notification">
+              <span class="number">0</span>
+            </div>
+            <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M2.8125 3.32031H27.1875V9.27128L18.75 17.8794V24.182L11.25 27.1132V17.8794L2.8125 9.27128V3.32031ZM4.6875 5.19531V8.5056L13.125 17.1137V24.3673L16.875 22.9017V17.1137L25.3125 8.5056V5.19531H4.6875Z" fill="white"/>
+            </svg>
+            <p class="text">Filter</p>
+            <div class="d-dropmenu js-filter-drop">
+              <div class="d-dropmenu__filter-categories">
+                <div class="d-dropmenu__category" data-value="name">
+                  <p class="d-dropmenu__text">Emri</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="categorie">
+                  <p class="d-dropmenu__text">Kategoria</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="material">
+                  <p class="d-dropmenu__text">Materiali</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="gender">
+                  <p class="d-dropmenu__text">Gjinia</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="stock">
+                  <p class="d-dropmenu__text">Stok</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="price">
+                  <p class="d-dropmenu__text">Cmimi</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="discount">
+                  <p class="d-dropmenu__text">Ulje</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="variation">
+                  <p class="d-dropmenu__text">Lloje</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="date">
+                  <p class="d-dropmenu__text">Data</p>
+                </div>
+                <div class="d-dropmenu__category" data-value="inshop">
+                  <p class="d-dropmenu__text">Shop</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="add-wraper js-add-button">
+            <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M15.937 9.47266V20.5056H14.062V9.47266H15.937Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9.47998 14.0508H20.5216V15.9258H9.47998V14.0508Z" fill="white"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 27.5L2.5 2.5L27.5 2.5L27.5 27.5L2.5 27.5ZM4.375 25.625L25.625 25.625L25.625 4.375L4.375 4.375L4.375 25.625Z" fill="white"/>
+            </svg>
+            <p class="text">Shto produkt</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-filters">
+    <div class="d-filters__container">
+      <div class="d-filters__parent js-filters-parent">
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <div class="d-table">
+    <div class="d-table__container">
+      <div class="d-table__parent">
+        <div class="d-table__track-holder">
+          <div class="d-table__track">
+            <div class="d-table__head-names">
+
+              <!-- <div class="name-wraper" id="_id">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.875 19.4199H18.5541V21.2949H9.875V19.4199Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.87109 14.6934H15.9747V16.5684H9.87109V14.6934Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M4.46875 2.5H18.6092L25.5304 9.7081V27.5H4.46875V2.5ZM6.34375 4.375V25.625H23.6554V10.4625L17.8101 4.375H6.34375Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18.5508 3.19336V9.87514H24.9346V11.7501H16.6758V3.19336H18.5508Z" fill="white"/>
+                </svg>
+                <div class="name">_id</div>
+              </div> -->
+
+              <div class="name-wraper" id="name">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M8.60352 17.9199H21.3973V19.7949H8.60352V17.9199Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 3.6543H12.5873L15.4144 7.12796H27.5V26.3456H2.5V3.6543ZM4.375 5.5293V24.4706H25.625V9.00296H14.5229L11.6958 5.5293H4.375Z" fill="white"/>
+                </svg>
+                <div class="name">Emri</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="category">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 2.64258H10.3574V11.1426H1.85742V2.64258ZM3.35742 4.14258V9.64258H8.85742V4.14258H3.35742Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1016 1.6875L22.3119 3.88746L20.112 12.0978L11.9016 9.89787L14.1016 1.6875ZM15.1622 3.52462L13.7387 8.83721L19.0513 10.2607L20.4748 4.94812L15.1622 3.52462Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 13.6426H10.3574V22.1426H1.85742V13.6426ZM3.35742 15.1426V20.6426H8.85742V15.1426H3.35742Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8574 13.6426H21.3574V22.1426H12.8574V13.6426ZM14.3574 15.1426V20.6426H19.8574V15.1426H14.3574Z" fill="white"/>
+                </svg>
+                <div class="name">Kategoria</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="material">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 2.64258H10.3574V11.1426H1.85742V2.64258ZM3.35742 4.14258V9.64258H8.85742V4.14258H3.35742Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M14.1016 1.6875L22.3119 3.88746L20.112 12.0978L11.9016 9.89787L14.1016 1.6875ZM15.1622 3.52462L13.7387 8.83721L19.0513 10.2607L20.4748 4.94812L15.1622 3.52462Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.85742 13.6426H10.3574V22.1426H1.85742V13.6426ZM3.35742 15.1426V20.6426H8.85742V15.1426H3.35742Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12.8574 13.6426H21.3574V22.1426H12.8574V13.6426ZM14.3574 15.1426V20.6426H19.8574V15.1426H14.3574Z" fill="white"/>
+                </svg>
+                <div class="name">Materiali</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="gender">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M14.9574 4.375C12.423 4.375 10.3687 6.42843 10.3687 8.96216C10.3687 11.4959 12.423 13.5493 14.9574 13.5493C17.4901 13.5493 19.5446 11.4961 19.5446 8.96216C19.5446 6.42825 17.4901 4.375 14.9574 4.375ZM8.49365 8.96216C8.49365 5.39218 11.3882 2.5 14.9574 2.5C18.5253 2.5 21.4196 5.39236 21.4196 8.96216C21.4196 12.532 18.5253 15.4243 14.9574 15.4243C11.3882 15.4243 8.49365 12.5322 8.49365 8.96216Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M7.34861 23.9811C9.57857 25.1527 12.1742 25.6319 14.9976 25.625H15.0021C17.8255 25.6319 20.4211 25.1527 22.651 23.9811C21.3704 20.9239 18.5118 19.452 15.0023 19.461H14.9975C11.4835 19.452 8.62952 20.9203 7.34861 23.9811ZM14.9999 17.586C10.6256 17.5755 6.72936 19.6101 5.30238 24.1225L5.08081 24.8231L5.70826 25.2057C8.46372 26.8854 11.667 27.5079 14.9999 27.5C18.3327 27.5079 21.536 26.8854 24.2914 25.2057L24.9189 24.8232L24.6973 24.1225C23.2718 19.6145 19.3698 17.5755 14.9999 17.586Z" fill="white"/>
+                </svg>
+                <div class="name">Gjinia</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="stock">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.0169 27.2957C13.0789 27.7059 15.2162 27.4954 17.1585 26.6909C19.1009 25.8863 20.761 24.5239 21.929 22.7758C23.0971 21.0278 23.7205 18.9726 23.7205 16.8702V15.9327H14.0282V6.24046L13.0907 6.24046C10.9883 6.24046 8.93318 6.86388 7.18513 8.0319C5.43707 9.19991 4.07463 10.8601 3.27009 12.8024C2.46554 14.7447 2.25504 16.882 2.66519 18.944C3.07534 21.006 4.08773 22.9 5.57433 24.3866C7.06093 25.8732 8.95497 26.8856 11.0169 27.2957ZM16.441 24.9586C14.8413 25.6212 13.081 25.7946 11.3827 25.4568C9.68448 25.119 8.12453 24.2852 6.90015 23.0608C5.67578 21.8364 4.84197 20.2765 4.50416 18.5782C4.16636 16.8799 4.33973 15.1196 5.00236 13.5199C5.66499 11.9202 6.78711 10.5529 8.22682 9.5909C9.40528 8.80348 10.7532 8.31658 12.1532 8.16579V17.8077H21.7951C21.6444 19.2077 21.1575 20.5557 20.37 21.7341C19.408 23.1738 18.0407 24.296 16.441 24.9586Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M15.9688 14.0684L27.536 14.0684L27.536 13.1309C27.536 10.3117 26.4161 7.60795 24.4226 5.61448C22.4292 3.62101 19.7254 2.50109 16.9062 2.50109H15.9688L15.9688 14.0684ZM17.8438 12.1934L17.8438 4.4264C19.8209 4.6393 21.6775 5.52096 23.0968 6.9403C24.5162 8.35965 25.3978 10.2162 25.6107 12.1934L17.8438 12.1934Z" fill="#3D3D3D"/>
+                </svg>
+                <div class="name">Stok</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="price">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 5.27734H27.5V24.7274H2.5V5.27734ZM4.375 7.15234V22.8524H25.625V7.15234H4.375Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 11.293H27.5V13.168H2.5V11.293Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M17.625 18.2383H23.8441V20.1133H17.625V18.2383Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12.3438 18.2383H15.1536V20.1133H12.3438V18.2383Z" fill="#3D3D3D"/>
+                </svg>
+                <div class="name">Cmimi</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="discount">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18.9949 12.0739L12.0758 18.993L10.75 17.6671L17.6691 10.748L18.9949 12.0739Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.6484 16.6504H18.5332V18.5254H16.6484V16.6504Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2031 11.2109H13.0879V13.0859H11.2031V11.2109Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M15.0009 1.88477L15.7479 2.86997C17.4564 5.12321 20.2477 6.27939 23.0491 5.89422L24.274 5.72581L24.1055 6.95068C23.7204 9.75207 24.8766 12.5433 27.1298 14.2519L28.115 14.9989L27.1298 15.7459C24.8766 17.4545 23.7204 20.2457 24.1055 23.0471L24.274 24.272L23.0491 24.1036C20.2477 23.7184 17.4564 24.8746 15.7479 27.1278L15.0009 28.113L14.2538 27.1278C12.5453 24.8746 9.75403 23.7184 6.95263 24.1036L5.72776 24.272L5.89617 23.0471C6.28135 20.2457 5.12516 17.4545 2.87192 15.7459L1.88672 14.9989L2.87192 14.2519C5.12517 12.5433 6.28135 9.75208 5.89617 6.95068L5.72776 5.72581L6.95263 5.89422C9.75403 6.27939 12.5453 5.12321 14.2538 2.86997L15.0009 1.88477ZM7.84267 7.84072C7.89193 10.5335 6.81658 13.1296 4.87765 14.9989C6.81658 16.8682 7.89193 19.4643 7.84267 22.1571C10.5355 22.1078 13.1316 23.1832 15.0009 25.1221C16.8701 23.1832 19.4662 22.1078 22.159 22.1571C22.1098 19.4643 23.1851 16.8682 25.1241 14.9989C23.1851 13.1296 22.1098 10.5335 22.1591 7.84071C19.4663 7.88997 16.8701 6.81462 15.0009 4.87569C13.1316 6.81462 10.5355 7.88997 7.84267 7.84072Z" fill="#3D3D3D"/>
+                </svg>
+                <div class="name">Ulje</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="variations">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M1.5625 15.043H28.4375V16.918H1.5625V15.043Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18.457 3.78711H26.2106V11.9062H24.3356V5.66211H18.457V3.78711Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.78906 3.78711H11.5795V5.66211H5.66406V11.9062H3.78906V3.78711Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M26.2106 15.043V26.212H18.457V24.337H24.3356V15.043H26.2106Z" fill="white"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M5.66406 15.043V24.337H11.5795V26.212H3.78906V15.043H5.66406Z" fill="white"/>
+                </svg>
+                <div class="name">LLoje</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="date">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.76172 11.0605H26.2458V12.9355H3.76172V11.0605Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.1992 15.5762H21.0849V17.4512H19.1992V15.5762Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0703 15.5762H15.956V17.4512H14.0703V15.5762Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M8.92578 15.5762H10.8115V17.4512H8.92578V15.5762Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M19.1992 20.0723H21.0849V21.9473H19.1992V20.0723Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M14.0703 20.0723H15.956V21.9473H14.0703V20.0723Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M8.92578 20.0723H10.8115V21.9473H8.92578V20.0723Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M20.6133 2.5V8.17998H18.7383V2.5H20.6133Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.2773 2.5V8.17998H9.40234V2.5H11.2773Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.66016 4.32617H26.3477V27.5003H3.66016V4.32617ZM5.53516 6.20117V25.6253H24.4727V6.20117H5.53516Z" fill="#3D3D3D"/>
+                </svg>
+                <div class="name">Data</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+              <div class="name-wraper" id="shop">
+                <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M2.5 4.81055H27.5V13.4501H26.5625C25.6757 13.4501 24.9832 14.1507 24.9832 14.9992C24.9832 15.8472 25.6751 16.5472 26.5625 16.5472H27.5V25.1855H2.5V16.5472H3.4375C4.32489 16.5472 5.01679 15.8472 5.01679 14.9992C5.01679 14.199 4.37458 13.5477 3.4375 13.5477H2.5V4.81055ZM4.375 6.68555V11.7935C5.7984 12.1687 6.89179 13.3862 6.89179 14.9992C6.89179 16.5793 5.82358 17.8926 4.375 18.2951V23.3105H25.625V18.2951C24.1764 17.8926 23.1082 16.5793 23.1082 14.9992C23.1082 13.4196 24.1761 12.1051 25.625 11.7023V6.68555H4.375Z" fill="#3D3D3D"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M15.0017 8.83203L16.8452 12.326L20.7378 12.9996L17.9845 15.8325L18.5468 19.7428L15.0017 17.9996L11.4566 19.7428L12.019 15.8325L9.26562 12.9996L13.1583 12.326L15.0017 8.83203ZM15.0017 12.8501L14.3864 14.0164L13.0871 14.2412L14.0061 15.1868L13.8184 16.4921L15.0017 15.9102L16.1851 16.4921L15.9974 15.1868L16.9164 14.2412L15.6171 14.0164L15.0017 12.8501Z" fill="#3D3D3D"/>
+                </svg>
+                <div class="name">Shop</div>
+                <svg class="icon arrow" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M6.2499 9.29883L14.9999 18.0488L23.7499 9.29883L25.0757 10.6247L14.9999 20.7005L4.92407 10.6247L6.2499 9.29883Z" fill="white"/>
+                </svg>
+              </div>
+
+            </div>
+
+            <div class="d-table__table js-table-parent">
+
+              <!-- <div class="row">
+                <div class="select"></div>
+                <div class="column" id="c-name">
+                  <span class="value">v11-36</span>
+                </div>
+                <div class="column" id="c-category">
+                  <span class="bg-value">Sneakers</span>
+                </div>
+                <div class="column" id="c-material">
+                  <span class="bg-value">Lekure</span>
+                </div>
+                <div class="column" id="c-gender">
+                  <span class="bg-value">Male</span>
+                </div>
+                <div class="column" id="c-stock">
+                  <span class="bg-value">23</span>
+                </div>
+                <div class="column" id="c-price">
+                  <span class="value">16.00L</span>
+                </div>
+                <div class="column" id="c-discount">
+                  <span class="bg-value">10%</span>
+                </div>
+                <div class="column" id="c-variations">
+                  <span class="bg-value">3</span>
+                </div>
+                <div class="column" id="c-date">
+                  <span class="value">11/03/2026</span>
+                </div>
+                <div class="column" id="c-shop">
+                  <div class="checkbox-wraper">
+                    <span class="checkbox-name">No</span>
+                    <div class="checkbox"></div>
+                  </div>
+                </div>
+              </div> -->
+              
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div class="footer__container">
+      <div class="footer__parent">
+        <div class="footer__left-wraper">
+          <h2 class="logo">Logo</h2>
+          <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <button class="button"><span>Zbulo produktet</span></button>
+        </div>
+        <div class="footer__right-wraper">
+          <div class="footer__wraper">
+            <h4 class="footer__header">Kategorite:</h4>
+            <p class="footer__text">Boots</p>
+            <p class="footer__text">Boots</p>
+            <p class="footer__text">Boots</p>
+            <p class="footer__text">Boots</p>
+            <p class="footer__text">Boots</p>
+          </div>
+          <div class="footer__wraper">
+            <h4 class="footer__header">Kontakt:</h4>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0007 1.76172L23.1244 11.2934L22.1483 12.4324L12.0007 3.73708L1.85297 12.4324L0.876953 11.2934L12.0007 1.76172Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.84375 9.41016V20.5011H19.1613V9.41016H20.6613V22.0011H3.34375V9.41016H4.84375Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.75 11.9551L12.75 16.8635L11.25 16.8635L11.25 11.9551L12.75 11.9551Z" fill="white"/>
+              </svg>
+              <p class="text">Rruga 5 maji Tirane</p>
+            </div>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+               <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
+              </svg>
+              <p class="text">+355 69 555 5555</p>
+            </div>
+            <div class="footer__child">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.16667 7.79688L12.0399 12.5695L17.9131 7.79688L18.8591 8.96099L12.0399 14.5023L5.2207 8.96099L6.16667 7.79688Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M1.25 2.25H22.75V21.75H1.25V2.25ZM2.75 3.75V20.25H21.25V3.75H2.75Z" fill="white"/>
+              </svg>
+              <p class="text">Bshoes@gmail.com</p>
+            </div>
+            <h4 class="footer__header">Rrjetet Sociale:</h4>
+            <div class="footer__child">
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35 13H35.02M14 4H34C39.5228 4 44 8.47715 44 14V34C44 39.5228 39.5228 44 34 44H14C8.47715 44 4 39.5228 4 34V14C4 8.47715 8.47715 4 14 4ZM32 22.74C32.2468 24.4045 31.9625 26.1044 31.1875 27.598C30.4125 29.0916 29.1863 30.3028 27.6833 31.0593C26.1802 31.8159 24.4769 32.0792 22.8156 31.8119C21.1543 31.5445 19.6195 30.7602 18.4297 29.5703C17.2398 28.3805 16.4555 26.8457 16.1881 25.1844C15.9208 23.5231 16.1841 21.8198 16.9407 20.3167C17.6972 18.8137 18.9084 17.5875 20.402 16.8125C21.8956 16.0375 23.5955 15.7532 25.26 16C26.9578 16.2518 28.5297 17.0429 29.7434 18.2566C30.9571 19.4703 31.7482 21.0422 32 22.74Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36 4H30C27.3478 4 24.8043 5.05357 22.9289 6.92893C21.0536 8.8043 20 11.3478 20 14V20H14V28H20V44H28V28H34L36 20H28V14C28 13.4696 28.2107 12.9609 28.5858 12.5858C28.9609 12.2107 29.4696 12 30 12H36V4Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg class="icon-social" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M46 6.00058C44.0848 7.35153 41.9642 8.3848 39.72 9.06058C38.5155 7.6756 36.9147 6.69396 35.1341 6.24843C33.3535 5.8029 31.479 5.91497 29.7642 6.56949C28.0493 7.224 26.5769 8.38938 25.546 9.90801C24.515 11.4266 23.9754 13.2253 24 15.0606V17.0606C20.4853 17.1517 17.0025 16.3722 13.862 14.7915C10.7215 13.2107 8.02063 10.8779 6 8.00058C6 8.00058 -2 26.0006 16 34.0006C11.8811 36.7965 6.97431 38.1984 2 38.0006C20 48.0006 42 38.0006 42 15.0006C41.9982 14.4435 41.9446 13.8878 41.84 13.3406C43.8812 11.3276 45.3217 8.78601 46 6.00058Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="copyright__container">
+      <div class="copyright__content">
+        <p class="text">@2025 BS SHoes. Te gjitha te drejtat e rezervuara</p>
+        <p class="text">Te gjitha materialet dhe grafikate e ketij website jane te mdrojutra nga e drejta e autorit. Nuk lejohet kopjimi apo perdorimi i tyre, as pjeserisht, pa lejen perkatese</p>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="/js/dashboard"></script>
+</body>
+</html>

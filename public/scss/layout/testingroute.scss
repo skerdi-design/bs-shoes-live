@@ -1,0 +1,22 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.grid-parent{
+  width: 100%;
+  border: 1px solid black;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  margin-top: 2rem;
+
+
+  .item{
+    border: 2px solid black;
+    height: 400px;
+    
+  }
+}
+

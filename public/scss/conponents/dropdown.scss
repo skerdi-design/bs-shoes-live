@@ -1,0 +1,100 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.dropdown{
+  // border: 1px solid blue;
+  // width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+
+  &__header{
+    // border: 1px solid black;
+    padding: 0.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+
+    .text{
+      font-size: toRem(18);
+      color: $main-dark-color;
+      font-weight: 500;
+      pointer-events: none;
+    }
+    .sortertext{
+      margin-left: 12px;
+      width: 130px;
+      font-size: toRem(14);
+      color: $main-orange-color;
+      font-weight: 400;
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+
+
+
+
+  &__body.closed{
+    transform: scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+  }
+  &__body{
+    border: 1px solid rgb(179, 179, 179);
+    position: absolute;
+    width: 200px;
+    max-height: 300px;
+    z-index: 2;
+    right: 0;
+    top: calc(100% + 12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $main-white-color;
+    transform-origin: right top;
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: all;
+    transition: 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+  }
+  &__parent{
+    // border: 1px solid rgb(0, 0, 0);
+    width: 100%;
+    height: 100%;
+
+  }
+  &__track{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0.5rem;
+    // border: 1px solid rgb(255, 0, 0);
+  }
+  &__child:hover{
+    background-color: $main-grey-color;
+  }
+  &__child{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // border: 1px solid black;
+    cursor: pointer;
+
+    .text{
+      pointer-events: none;
+      font-size: toRem(14);
+      color: $main-orange-color;
+      padding: 0.3rem 0;
+    }
+  }
+
+}
