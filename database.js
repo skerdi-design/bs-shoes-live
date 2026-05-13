@@ -1,39 +1,20 @@
-// export async function resetDB(pool) {
-//   const query = `
-//     DROP TABLE IF EXISTS 
-//     order_inventory,
-//     orders,
-//     stocks,
-//     inventory,
-//     slider_data,
-//     catalog_data,
-//     sales_sales,
-//     products,
-//     users,
-//     categories,
-//     genders,
-//     colors,
-//     sizes,
-//     materials
-//     CASCADE;`
-//   ;
-
-//   try {
-//     await pool.query(query);
-//     console.log('All tables dropped');
-//   } catch (error) {
-//     console.error('Error:', error);
-//   } 
-//   // finally {
-//   //   await pool.end(); // only when closing the server
-//   // }
-// }
 export async function resetDB(pool) {
   const query = `
     DROP TABLE IF EXISTS 
+    order_inventory,
+    orders,
+    stocks,
+    inventory,
     slider_data,
     catalog_data,
-    sales_data,
+    sales_sales,
+    products,
+    users,
+    categories,
+    genders,
+    colors,
+    sizes,
+    materials
     CASCADE;`
   ;
 
@@ -47,6 +28,25 @@ export async function resetDB(pool) {
   //   await pool.end(); // only when closing the server
   // }
 }
+// export async function resetDB(pool) {
+//   const query = `
+//     DROP TABLE IF EXISTS 
+//     slider_data,
+//     catalog_data,
+//     sales_data,
+//     CASCADE;`
+//   ;
+
+//   try {
+//     await pool.query(query);
+//     console.log('All tables dropped');
+//   } catch (error) {
+//     console.error('Error:', error);
+//   } 
+//   // finally {
+//   //   await pool.end(); // only when closing the server
+//   // }
+// }
 
 export async function createTables(pool) {
   const createTablesSQL = `
@@ -316,7 +316,7 @@ export async function getTableData(pool) {
 
   try {
     const tables =  await pool.query(query);
-    console.log(tables);
+    // console.log(tables);
   } catch (error) {
     console.error("Error checking tables", error.message);
   }

@@ -100,14 +100,50 @@ const pool = new Pool({
 
 // resetDB(pool);
 // createTables(pool);
+
 // createIndexes(pool);
+
 // seedCategories(pool);
+
 // seedColors(pool);
+
 // seedGender(pool);
+
 // seedMaterials(pool);
+
 // seedSizes(pool);
+
 // updateDateFunction(pool);
+
 // getTableData(pool);
+
+export async function initDB(pool) {
+  try {
+    // await resetDB(pool);
+
+    await createTables(pool);
+
+    await createIndexes(pool);
+
+    await seedCategories(pool);
+    await seedColors(pool);
+    await seedGender(pool);
+    await seedMaterials(pool);
+    await seedSizes(pool);
+
+    await updateDateFunction(pool);
+
+    await getTableData(pool);
+
+    console.log("DB fully initialized 🚀");
+
+  } catch (err) {
+    console.error("DB init failed:", err);
+  }
+}
+
+initDB(pool);
+
 
 
 // populateProducts(pool,["Blue Oversized",2,3,1,1400,10,"Premium cotton fit",true]);
@@ -135,8 +171,10 @@ app.get('/products/:type', async (req,res)=>{
 
 app.get('/products/:id/full', async (req, res) => {
   try {
+    
     const productId = req.params.id;
-
+    
+    console.log(productId);
     // ---------- PRODUCT INFO ----------
     const productQuery = `
       SELECT
@@ -2392,7 +2430,7 @@ app.put('/orders/status', async (req, res) => {
 
   try {
     const { ids, status } = req.body;
-    console.log(ids,status);
+    // console.log(ids,status);
     
 
     if (!Array.isArray(ids) || ids.length === 0) {

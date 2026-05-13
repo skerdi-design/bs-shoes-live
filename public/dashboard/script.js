@@ -1621,7 +1621,7 @@ async function getCatalogData(){
   getSliderData();
   getCatalogData();
 
-  fullProduct = await getFullProduct();
+  // fullProduct = await getFullProduct();
   table.products = Products;
   table.fillerData = fillerData;
   table.buildTable(Products);

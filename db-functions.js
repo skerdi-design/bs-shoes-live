@@ -688,7 +688,7 @@ export async function getInventory(pool) {
 
   try {
     const data =  await pool.query(query);
-    console.log(data.rows);
+    // console.log(data.rows);
   } catch (error) {
     console.error("Didn't get inventory", error.message);
   }
@@ -699,14 +699,14 @@ export async function getStocks(pool) {
 
   try {
     const data =  await pool.query(query);
-    console.log(data.rows);
+    // console.log(data.rows);
   } catch (error) {
     console.error("Didn't get stocks", error.message);
   }
 }
 
 export async function deleteProduct(pool,id) {
-  console.log(id)
+  // console.log(id)
    const query = `DELETE
     FROM products
     WHERE id=$1`
@@ -714,7 +714,7 @@ export async function deleteProduct(pool,id) {
 
   try {
     const data =  await pool.query(query,[id]);
-    console.log('data removed');
+    // console.log('data removed');
   } catch (error) {
     console.error("Didn't remove data", error.message);
   }
