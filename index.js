@@ -2551,7 +2551,7 @@ app.post('/orders/export', async (req, res) => {
       }, 0);
 
       // Column 1 → order_id
-      row.getCell(1).value = Number(order.id);
+      row.getCell(1).value = order.id;
 
       // Column 4 → username
       row.getCell(4).value = order.username;
@@ -2563,7 +2563,7 @@ app.post('/orders/export', async (req, res) => {
       row.getCell(6).value = order.address;
 
       // Column 8 → phone
-      row.getCell(8).value = Number(order.phone);
+      row.getCell(8).value = order.phone;
 
       // Column 15 → total price
       row.getCell(15).value = totalPrice;

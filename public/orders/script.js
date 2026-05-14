@@ -196,6 +196,7 @@ class Orders {
           // update class
           item.ele.classList.remove('pending', 'checked', 'scanned');
           item.ele.classList.add('downloaded');
+          item.ele.querySelector('.js-origin').innerHTML = 'Downloaded';
         }
       });
 
@@ -258,6 +259,7 @@ class Orders {
           // update class
           item.ele.classList.remove('pending', 'downloaded', 'scanned');
           item.ele.classList.add('checked');
+          item.ele.querySelector('.js-origin').innerHTML = 'Checked';
         }
       });
 
@@ -433,6 +435,7 @@ class Orders {
         'checked'
       );
       item.ele.classList.add('scanned');
+      item.ele.querySelector('.js-origin').innerHTML = 'Scanned';
     });
   }
 
@@ -911,7 +914,7 @@ class Orders {
             <div class="main-order__status-parent">
               <div class="status-wraper">
                 <p class="status-name">Status:</p>
-                <p class="status">${order.status==0?'Default':order.status==1?'Downloaded':order.status==2?'Checked':'Scanned'}</p>
+                <p class="status js-origin">${order.status==0?'Default':order.status==1?'Downloaded':order.status==2?'Checked':'Scanned'}</p>
               </div>
               <div class="origin-wraper">
                 <p class="origin-name">Origjina:</p>
