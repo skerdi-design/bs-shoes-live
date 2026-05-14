@@ -414,7 +414,7 @@ const params = new URLSearchParams({
   discount: "",
   sort: "",
   page: '1',
-  limit: '10',
+  limit: '30',
 });
 
 const fetchProducts = async () => {

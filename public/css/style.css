@@ -4224,7 +4224,7 @@ body {
 }
 
 .overlay__filter-sort {
-  z-index: 3;
+  z-index: 4;
   position: fixed;
   right: 0;
   top: 0;
@@ -4625,7 +4625,6 @@ body {
   user-select: none;
   cursor: pointer;
   margin-top: 16px;
-  border: 1px solid black;
 }
 
 .product {

@@ -140,7 +140,7 @@ class Wishlist {
 
       const data = await response.json();
       this.data = data.data || [];
-      console.log(this.data.data);
+      console.log(this.data);
       
 
 
@@ -162,6 +162,8 @@ class Wishlist {
     this.data.forEach(item=>{
       const ele = document.createElement('a');
       ele.className = 'card';
+      console.log(item);
+      
       ele.href = `/product/${item.product_id}/${item.variant_id}`;
 
       let uid = `${item.product_id}${item.variant_id}`;
@@ -182,7 +184,7 @@ class Wishlist {
             <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
           </svg>
         </div>
-        <a href="/product/${item.product_id}/${item.inventory_id}" class="card__cart-button">
+        <a href="/product/${item.product_id}/${item.variant_id}" class="card__cart-button">
           <span class="text">Shto ne shporte</span>
         </a>
         <div class="card__status ${Number(item.total_stock)==0?'stock':''}">

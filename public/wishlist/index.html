@@ -14,260 +14,6 @@
 
   <div class="overlay"></div>
 
-  <div class="overlay__filter-sort">
-    <div class="overlay__filter-sort__container">
-      <div class="filter">
-            <div class="filter__header">
-              <p class="filter__title">Filter & Sort:</p>
-              <div id="remove-filter-butt" class="filter__close-wraper">
-                <svg class="icon close" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2871 9.23427L9.25576 23.2656L6.71289 20.7228L20.7443 6.69141L23.2871 9.23427Z" fill="white"/>
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2443 6.68555L23.285 20.7292L20.7419 23.2718L6.70117 9.22815L9.2443 6.68555Z" fill="white"/>
-                </svg>
-                <div class="close">Close</div>
-              </div>
-            </div>
-
-            <div class="filter__body js-filters-body">
-
-              <div class="filter__menu closed type--checklist js-sort-parent">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Rendit sipas</div>
-                  <div class="filter__sort-text">Me te Rejave</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track">
-
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="name_asc" data-name="Alfabetit A-Z">
-                      <p class="textbox">Alfabetit A-Z</p>
-                    </div>
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="name_desc" data-name="Alfabetit Z-A">
-                      <p class="textbox">Alfabetit Z-A</p>
-                    </div>
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="price_asc" data-name="Cmimit Low-High">
-                      <p class="textbox">Cmimit Low-High</p>
-                    </div>
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="price_desc" data-name="Cmimit High-Low">
-                      <p class="textbox">Cmimit High-Low</p>
-                    </div>
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="date_desc" data-name="Me te Rejave">
-                      <p class="textbox">Me te Rejave</p>
-                    </div>
-                    <div class="filter__checklist-wraper js-sort-overlaybutton" data-sort="date_asc" data-name="Me te Vjetrave">
-                      <p class="textbox">Me te Vjetrave</p>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--smallChecklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Emri</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track">
-
-                    <div class="filter__checklist-wraper">
-                      <input type="text" placeholder="Emri i produktit" class="js-name-input">
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--checklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Kategorite</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="categories" data-head="Kategoria">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Atlete</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--checklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Materiali</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="materials" data-head="Materiali">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Atlete</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--checklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Ngjyrat</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="colors" data-head="Ngjyra">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Atlete</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--smallChecklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Gjinia</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="genders" data-head="Gjinia">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Meshkuj</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--buttons">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Madhesia</div>
-                </div>
-                <!-- bottom container -->
-                 <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="sizes" data-head="Madhesia">
-
-                    <!-- <div class="filter__buttons-wraper">
-                      <span class="number">38</span>
-                    </div>
-                    <div class="filter__buttons-wraper selected">
-                      <span class="number">39</span>
-                    </div>
-                    <div class="filter__buttons-wraper">
-                      <span class="number">40</span>
-                    </div>
-                    <div class="filter__buttons-wraper">
-                      <span class="number">41</span>
-                    </div>
-                    <div class="filter__buttons-wraper">
-                      <span class="number">42</span>
-                    </div>
-                    <div class="filter__buttons-wraper">
-                      <span class="number">43</span>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--price-slider">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Cmimi</div>
-                </div>
-                <!-- bottom container -->
-                 <div class="filter__bot-container">
-                  <div class="filter__bot-track">
-
-                    <div class="filter__price-slider-wraper">
-                      <div id="price-slider-overlay"></div>
-                    </div>
-                    <div class="filter__price-wraper">
-                      <div class="text-wraper">
-                        <p class="price low-price-overlay">0.00 L</p>
-                      </div>
-                      <div class="text-wraper">
-                        <p class="price high-price-overlay">1000.00 L</p>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--smallChecklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Disponueshmeria</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="availability" data-head="Disponueshmeria">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Ne Stock</p>
-                    </div>
-                    <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Out of Stock</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-              <div class="filter__menu closed type--smallChecklist">
-                <div class="filter__line"></div>
-                <div class="filter__line"></div>
-                <div class="filter__top-container">
-                  <div class="filter__filter-name">Ulje</div>
-                </div>
-                <!-- bottom container -->
-                <div class="filter__bot-container">
-                  <div class="filter__bot-track js-filter-element" data-type="discount" data-head="Ulje">
-
-                    <!-- <div class="filter__checklist-wraper">
-                      <div class="box"></div>
-                      <p class="textbox">Produkte me Ulje</p>
-                    </div> -->
-
-                  </div>
-                </div>
-              </div>
-
-
-            </div>
-
-              
-          </div>
-
-    </div>
-  </div>
-
   <div class="cart-overlay" id="overlay-option"> <!--open-->
     <div class="cart-overlay__title">
       <div class="cart-overlay__title-wraper">
@@ -289,7 +35,6 @@
     </div>
     <div class="cart-overlay__items js-cart-parent">
 
-
     </div>
     <div class="cart-overlay__total">
       <div class="line"></div>
@@ -298,17 +43,76 @@
         <p class="total-number js-total-amount">6.000.00Lek</p>
       </div>
       <p class="text">Taksat dhe shpenzimet e transportit llogariten në arkë</p>
-      <button class="button"><span>Perfundo porosine</span></button>
-      <p class="lookCart">Shiko shporten</p>
+      <a href="/checkout" class="button"><span>Perfundo porosine</span></a>
+      <a href="/cart" class="lookCart">Shiko shporten</a>
     </div>
   </div>
 
-  <div class="copyright">
-    <div class="copyright__container">
-      <div class="copyright__content">
-        <p class="text">@2025 BS SHoes. Te gjitha te drejtat e rezervuara</p>
+  <div class="menu-overlay js-menu-overlay" id="overlay-menu">
+
+    <div class="menu-overlay__title">
+      <div class="menu-overlay__title-wraper">
+        <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 22H27.7129V24H3.71289V22Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 14H27.7129V16H3.71289V14Z" fill="#3D3D3D"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M3.71289 6H27.7129V8H3.71289V6Z" fill="#3D3D3D"/>
+        </svg>
+        <div class="text">menu</div>
+      </div>
+      <div id="remove-menu-butt " class="menu-overlay__close-wraper js-remove-menu">
+        <svg class="icon close" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2871 9.23427L9.25576 23.2656L6.71289 20.7228L20.7443 6.69141L23.2871 9.23427Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2443 6.68555L23.285 20.7292L20.7419 23.2718L6.70117 9.22815L9.2443 6.68555Z" fill="white"/>
+        </svg>
+        <div class="text close">Close</div>
       </div>
     </div>
+
+    <div class="menu-overlay__options-wraper">
+      <a href="/shop?categories=1" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Atlete</p>
+      </a>
+      <a href="/shop?categories=2" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Kepuce</p>
+      </a>
+      <a href="/shop?categories=3" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Cizme</p>
+      </a>
+      <a href="/shop?categories=4" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Sandale</p>
+      </a>
+      <a href="/shop?categories=5" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Kambale</p>
+      </a>
+      <a href="/shop?categories=6" class="menu-overlay__option">
+        <div class="line"></div>
+        <p class="text">Shapka</p>
+      </a>
+    </div>
+
+    <div class="menu-overlay__contact-wraper">
+      <div class="menu-overlay__option">
+        <div class="line"></div>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
+        </svg>
+        <p class="text">+355 69 555 5555</p>
+      </div>
+      <div class="menu-overlay__option">
+        <div class="line"></div>
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M6.16667 7.79688L12.0399 12.5695L17.9131 7.79688L18.8591 8.96099L12.0399 14.5023L5.2207 8.96099L6.16667 7.79688Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M1.25 2.25H22.75V21.75H1.25V2.25ZM2.75 3.75V20.25H21.25V3.75H2.75Z" fill="white"/>
+        </svg>
+        <p class="text">Bshoes@gmail.com</p>
+      </div>
+    </div>
+
   </div>
 
   <div class="navBar">
@@ -321,37 +125,37 @@
             <h1 class="logo">Logo</h1>
           </a>
           <div class="navBar--desktop__options-parent">
-            <a href="/shop?categorie=1" class="navBar--desktop__options-child">
+            <a href="/shop?categories=1" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Atlete</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categorie=2" class="navBar--desktop__options-child">
+            <a href="/shop?categories=2" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Kepuce</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categorie=3" class="navBar--desktop__options-child">
+            <a href="/shop?categories=3" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Cizme</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categorie=4" class="navBar--desktop__options-child">
+            <a href="/shop?categories=4" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Sandale</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categorie=5" class="navBar--desktop__options-child">
+            <a href="/shop?categories=5" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Kambale</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categorie=6" class="navBar--desktop__options-child">
+            <a href="/shop?categories=6" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
                 <p class="text">Shapka</p>
                 <div class="line"></div>
@@ -400,9 +204,9 @@
               </div>
             </div>
           </div>
-          <div class="navBar--mobile__logo-parent">
+          <a href="/" class="navBar--mobile__logo-parent">
             <div class="logo">Logo</div>
-          </div>
+          </a>
           <div class="navBar--mobile__links-parent">
             <div class="navBar--mobile__links-child js-openCart-butt">
               <div class="navBar--mobile__icon-wraper">
@@ -417,7 +221,7 @@
                 </svg>
               </div>
             </div>
-            <a href="/" class="navBar--mobile__links-child">
+            <a href="/wishlist" class="navBar--mobile__links-child">
               <div class="navBar--mobile__icon-wraper">
                 <div class="notification">
                   <span class="number js-wishlist-number-mobile">0</span>
@@ -452,11 +256,11 @@
     <div class="wishlist__container">
       <div class="wishlist__parent loading">
         <div class="wishlist__products-wraper js-wishlist-parent">
+          <!-- <div class="wishlist__card"></div>
           <div class="wishlist__card"></div>
           <div class="wishlist__card"></div>
           <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div>
+          <div class="wishlist__card"></div> -->
           <!-- <div class="shop__card">
             <div class="card">
               <div class="card__image-parent">
