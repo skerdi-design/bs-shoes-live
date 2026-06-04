@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
   <link rel="stylesheet" href="/css">
 
+  <title>Checkout</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/image/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/image/favicon-16x16.png">
+  <link rel="shortcut icon" href="/image/favicon.ico">
 </head>
 <body>
  
@@ -99,29 +102,25 @@
     </div>
 
     <div class="menu-overlay__options-wraper">
-      <a href="/shop?categories=1" class="menu-overlay__option">
+      <a href="/shop?genders=1" class="menu-overlay__option">
         <div class="line"></div>
-        <p class="text">Atlete</p>
+        <p class="text">Meshkuj</p>
       </a>
-      <a href="/shop?categories=2" class="menu-overlay__option">
+      <a href="/shop?genders=2" class="menu-overlay__option">
         <div class="line"></div>
-        <p class="text">Kepuce</p>
+        <p class="text">Femra</p>
       </a>
-      <a href="/shop?categories=3" class="menu-overlay__option">
+      <a href="/shop?discount=true" class="menu-overlay__option">
         <div class="line"></div>
-        <p class="text">Cizme</p>
+        <p class="text">Zbritje</p>
       </a>
-      <a href="/shop?categories=4" class="menu-overlay__option">
+      <a href="/shop?sort=date_desc" class="menu-overlay__option">
         <div class="line"></div>
-        <p class="text">Sandale</p>
+        <p class="text">Koleksioni i ri</p>
       </a>
-      <a href="/shop?categories=5" class="menu-overlay__option">
+      <a href="/shop?genders=3" class="menu-overlay__option">
         <div class="line"></div>
-        <p class="text">Kambale</p>
-      </a>
-      <a href="/shop?categories=6" class="menu-overlay__option">
-        <div class="line"></div>
-        <p class="text">Shapka</p>
+        <p class="text">Femije</p>
       </a>
     </div>
 
@@ -160,42 +159,36 @@
       <div class="navBar--desktop loading">
         <div class="navBar--desktop__parents-wraper">
           <a href="/" class="navBar--desktop__logo-parent">
-            <h1 class="logo">Logo</h1>
+            <img class="logo" src="/image/logo1.svg" alt="">
           </a>
           <div class="navBar--desktop__options-parent">
-            <a href="/shop?categories=1" class="navBar--desktop__options-child">
+            <a href="/shop?genders=1" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
-                <p class="text">Atlete</p>
+                <p class="text">Meshkuj</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categories=2" class="navBar--desktop__options-child">
+            <a href="/shop?genders=2" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
-                <p class="text">Kepuce</p>
+                <p class="text">Femra</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categories=3" class="navBar--desktop__options-child">
+            <a href="/shop?discount=true" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
-                <p class="text">Cizme</p>
+                <p class="text">Zbritje</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categories=4" class="navBar--desktop__options-child">
+            <a href="/shop?sort=date_desc" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
-                <p class="text">Sandale</p>
+                <p class="text">Koleksioni i ri</p>
                 <div class="line"></div>
               </div>
             </a>
-            <a href="/shop?categories=5" class="navBar--desktop__options-child">
+            <a href="/shop?genders=3" class="navBar--desktop__options-child">
               <div class="navBar--desktop__wraper">
-                <p class="text">Kambale</p>
-                <div class="line"></div>
-              </div>
-            </a>
-            <a href="/shop?categories=6" class="navBar--desktop__options-child">
-              <div class="navBar--desktop__wraper">
-                <p class="text">Shapka</p>
+                <p class="text">Femije</p>
                 <div class="line"></div>
               </div>
             </a>
@@ -243,7 +236,7 @@
             </div>
           </div>
           <a href="/" class="navBar--mobile__logo-parent">
-            <div class="logo">Logo</div>
+            <img class="logo" src="/image/logo1.svg" alt="">
           </a>
           <div class="navBar--mobile__links-parent">
             <div class="navBar--mobile__links-child js-openCart-butt">
@@ -423,18 +416,18 @@
     <div class="footer__container">
       <div class="footer__parent">
         <div class="footer__left-wraper">
-          <h2 class="logo">Logo</h2>
+          <img src="/image/logo1.svg" class="logo">
           <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-          <button class="button"><span>Zbulo produktet</span></button>
+          <a href="/shop" class="button"><span>Zbulo produktet</span></a>
         </div>
         <div class="footer__right-wraper">
           <div class="footer__wraper">
             <h4 class="footer__header">Kategorite:</h4>
-            <p class="footer__text">Boots</p>
-            <p class="footer__text">Boots</p>
-            <p class="footer__text">Boots</p>
-            <p class="footer__text">Boots</p>
-            <p class="footer__text">Boots</p>
+            <a href="/shop?genders=1" class="footer__text">Meshkuj</a>
+            <a href="/shop?genders=2" class="footer__text">Femra</a>
+            <a href="/shop?discount=true" class="footer__text">Zbritje</a>
+            <a href="/shop?sort=date_desc" class="footer__text">Koleksioni i ri</a>
+            <a href="/shop?genders=3" class="footer__text">Femije</a>
           </div>
           <div class="footer__wraper">
             <h4 class="footer__header">Kontakt:</h4>

@@ -53,29 +53,47 @@ observer.observe(shop1);
 
 
 
-const cartButt = document.querySelector("#navbar-cart-butt");
-const removeMenuButt = document.querySelector('#remove-menu-butt');
-const cartButtMobile = document.querySelector("#navbar-cart-butt-mobile");
-const removeButt = document.querySelector("#remove-overlay-butt");
-const overlayOption = document.querySelector("#overlay-option");
+// const cartButt = document.querySelector("#navbar-cart-butt");
+// const removeMenuButt = document.querySelector('#remove-menu-butt');
+// const cartButtMobile = document.querySelector("#navbar-cart-butt-mobile");
+// const removeButt = document.querySelector("#remove-overlay-butt");
+// const overlayOption = document.querySelector("#overlay-option");
+// const overlay = document.querySelector('.overlay');
+
+// removeButt.addEventListener('click',()=>{
+//   overlayOption.classList.toggle('open');
+//   overlay.classList.toggle('open')
+// })
+// cartButt.addEventListener('click',()=>{
+//   overlayOption.classList.toggle('open');
+//   overlay.classList.toggle('open')
+// })
+// cartButtMobile.addEventListener('click',()=>{
+//   overlayOption.classList.toggle('open');
+//   overlay.classList.toggle('open')
+// })
+// overlay.addEventListener('click',()=>{
+//   overlayOption.classList.toggle('open');
+//   overlay.classList.toggle('open')
+// })
+
+let menuOverlay = document.querySelector('.js-menu-overlay');
+let menuOverlayButt = document.querySelector(".js-menu-overlay-butt");
+let removeButt = document.querySelector(".js-remove-menu");
 const overlay = document.querySelector('.overlay');
 
-removeButt.addEventListener('click',()=>{
-  overlayOption.classList.toggle('open');
-  overlay.classList.toggle('open')
-})
-cartButt.addEventListener('click',()=>{
-  overlayOption.classList.toggle('open');
-  overlay.classList.toggle('open')
-})
-cartButtMobile.addEventListener('click',()=>{
-  overlayOption.classList.toggle('open');
-  overlay.classList.toggle('open')
-})
-overlay.addEventListener('click',()=>{
-  overlayOption.classList.toggle('open');
-  overlay.classList.toggle('open')
-})
+menuOverlayButt.addEventListener('click',(e)=>{
+  menuOverlay.classList.add('open');
+  overlay.classList.add('open');
+});
+removeButt.addEventListener('click',(e)=>{
+  menuOverlay.classList.remove('open');
+  overlay.classList.remove('open');
+});
+overlay.addEventListener('click',(e)=>{
+  menuOverlay.classList.remove('open');
+  overlay.classList.remove('open');
+});
 
 
 
@@ -123,31 +141,45 @@ class Wishlist {
   }
 
   async fetchData(){
-    this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
-    
-    const items = this.localData.map(item => item.variant_id)
+  this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
 
-    try {
-      const response = await fetch('/inventory/by-variants', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          variant_ids: items
-        })
-      });
+  const items = this.localData.map(item => item.variant_id);
 
-      const data = await response.json();
-      this.data = data.data || [];
-      console.log(this.data);
-      
+  try {
+    const response = await fetch('/inventory/by-variants', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        variant_ids: items
+      })
+    });
 
+    const data = await response.json();
+    this.data = data.data || [];
 
-    } catch (error) {
-      console.error(error);
-    }
+    const validUids = new Set(
+      this.data.map(item =>
+        `${item.product_id}${item.variant_id}`
+      )
+    );
+
+    this.localData = this.localData.filter(item =>
+      validUids.has(item.uid)
+    );
+
+    localStorage.setItem(
+      'wishlist',
+      JSON.stringify(this.localData)
+    );
+
+    this.updateNumber();
+
+  } catch (error) {
+    console.error(error);
   }
+}
 
   checkWishlist(uid){
     let index = this.localData.findIndex(item => item.uid == uid);
@@ -231,7 +263,6 @@ class Wishlist {
 
     })
   }
-  
 }
 
 const wishlist = new Wishlist();
@@ -387,10 +418,15 @@ class Cart {
         if(e.target.hasAttribute('data-remove')){
           let result = this.localData.filter(x => x.uid != item.uid);
           this.localData = result;
+          this.fullData = this.fullData.filter(
+            x => x.uid !== item.uid
+          );
           localStorage.setItem('cart',JSON.stringify(this.localData));
           child.remove();
 
+          this.getData();
           this.updateNumber ();
+          this.updateTotal();
         }
         if(e.target.hasAttribute('data-add')){
           if(item.amount < item.stock){
@@ -401,6 +437,7 @@ class Cart {
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
             this.updateNumber();
+            this.updateTotal();
           }else{
             return;
           }
@@ -414,6 +451,7 @@ class Cart {
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
             this.updateNumber();
+            this.updateTotal();
           }else if(item.amount == 1){
             return;
           }
@@ -429,6 +467,37 @@ class Cart {
     let totalItems = this.localData.length;
     this.cartNumber.innerHTML = totalItems;
     this.cartNumberMobile.innerHTML = totalItems;
+    const total = this.fullData.reduce((sum, item) => {
+      const price = Number(item.price);
+      const discount = Number(item.discount);
+
+      const discountedPrice =
+        price - (price * discount / 100);
+
+      return sum + (discountedPrice * item.amount);
+    }, 0);
+
+    this.totalAmount.innerHTML = `${total.toFixed(2)} Lek`;
+  }
+
+  async validateLocalStorage() {
+    const validUids = new Set(
+      this.data.map(item =>
+        `${item.product_id}${item.variant_id}${item.size_id}`
+      )
+    );
+
+    this.localData = this.localData.filter(item =>
+      validUids.has(item.uid)
+    );
+
+    localStorage.setItem(
+      'cart',
+      JSON.stringify(this.localData)
+    );
+  }
+
+  updateTotal() {
     const total = this.fullData.reduce((sum, item) => {
       const price = Number(item.price);
       const discount = Number(item.discount);
@@ -510,7 +579,11 @@ const fetchProducts = async () => {
 
 
 
-
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
 
 // shop.eventlistener();
 
@@ -525,6 +598,7 @@ const fetchProducts = async () => {
   await cart.mergeData();
   cart.updateCart();
   cart.eventListener();
+  cart.validateLocalStorage();
 
   // await shop.getProducts();
   // await fetchProducts();

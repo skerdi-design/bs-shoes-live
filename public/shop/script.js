@@ -1549,7 +1549,11 @@ async function getAuthUser () {
 
 
 
-
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
 
 
 

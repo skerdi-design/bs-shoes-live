@@ -141,7 +141,7 @@ export async function initDB(pool) {
   }
 }
 
-initDB(pool);
+// initDB(pool);
 
 
 
@@ -3976,6 +3976,8 @@ app.get('/user', async (req, res) => {
 
 app.get('/logout',async (req,res)=>{
   req.session.reset();
+  console.log(req.session);
+  
 
   res.json({ success: true});
 })
@@ -4081,9 +4083,9 @@ app.get("/:page", (req, res, next) => {
 
   const isLoggedIn = req.session.userId != null;
 
-  // if (!isLoggedIn && protectedPages.includes(pageText)) {
-  //   return res.redirect("/");
-  // }
+  if (!isLoggedIn && protectedPages.includes(pageText)) {
+    return res.redirect("/");
+  }
 
   if (!allowedPages.includes(pageText)) {
     next();

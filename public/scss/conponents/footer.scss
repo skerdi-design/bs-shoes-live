@@ -52,12 +52,9 @@
     }
 
     .logo{
-      color: $main-white-color;
-      font-weight: 600;
-      font-size: toRem(40);
-      line-height: 28px;
+      width: 110px;
       @include bp-max(phone){
-        font-size: toRem(36);
+        width: 90px;
       }
     }
     .text{

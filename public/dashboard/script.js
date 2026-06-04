@@ -1696,6 +1696,12 @@ async function getFilterData (object) {
 
 let logout = document.querySelector('.logout-button');
 
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
 logout.addEventListener('click',async (e)=>{
   const response = await fetch(`/logout`);
   const data = await response.json();

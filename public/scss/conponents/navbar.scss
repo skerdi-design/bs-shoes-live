@@ -92,14 +92,10 @@
       align-items: center;
       cursor: pointer;
       min-width: 20px;
+      // border: 1px solid black;
 
       .logo{
-        font-size: toRem(36);
-        color: $main-dark-color-alpha;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-        font-weight: 600;
-        transition: 0.1s ease-out;
+        width: 80px;
       }
 
       &:hover{
@@ -129,7 +125,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-left: 3vw;
+      margin-left: 2vw;
 
       @include bp-max(md){
         margin-left: 2vw;
@@ -301,10 +297,7 @@
       transform: translatex(-50%);
 
       .logo{
-        font-size: toRem(24);
-        color: $main-dark-color;
-        padding: 0 1rem 0 1rem;
-        font-weight: 600;
+        width: 80px;
       }
     }
     

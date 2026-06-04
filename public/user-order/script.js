@@ -50,6 +50,9 @@ window.addEventListener('load', async () => {
   }
 
 });
+
+
+
 const name = document.querySelector('.js-name');
 const email = document.querySelector('.js-email');
 const address = document.querySelector('.js-address');
@@ -116,3 +119,10 @@ function buildOrderDetails (data) {
     parent.appendChild(row);
   });
 }
+
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});

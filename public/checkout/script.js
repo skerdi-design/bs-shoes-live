@@ -101,9 +101,12 @@ overlay.addEventListener('click',(e)=>{
 class Wishlist {
   constructor () {
     this.localData = [];
+    this.data = [];
 
     this.wishlistNumber = document.querySelector('.js-wishlist-number');
     this.wishlistNumberMobile = document.querySelector('.js-wishlist-number-mobile');
+
+    this.wishlistParent = document.querySelector('.js-wishlist-parent');
 
   }
 
@@ -137,12 +140,128 @@ class Wishlist {
     }
   }
 
+  async fetchData(){
+  this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+  const items = this.localData.map(item => item.variant_id);
+
+  try {
+    const response = await fetch('/inventory/by-variants', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        variant_ids: items
+      })
+    });
+
+    const data = await response.json();
+    this.data = data.data || [];
+
+    const validUids = new Set(
+      this.data.map(item =>
+        `${item.product_id}${item.variant_id}`
+      )
+    );
+
+    this.localData = this.localData.filter(item =>
+      validUids.has(item.uid)
+    );
+
+    localStorage.setItem(
+      'wishlist',
+      JSON.stringify(this.localData)
+    );
+
+    this.updateNumber();
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
   checkWishlist(uid){
     let index = this.localData.findIndex(item => item.uid == uid);
     if(index >= 0){
       return true;
     }
     return false;
+  }
+
+  buildWishlist(){
+    this.wishlistParent.innerHTML = '';
+    this.data.forEach(item=>{
+      const ele = document.createElement('a');
+      ele.className = 'card';
+      console.log(item);
+      
+      ele.href = `/product/${item.product_id}/${item.variant_id}`;
+
+      let uid = `${item.product_id}${item.variant_id}`;
+      let result = this.checkWishlist(uid);
+
+      const price = parseFloat(item.price);
+      const discountPercent = parseFloat(item.discount);
+
+      const discountedPrice = Math.round(price - (price * discountPercent / 100));
+
+      ele.innerHTML = `
+        <div class="card__image-parent">
+        <div class="card__image-child">
+          <img class="image" src="${item.img1}" alt="">
+        </div>
+        <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
+          <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
+          </svg>
+        </div>
+        <a href="/product/${item.product_id}/${item.variant_id}" class="card__cart-button">
+          <span class="text">Shto ne shporte</span>
+        </a>
+        <div class="card__status ${Number(item.total_stock)==0?'stock':''}">
+          <p class="text-new">New</p>
+          <p class="text-sale">Ulje 20%</p>
+          <p class="text-stock">Sold out</p>
+        </div>
+      </div>
+
+      <div class="card__info-parent">
+        <div class="card__name-wraper">
+          <p class="name">${item.name}</p>
+          <p class="price">${discountedPrice} Lek</p>
+        </div>
+        <div class="card__color-wraper">
+          <p class="type">${item.categorie}</p>
+          <p class="discount">${item.discount>0?price+" Lek":''}</p>
+        </div>
+      </div>
+      `;
+
+      ele.addEventListener('click',(e)=>{
+        console.log(e.target.hasAttribute('data-wishlist'));
+        if(e.target.hasAttribute('data-wishlist')){
+          e.preventDefault();
+          let product = {
+            product_id:item.product_id,
+            variant_id:item.variant_id,
+            uid:`${item.product_id}${item.variant_id}`,
+          };
+
+          let result = this.addWishlist(product);
+          
+          console.log(result);
+          if(result){
+            ele.querySelector('.card__wishlist').classList.add('clicked');
+          }else{
+            ele.querySelector('.card__wishlist').classList.remove('clicked');
+          }
+        }
+      })
+
+      this.wishlistParent.appendChild(ele);
+
+    })
   }
 }
 
@@ -254,7 +373,7 @@ class Checkout {
           user_name: this.nameInput.value + ' ' + this.surnameInput.value,
           user_address: this.addressInput.value,
           user_phone: this.phoneInput.value,
-          user_email: this.emailInput.value,
+          user_email: this.emailInput.value.toLowerCase(),
           created_from:this.user?'Bs_Shoes':'User'
         },
 
@@ -393,10 +512,16 @@ window.addEventListener('pageshow', (event) => {
     window.location.reload();
   }
 });
+window.addEventListener('load', () => {
+  document.querySelectorAll('form').forEach(form => {
+    form.reset();
+  });
+});
 
 
 (async () => {
   await wishlist.getData();
+  await wishlist.fetchData();
 
   await checkout.getAuthUser();
   await checkout.getData();
