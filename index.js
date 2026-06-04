@@ -97,20 +97,20 @@ const pool = new Pool({
 //   console.log("connected with DB!!!");
 // });
 
-resetDB(pool);
-createTables(pool);
+// resetDB(pool);
+// createTables(pool);
 
 // createIndexes(pool);
 
 // seedCategories(pool);
 
-seedColors(pool);
+// seedColors(pool);
 
-seedGender(pool);
+// seedGender(pool);
 
 // seedMaterials(pool);
 
-seedSizes(pool);
+// seedSizes(pool);
 
 // updateDateFunction(pool);
 
@@ -118,7 +118,7 @@ seedSizes(pool);
 
 export async function initDB(pool) {
   try {
-    // await resetDB(pool);
+    await resetDB(pool);
 
     await createTables(pool);
 
@@ -132,7 +132,7 @@ export async function initDB(pool) {
 
     await updateDateFunction(pool);
 
-    await getTableData(pool);
+    // await getTableData(pool);
 
     console.log("DB fully initialized 🚀");
 
@@ -141,7 +141,7 @@ export async function initDB(pool) {
   }
 }
 
-// initDB(pool);
+initDB(pool);
 
 
 
