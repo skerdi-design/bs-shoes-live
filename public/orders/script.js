@@ -105,6 +105,7 @@ class Orders {
     this.checked = [];
     this.scanned = [];
     this.allOrders = [];
+    this.returned = [];//3
 
 
     this.filterButton = document.querySelector('.js-filter-button');
@@ -127,6 +128,8 @@ class Orders {
 
     this.paginationParent = document.querySelector('.js-pagination-parent');
     this.scrollDom = document.querySelector('.js-scroll-dom');
+
+    this.markAllButton = document.querySelector('.js-mark-all')
   }
 
   eventListeners () {
@@ -140,19 +143,14 @@ class Orders {
         }else{
           this.filterData = await this.getDoneFilterData(e.target.getAttribute('data-value'));
         }
-        console.log(this.filterData);
         //if there are no objects ====================================================================================================================
         this.createFilters(e.target.getAttribute('data-value'),this.filterData);
-
-        console.log(this.filterData);
         
         if (this.filterData.ids == null) {
           console.log('No filter data available');
           return;
         }
 
-        this.filterCounter++;
-        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
       }else{
         return;
       }
@@ -162,7 +160,8 @@ class Orders {
     this.downloadExcelButt.addEventListener('click', async (e)=>{
       console.log('downloading excel');
 
-      if(this.orders.length == 0) return
+      if(this.orders.length == 0) return;
+      if(this.radioState == true) return;
 
       let response = await this.updateStatuses(this.orders,'downloaded');
       //prepare for excel downloading ==================================================================
@@ -196,7 +195,7 @@ class Orders {
           // update class
           item.ele.classList.remove('pending', 'checked', 'scanned');
           item.ele.classList.add('downloaded');
-          item.ele.querySelector('.js-origin').innerHTML = 'Downloaded';
+          item.ele.querySelector('.js-status').innerHTML = 'Downloduar';
         }
       });
 
@@ -259,7 +258,7 @@ class Orders {
           // update class
           item.ele.classList.remove('pending', 'downloaded', 'scanned');
           item.ele.classList.add('checked');
-          item.ele.querySelector('.js-origin').innerHTML = 'Checked';
+          item.ele.querySelector('.js-status').innerHTML = 'U Pranua';
         }
       });
 
@@ -310,6 +309,7 @@ class Orders {
           // update class
           item.ele.classList.remove('pending', 'downloaded', 'scanned');
           item.ele.classList.add('checked');
+          item.ele.querySelector('.js-status').innerHTML = 'U Pranua';
         }
       });
       
@@ -317,8 +317,11 @@ class Orders {
 
     this.barcodeScanner.addEventListener('keydown',async (e)=>{
       if (e.key === 'Enter') {
-        let result = await this.updateStatuses([e.target.value],'scanned');
-        this.scannOrder(e.target.value);
+
+        const value = Number(String(e.target.value).replace('ORD100', ''));
+
+        let result = await this.updateStatuses([value],'scanned');
+        this.scannOrder(`${value}`);
         e.target.value = '';
       }
     })
@@ -345,13 +348,29 @@ class Orders {
       }
 
     })
+
+    this.markAllButton.addEventListener('click', async (e)=>{
+      this.allOrders.forEach(async order=>{
+        console.log(order);
+
+        let data = await fetch(`/orders/${order.id}/done`, {
+          method: 'PUT'
+        });
+        let response = await data.json();
+
+        if(response.success){
+          const element = document.querySelector(`[data-id="${order.id}"]`);
+          element.remove();
+        }
+      })
+
+    })
   }
 
   async updateStatuses(array,status) {
     const orderIds = Array.isArray(array) && typeof array[0] === 'object'
     ? array.map(item => item.id)
     : array;
-    console.log(orderIds);
     
 
     let response =  await fetch('/orders/status', {
@@ -386,9 +405,20 @@ class Orders {
 
     const url = window.URL.createObjectURL(blob);
 
+    const disposition = res.headers.get('Content-Disposition');
+
+    let filename = 'orders.xlsx';
+
+    if (disposition) {
+      const match = disposition.match(/filename="?([^"]+)"?/);
+      if (match) {
+        filename = match[1];
+      }
+    }
+
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'orders.xlsx';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -409,34 +439,21 @@ class Orders {
     return data;
   }
 
-  scannOrder(id){
+  async scannOrder(id){
     console.log(id);
     
     const targetId = Number(id);
 
-    this.scanned = this.scanned || [];
-    // move from checked → scanned
-    this.checked = this.checked.filter(order => {
-      if (order.id == targetId) {
-        order.status = 3; // or whatever "scanned" status is
-        this.scanned.push(order);
-        return false; // remove from checked
-      }
-      return true;
+    let data = await fetch(`/orders/${id}/done`, {
+      method: 'PUT'
     });
+    let response = await data.json();
 
-
-    this.elements.forEach(item => {
-      if (item.data.id != targetId) return;
-      item.data.status = 3;
-      item.ele.classList.remove(
-        'pending',
-        'downloaded',
-        'checked'
-      );
-      item.ele.classList.add('scanned');
-      item.ele.querySelector('.js-origin').innerHTML = 'Scanned';
-    });
+    if(response.success){
+      const element = document.querySelector(`[data-id="${targetId}"]`);
+      element.remove();
+    }
+    
   }
 
   createFilters(type,data){
@@ -445,6 +462,10 @@ class Orders {
       console.log('No filter data available');
       return;
     }
+    
+    
+    // console.log(!data || typeof data !== 'object' || Object.keys(data).length === 0);
+    
     //if there are no objects ====================================================================================================================
     // if (!Array.isArray(data) || data.length === 0) {
     //   console.log('No filter data available');
@@ -452,30 +473,64 @@ class Orders {
     // }
     switch (type) {
       case 'names':
-        this.createFilter('Emri',data.names,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Emri',data.names,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'ids':
-        this.createFilter('Id',data.ids,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Id',data.ids,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'created_from':
-        this.createFilter('Origjina',data.created_from,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Origjina',data.created_from,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'statuses':
-        this.createFilter('Statusi',data.statuses,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Statusi',data.statuses,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'product_names':
-        this.createFilter('Emri i Produktit',data.product_names,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Emri i Produktit',data.product_names,this.filtersParent,type,this.fillerData,data)){
+          return
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'colors':
+        if (!Array.isArray(data.colors)) break;
         const colors = data.colors.map(item => item.color);
-        this.createFilter('Ngjyra',colors,this.filtersParent,'color_id',this.fillerData,data);
+        if (!this.createFilter('Ngjyra',colors,this.filtersParent,'color_id',this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'sizes':
+        if (!Array.isArray(data.sizes)) return;
         const sizes = data.sizes.map(item => item.size);
-        this.createFilter('Madhesia',sizes,this.filtersParent,'size_id',this.fillerData,data);
+        if (!this.createFilter('Madhesia',sizes,this.filtersParent,'size_id',this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'amounts':
-        this.createFilter('Sasia',data.amounts,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Sasia',data.amounts,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       case 'dates':
         const uniqueDates = [
@@ -489,7 +544,11 @@ class Orders {
             })
           )
         ];
-        this.createFilter('Data',uniqueDates,this.filtersParent,type,this.fillerData,data);
+        if (!this.createFilter('Data',uniqueDates,this.filtersParent,type,this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
       default:
         break;
@@ -497,6 +556,10 @@ class Orders {
   }
 
   createFilter(type,data,parent,engType,fillerData,allData){
+    if(data == null) return false;
+    console.log(data);
+    
+    
     let filter = document.createElement('div');
     filter.className = 'd-filters__dropMenuParent';
 
@@ -612,6 +675,8 @@ class Orders {
     this.filters.push({type:engType,filter:filter,drop:drop,selector:selector});
     
     parent.appendChild(filter);
+
+    return true;
   }
 
   async getData(name,filter,fillerData,allData){
@@ -785,28 +850,23 @@ class Orders {
     this.pagination = data.pagination;
     
     console.log(data);
-    this.buildPagination()
+    this.buildPagination();
   }
 
   async fetchDoneOrders () {
     const res = await fetch(`/orders-inventory-done?${paramsURL}`);
     const data = await res.json();
     this.allOrders = data.orders;
+    console.log(this.allOrders);
+    
+    
 
-    // this.orders = data.orders.filter(order => order.status === 0);
+    this.scanned = data.orders.filter(order => order.status === 3);
 
-    // this.downloaded = data.orders.filter(order => order.status === 1);
-
-    // this.checked = data.orders.filter(order => order.status === 2);
-
-    // this.scanned = data.orders.filter(order => order.status === 3);
-
-    // console.log(this.orders,this.downloaded,this.checked,this.scanned);
+    this.returned = data.orders.filter(order => order.status === 4);
 
     this.pagination = data.pagination;
-    this.buildPagination()
-    
-    console.log(data);
+    this.buildPagination();
   }
 
   async getFilterData (object) {
@@ -825,6 +885,7 @@ class Orders {
     }
 
   }
+
   async getDoneFilterData (object) {
     try {
       const response = await fetch(`/orders-done/${object}`);
@@ -843,14 +904,19 @@ class Orders {
   }
 
   buildOrders() {
-    console.log('building orders');
+    console.log(this.radioState);
+
     
     this.orderParent.innerHTML = '';
 
-    this.allOrders.forEach(order =>{
+    for (const order of this.allOrders){
       let firstItem = order.orders[0];
+      if(firstItem == undefined){
+        continue;
+      }
       let ele = document.createElement('div');
-      ele.className = `d-orders__order ${order.status==0?'Default':order.status==1?'downloaded':order.status==2?'checked':'scanned'}`;
+      ele.className = `d-orders__order ${order.status==0?'Default':order.status==1?'downloaded':order.status==2?'checked':order.status==3?'scanned':'returned'}`;
+      ele.setAttribute('data-id',order.id);
       
       const price = parseFloat(firstItem.price);
       const discountPercent = parseFloat(firstItem.discount);
@@ -871,8 +937,8 @@ class Orders {
 
 
       ele.innerHTML = `
-        <div class="mark-button" data-mark='mark'>
-          <span>Mark as done</span>
+        <div class="mark-button" ${this.radioState? "data-return='return'":"data-mark='mark'"}>
+          <span>${this.radioState?'Rimbursim':'Perfundo'}</span>
         </div>
 
         <div class="main-order">
@@ -883,7 +949,7 @@ class Orders {
                 <img src="${firstItem.img1}" alt="" class="img">
               </div>
               <div class="order-id">
-                <p class="id">${order.id}</p>
+                <p class="id">ORD100${order.id}</p>
               </div>
             </div>
             <div class="main-order__info-parent">
@@ -914,7 +980,7 @@ class Orders {
             <div class="main-order__status-parent">
               <div class="status-wraper">
                 <p class="status-name">Status:</p>
-                <p class="status js-origin">${order.status==0?'Default':order.status==1?'Downloaded':order.status==2?'Checked':'Scanned'}</p>
+                <p class="status js-status">${order.status==0?'Krijuar':order.status==1?'Downloduar':order.status==2?'U Pranua':order.status==2?'Skanuar':'I Kthyer'}</p>
               </div>
               <div class="origin-wraper">
                 <p class="origin-name">Origjina:</p>
@@ -932,6 +998,11 @@ class Orders {
       
 
       ele.addEventListener('click',async (e)=>{
+        console.log(e.target.hasAttribute('data-mark'),e.target.hasAttribute('data-return'));
+        console.log(order.id);
+        // return
+        
+
         if(e.target.hasAttribute('data-mark')){
           console.log(order.id);
 
@@ -943,9 +1014,44 @@ class Orders {
           if(response.success){
             ele.remove();
           }
-          
+          return;
         }
-      })
+        //refund function
+        if(e.target.hasAttribute('data-return')){
+          console.log(order.status == 4);
+          
+          if(order.status == 4){
+            return;
+          }
+          order.status = 4;
+          
+          // console.log(order.id,e.currentTarget);
+          let element = e.currentTarget;
+
+          let response =  await fetch('/orders-add/status', {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              ids: [order.id],
+              status: 'returned',
+            })
+          });
+
+          const result = await response.json();
+          
+          element.classList.remove(
+            'pending',
+            'downloaded',
+            'checked',
+            'returned'
+          );
+          element.classList.add('returned');
+          element.querySelector('.js-status').innerHTML = 'Kthyer';
+          return;
+        }
+      });
 
       for (let i = 1; i < order.orders.length; i++) {
         let product = order.orders[i];
@@ -994,7 +1100,7 @@ class Orders {
 
       this.orderParent.appendChild(ele);
 
-    })
+    }
 
   }
 
@@ -1119,21 +1225,4 @@ orders.eventListeners();
   await orders.buildOrders();
 
   orders.buildPagination();
-  // console.log(orders.orders);
-  
-  // await orders.getFilterData();
-  // Products = await getProducts();
-  // fillerData = await getFillerData();
-  // console.log(fillerData);
-
-  // getSliderData();
-  // getCatalogData();
-
-  // fullProduct = await getFullProduct();
-  // table.products = Products;
-  // table.fillerData = fillerData;
-  // table.buildTable(Products);
-
-  // overlay.eventListeners();
-  // overlay.buildDropdowns();
 })();

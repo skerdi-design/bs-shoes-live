@@ -231,6 +231,7 @@ class Wishlist {
 
     })
   }
+  
 }
 
 const wishlist = new Wishlist();

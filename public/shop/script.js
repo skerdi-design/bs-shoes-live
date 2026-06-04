@@ -76,32 +76,67 @@ overlay.addEventListener('click',(e)=>{
   menuOverlay.classList.remove('open');
   overlay.classList.remove('open');
 });
-// removeButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButtMobile.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// overlay.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
 
 
 
+
+// class Wishlist {
+//   constructor () {
+//     this.localData = [];
+
+//     this.wishlistNumber = document.querySelector('.js-wishlist-number');
+//     this.wishlistNumberMobile = document.querySelector('.js-wishlist-number-mobile');
+
+//   }
+
+//   getData () {
+//     this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
+//     this.updateNumber();
+//   }
+
+//   updateNumber () {
+//     let totalItems = this.localData.length;
+//     this.wishlistNumber.innerHTML = totalItems;
+//     this.wishlistNumberMobile.innerHTML = totalItems;
+//   }
+
+//   addWishlist (product) {
+//     let index = this.localData.findIndex(item => item.uid == product.uid);
+
+//     if(index >= 0){
+//       let array = this.localData.filter(item => item.uid != product.uid);
+//       this.localData = array;
+//       console.log(this.localData);
+//       localStorage.setItem('wishlist',JSON.stringify(this.localData));
+//       this.updateNumber();
+//       return false;
+//     }else{
+//       this.localData.push(product);
+//       console.log(this.localData);
+//       localStorage.setItem('wishlist',JSON.stringify(this.localData));
+//       this.updateNumber()
+//       return true;
+//     }
+//   }
+
+//   checkWishlist(uid){
+//     let index = this.localData.findIndex(item => item.uid == uid);
+//     if(index >= 0){
+//       return true;
+//     }
+//     return false;
+//   }
+// }
 
 class Wishlist {
   constructor () {
     this.localData = [];
+    this.data = [];
 
     this.wishlistNumber = document.querySelector('.js-wishlist-number');
     this.wishlistNumberMobile = document.querySelector('.js-wishlist-number-mobile');
+
+    this.wishlistParent = document.querySelector('.js-wishlist-parent');
 
   }
 
@@ -135,12 +170,128 @@ class Wishlist {
     }
   }
 
+  async fetchData(){
+  this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+  const items = this.localData.map(item => item.variant_id);
+
+  try {
+    const response = await fetch('/inventory/by-variants', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        variant_ids: items
+      })
+    });
+
+    const data = await response.json();
+    this.data = data.data || [];
+
+    const validUids = new Set(
+      this.data.map(item =>
+        `${item.product_id}${item.variant_id}`
+      )
+    );
+
+    this.localData = this.localData.filter(item =>
+      validUids.has(item.uid)
+    );
+
+    localStorage.setItem(
+      'wishlist',
+      JSON.stringify(this.localData)
+    );
+
+    this.updateNumber();
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
   checkWishlist(uid){
     let index = this.localData.findIndex(item => item.uid == uid);
     if(index >= 0){
       return true;
     }
     return false;
+  }
+
+  buildWishlist(){
+    this.wishlistParent.innerHTML = '';
+    this.data.forEach(item=>{
+      const ele = document.createElement('a');
+      ele.className = 'card';
+      console.log(item);
+      
+      ele.href = `/product/${item.product_id}/${item.variant_id}`;
+
+      let uid = `${item.product_id}${item.variant_id}`;
+      let result = this.checkWishlist(uid);
+
+      const price = parseFloat(item.price);
+      const discountPercent = parseFloat(item.discount);
+
+      const discountedPrice = Math.round(price - (price * discountPercent / 100));
+
+      ele.innerHTML = `
+        <div class="card__image-parent">
+        <div class="card__image-child">
+          <img class="image" src="${item.img1}" alt="">
+        </div>
+        <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
+          <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
+          </svg>
+        </div>
+        <a href="/product/${item.product_id}/${item.variant_id}" class="card__cart-button">
+          <span class="text">Shto ne shporte</span>
+        </a>
+        <div class="card__status ${Number(item.total_stock)==0?'stock':''}">
+          <p class="text-new">New</p>
+          <p class="text-sale">Ulje 20%</p>
+          <p class="text-stock">Sold out</p>
+        </div>
+      </div>
+
+      <div class="card__info-parent">
+        <div class="card__name-wraper">
+          <p class="name">${item.name}</p>
+          <p class="price">${discountedPrice} Lek</p>
+        </div>
+        <div class="card__color-wraper">
+          <p class="type">${item.categorie}</p>
+          <p class="discount">${item.discount>0?price+" Lek":''}</p>
+        </div>
+      </div>
+      `;
+
+      ele.addEventListener('click',(e)=>{
+        console.log(e.target.hasAttribute('data-wishlist'));
+        if(e.target.hasAttribute('data-wishlist')){
+          e.preventDefault();
+          let product = {
+            product_id:item.product_id,
+            variant_id:item.variant_id,
+            uid:`${item.product_id}${item.variant_id}`,
+          };
+
+          let result = this.addWishlist(product);
+          
+          console.log(result);
+          if(result){
+            ele.querySelector('.card__wishlist').classList.add('clicked');
+          }else{
+            ele.querySelector('.card__wishlist').classList.remove('clicked');
+          }
+        }
+      })
+
+      this.wishlistParent.appendChild(ele);
+
+    })
   }
 }
 
@@ -297,10 +448,15 @@ class Cart {
         if(e.target.hasAttribute('data-remove')){
           let result = this.localData.filter(x => x.uid != item.uid);
           this.localData = result;
+          this.fullData = this.fullData.filter(
+            x => x.uid !== item.uid
+          );
           localStorage.setItem('cart',JSON.stringify(this.localData));
           child.remove();
 
+          this.getData();
           this.updateNumber ();
+          this.updateTotal();
         }
         if(e.target.hasAttribute('data-add')){
           if(item.amount < item.stock){
@@ -311,6 +467,7 @@ class Cart {
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
             this.updateNumber();
+            this.updateTotal();
           }else{
             return;
           }
@@ -324,6 +481,7 @@ class Cart {
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
             this.updateNumber();
+            this.updateTotal();
           }else if(item.amount == 1){
             return;
           }
@@ -339,6 +497,37 @@ class Cart {
     let totalItems = this.localData.length;
     this.cartNumber.innerHTML = totalItems;
     this.cartNumberMobile.innerHTML = totalItems;
+    const total = this.fullData.reduce((sum, item) => {
+      const price = Number(item.price);
+      const discount = Number(item.discount);
+
+      const discountedPrice =
+        price - (price * discount / 100);
+
+      return sum + (discountedPrice * item.amount);
+    }, 0);
+
+    this.totalAmount.innerHTML = `${total.toFixed(2)} Lek`;
+  }
+
+  async validateLocalStorage() {
+    const validUids = new Set(
+      this.data.map(item =>
+        `${item.product_id}${item.variant_id}${item.size_id}`
+      )
+    );
+
+    this.localData = this.localData.filter(item =>
+      validUids.has(item.uid)
+    );
+
+    localStorage.setItem(
+      'cart',
+      JSON.stringify(this.localData)
+    );
+  }
+
+  updateTotal() {
     const total = this.fullData.reduce((sum, item) => {
       const price = Number(item.price);
       const discount = Number(item.discount);
@@ -429,34 +618,7 @@ const fetchProducts = async () => {
 
 
 
-//pagination
-/* 
-<div class="button direction">
-  <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M20.7012 6.24965L11.9512 14.9997L20.7012 23.7497L19.3753 25.0755L9.29952 14.9997L19.3753 4.92383L20.7012 6.24965Z" fill="white"/>
-  </svg>
-</div>
-<div class="button">
-  <span class="text">1</span>
-</div>
-<div class="button">
-  <span class="text">2</span>
-</div>
-<div class="button selected">
-  <span class="text">3</span>
-</div>
-<div class="button">
-  <span class="text">4</span>
-</div>
-<div class="button">
-  <span class="text">5</span>
-</div>
-<div class="button direction">
-  <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29883 23.7503L18.0488 15.0003L9.29883 6.25035L10.6247 4.92452L20.7005 15.0003L10.6247 25.0762L9.29883 23.7503Z" fill="white"/>
-  </svg>
-</div>
-*/
+
 
 class Shop {
 
@@ -510,25 +672,25 @@ class Shop {
     this.behaviourSlider = document.getElementById('price-slider');
 
     noUiSlider.create(this.behaviourSlider, {
-      start: [0, 1000],
-      step: 1,
+      start: [0, 10000],
+      step: 10,
       behaviour: 'drag',
       connect: true,
       range: {
         min: 0,
-        max: 1000
+        max: 10000
       }
     });
 
     this.behaviourSliderOverlay = document.getElementById('price-slider-overlay');
     noUiSlider.create(this.behaviourSliderOverlay, {
-      start: [0, 1000],
-      step: 1,
+      start: [0, 10000],
+      step: 10,
       behaviour: 'drag',
       connect: true,
       range: {
         min: 0,
-        max: 1000
+        max: 10000
       }
     });
   }
@@ -561,6 +723,14 @@ class Shop {
         if (element) {
           element.click();
         }
+
+        const eleArr = document.querySelectorAll(`[data-type="${type}"] [data-id="${id}"]`)
+        console.log(eleArr);
+
+        eleArr.forEach(ele=>{
+          ele.classList.add('checked')
+        })
+        
       });
     });
 
@@ -583,7 +753,7 @@ class Shop {
       params.set('sort', sort);
       params.set('page',1)
       url.search = params.toString();
-      window.history.pushState({}, '', url);
+      // window.history.pushState({}, '', url);
 
       const sortElement = document.querySelector(
         `[data-sort="${sort}"]`
@@ -1005,7 +1175,7 @@ class Shop {
     params.set('sort',value);
     params.set('page',1);
     url.search = params.toString();
-    window.history.pushState({}, '', url);
+    // window.history.pushState({}, '', url);
     await this.getProducts();
     // this.inventory = data.data;
     // this.pagination = data.pagination;
@@ -1033,6 +1203,8 @@ class Shop {
       }else{
         remove.classList.add('open');
       }
+      console.log(this.filterArr);
+      
       remove.addEventListener('click',(e)=>{
         this.filtersParent.innerHTML = ``;
         this.filterArr.forEach(ele=>{
@@ -1123,6 +1295,15 @@ class Shop {
     }, {});
     // console.log(grouped);
     
+    Object.entries(grouped).forEach(([key, values]) => {
+      if (key === 'price') {
+        params.set('minPrice', values[0][0]);
+        params.set('maxPrice', values[0][1]);
+        return;
+      }
+
+      params.set(key, values.join(','));
+    });
 
     Object.entries(grouped).forEach(([key, values]) => {
       if (!excludedKeys.includes(key) && values.length) {
@@ -1131,15 +1312,15 @@ class Shop {
     });
     params.set('page',1);
     url.search = params.toString();
-    window.history.pushState({}, '', url);
-    // console.log(this.filterArr);
-    
-    // console.log(params.toString());
-    
+
+    // window.history.pushState({}, '', url);
   }
 
   async getProducts(bool = true){
     let data = await fetchProducts();
+
+    console.log(data);
+    
 
     this.inventory = data.data;
     this.pagination = data.pagination;
@@ -1337,11 +1518,14 @@ async function getAuthUser () {
 
 (async () => {
   await wishlist.getData();
+  await wishlist.fetchData();
+  // wishlist.validateLocalStorage();
 
   await cart.getData();
   await cart.mergeData();
   cart.updateCart();
   cart.eventListener();
+  cart.validateLocalStorage();
 
   await shop.getProducts();
   // await fetchProducts();

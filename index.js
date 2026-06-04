@@ -33,7 +33,6 @@ const resend = new Resend('re_Mpq1ji5F_8c338rpyF5FXEkxxMhpVNZdb');
 
 import { resetDB, createTables, createIndexes, getTableData, updateDateFunction, seedCategories, seedColors, seedGender, seedMaterials, seedSizes, populateProducts, populateInventory, populateStocks} from './database.js';
 import { getCategories, getColors, getGenders, getMaterials, getSizes, getProducts, getInventory, getStocks, getValue, getOrderValues, addProduct } from './db-functions.js'
-import { log } from "console";
 
 
 cloudinary.config({
@@ -142,7 +141,7 @@ export async function initDB(pool) {
   }
 }
 
-initDB(pool);
+// initDB(pool);
 
 
 
@@ -472,6 +471,367 @@ app.get('/fullCatalogData',async (req,res)=>{
 
 // inventory =========================================================================================================
 
+// app.get('/inventory', async (req, res) => {
+//   try {
+//     const {
+//       search,
+//       categories,
+//       materials,
+//       genders,
+//       sizes,
+//       colors,
+//       minPrice,
+//       maxPrice,
+//       inStock,
+//       discount,
+//       sort,
+//       page = 1,
+//       limit = 50
+//     } = req.query;
+
+//     let conditions = ['p.inshop = true'];
+//     let values = [];
+//     let i = 1;
+//     const safeLimit = Math.min(Number(limit) || 10, 100);
+//     const safePage = Math.max(Number(page) || 1, 1);
+//     const offset = (safePage - 1) * safeLimit;
+
+//     // 🔍 TEXT SEARCH (pg_trgm)
+//     if (search) {
+//       conditions.push(`p.name ILIKE $${i}`);
+//       values.push(`%${search}%`);
+//       i++;
+//     }
+
+//     // CATEGORY
+//     if (categories) {
+//       conditions.push(`p.categorie_id = ANY($${i})`);
+//       values.push(categories.split(',').map(Number));
+//       i++;
+//     }
+
+//     // MATERIAL
+//     if (materials) {
+//       conditions.push(`p.material_id = ANY($${i})`);
+//       values.push(materials.split(',').map(Number));
+//       i++;
+//     }
+
+//     // GENDER
+//     if (genders) {
+//       conditions.push(`p.gender_id = ANY($${i})`);
+//       values.push(genders.split(',').map(Number));
+//       i++;
+//     }
+
+//     // COLOR
+//     if (colors) {
+//       conditions.push(`i.color_id = ANY($${i})`);
+//       values.push(colors.split(',').map(Number));
+//       i++;
+//     }
+
+//     // PRICE RANGE
+//     if (minPrice) {
+//       conditions.push(`p.price >= $${i}`);
+//       values.push(minPrice);
+//       i++;
+//     }
+
+//     if (maxPrice) {
+//       conditions.push(`p.price <= $${i}`);
+//       values.push(maxPrice);
+//       i++;
+//     }
+
+//     // DISCOUNT
+//     if (discount === 'true') {
+//       conditions.push(`p.discount > 0`);
+//     }
+
+//     // SIZE FILTER (important)
+//     if (sizes) {
+//       conditions.push(`
+//         EXISTS (
+//           SELECT 1 FROM stocks st2
+//           WHERE st2.variant_id = i.id
+//           AND st2.size_id = ANY($${i})
+//         )
+//       `);
+//       values.push(sizes.split(',').map(Number));
+//       i++;
+//     }
+
+//     // STOCK FILTER
+//     if (inStock === 'true') {
+//       conditions.push(`
+//         EXISTS (
+//           SELECT 1 FROM stocks st3
+//           WHERE st3.variant_id = i.id AND st3.stock > 0
+//         )
+//       `);
+//     }
+
+//     if (inStock === 'false') {
+//       conditions.push(`
+//         NOT EXISTS (
+//           SELECT 1 FROM stocks st3
+//           WHERE st3.variant_id = i.id AND st3.stock > 0
+//         )
+//       `);
+//     }
+
+//     // 🧾 SORTING
+//     let orderBy = 'p.created_at DESC';
+
+//     switch (sort) {
+//       case 'name_asc':
+//         orderBy = 'p.name ASC';
+//         break;
+//       case 'name_desc':
+//         orderBy = 'p.name DESC';
+//         break;
+//       case 'price_asc':
+//         orderBy = 'p.price ASC';
+//         break;
+//       case 'price_desc':
+//         orderBy = 'p.price DESC';
+//         break;
+//       case 'date_asc':
+//         orderBy = 'p.created_at ASC';
+//         break;
+//       case 'date_desc':
+//         orderBy = 'p.created_at DESC';
+//         break;
+//       default:
+//       orderBy = 'p.created_at DESC, i.id DESC';
+//     }
+
+//     const countQuery = `
+//       SELECT COUNT(DISTINCT i.id) AS total
+//       FROM inventory i
+//       JOIN products p ON p.id = i.product_id
+//       WHERE ${conditions.join(' AND ')}
+//     `;
+
+//     const countResult = await pool.query(countQuery, values);
+//     const total = Number(countResult.rows[0].total);
+
+//     // pagination params go last
+//     const limitParam = i;
+//     const offsetParam = i + 1;
+
+//     values.push(safeLimit, offset);
+
+//     const query = `
+//       SELECT
+//         i.id AS inventory_id,
+//         p.id AS product_id,
+//         p.name,
+//         p.price,
+//         p.discount,
+//         p.created_at,
+
+//         c.id AS categorie_id,
+//         c.categorie,
+
+//         m.id AS material_id,
+//         m.material,
+
+//         g.id AS gender_id,
+//         g.gender,
+
+//         col.id AS color_id,
+//         col.color,
+
+//         i.img1,
+//         i.img1_id,
+
+//         COALESCE(
+//           json_agg(
+//             DISTINCT jsonb_build_object(
+//               'size_id', s.id,
+//               'size', s.size,
+//               'stock', st.stock
+//             )
+//           ) FILTER (WHERE s.id IS NOT NULL),
+//           '[]'
+//         ) AS sizes
+
+//       FROM inventory i
+//       JOIN products p ON p.id = i.product_id
+//       LEFT JOIN categories c ON c.id = p.categorie_id
+//       LEFT JOIN materials m ON m.id = p.material_id
+//       LEFT JOIN genders g ON g.id = p.gender_id
+//       LEFT JOIN colors col ON col.id = i.color_id
+//       LEFT JOIN stocks st ON st.variant_id = i.id
+//       LEFT JOIN sizes s ON s.id = st.size_id
+
+//       WHERE ${conditions.join(' AND ')}
+
+//       GROUP BY i.id, p.id, c.id, m.id, g.id, col.id
+
+//       ORDER BY ${orderBy}
+
+//       LIMIT $${limitParam}
+//       OFFSET $${offsetParam}
+//     `;
+
+//     const result = await pool.query(query, values);
+
+//     res.json({
+//       data: result.rows,
+//       pagination: {
+//         total,
+//         page: safePage,
+//         limit: safeLimit,
+//         totalPages: Math.ceil(total / safeLimit),
+//         hasNextPage: safePage * safeLimit < total,
+//         hasPrevPage: safePage > 1
+//       }
+//     });
+//     // res.json(result.rows);
+
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ error: 'Server error' });
+//   }
+// });
+
+
+
+// app.get('/inventory', async (req, res) => {
+//   try {
+//     const {
+//       page = 1,
+//       limit = 50
+//     } = req.query;
+
+//     const safeLimit = Math.min(Number(limit) || 50, 100);
+//     const safePage = Math.max(Number(page) || 1, 1);
+//     const offset = (safePage - 1) * safeLimit;
+
+//     const countResult = await pool.query(`
+//       SELECT COUNT(*) AS total
+//       FROM products
+//       WHERE inshop = true
+//     `);
+
+//     const total = Number(countResult.rows[0].total);
+
+//     const query = `
+//       SELECT
+//         i.id AS inventory_id,
+//         p.id AS product_id,
+//         p.name,
+//         p.price,
+//         p.discount,
+//         p.created_at,
+
+//         c.id AS categorie_id,
+//         c.categorie,
+
+//         m.id AS material_id,
+//         m.material,
+
+//         g.id AS gender_id,
+//         g.gender,
+
+//         col.id AS color_id,
+//         col.color,
+
+//         i.img1,
+//         i.img1_id,
+
+//         COALESCE(
+//           json_agg(
+//             DISTINCT jsonb_build_object(
+//               'size_id', s.id,
+//               'size', s.size,
+//               'stock', st.stock
+//             )
+//           ) FILTER (WHERE s.id IS NOT NULL),
+//           '[]'
+//         ) AS sizes
+
+//       FROM (
+//         SELECT DISTINCT ON (product_id)
+//           id,
+//           product_id,
+//           color_id,
+//           img1,
+//           img1_id
+//         FROM inventory
+//         ORDER BY product_id, id
+//       ) i
+
+//       JOIN products p
+//         ON p.id = i.product_id
+
+//       LEFT JOIN categories c
+//         ON c.id = p.categorie_id
+
+//       LEFT JOIN materials m
+//         ON m.id = p.material_id
+
+//       LEFT JOIN genders g
+//         ON g.id = p.gender_id
+
+//       LEFT JOIN colors col
+//         ON col.id = i.color_id
+
+//       LEFT JOIN stocks st
+//         ON st.variant_id = i.id
+
+//       LEFT JOIN sizes s
+//         ON s.id = st.size_id
+
+//       WHERE p.inshop = true
+
+//       GROUP BY
+//         i.id,
+//         i.product_id,
+//         i.color_id,
+//         i.img1,
+//         i.img1_id,
+//         p.id,
+//         c.id,
+//         m.id,
+//         g.id,
+//         col.id
+
+//       ORDER BY p.created_at DESC, p.id DESC
+
+//       LIMIT $1
+//       OFFSET $2
+//     `;
+
+//     const result = await pool.query(query, [
+//       safeLimit,
+//       offset
+//     ]);
+
+//     res.json({
+//       data: result.rows,
+//       pagination: {
+//         total,
+//         page: safePage,
+//         limit: safeLimit,
+//         totalPages: Math.ceil(total / safeLimit),
+//         hasNextPage: safePage * safeLimit < total,
+//         hasPrevPage: safePage > 1
+//       }
+//     });
+
+//   } catch (err) {
+//     console.error(err);
+
+//     res.status(500).json({
+//       error: 'Server error'
+//     });
+//   }
+// });
+
 app.get('/inventory', async (req, res) => {
   try {
     const {
@@ -493,11 +853,12 @@ app.get('/inventory', async (req, res) => {
     let conditions = ['p.inshop = true'];
     let values = [];
     let i = 1;
-    const safeLimit = Math.min(Number(limit) || 10, 100);
+
+    const safeLimit = Math.min(Number(limit) || 50, 100);
     const safePage = Math.max(Number(page) || 1, 1);
     const offset = (safePage - 1) * safeLimit;
 
-    // 🔍 TEXT SEARCH (pg_trgm)
+    // SEARCH
     if (search) {
       conditions.push(`p.name ILIKE $${i}`);
       values.push(`%${search}%`);
@@ -525,14 +886,14 @@ app.get('/inventory', async (req, res) => {
       i++;
     }
 
-    // COLOR
+    // COLOR (first variant only)
     if (colors) {
       conditions.push(`i.color_id = ANY($${i})`);
       values.push(colors.split(',').map(Number));
       i++;
     }
 
-    // PRICE RANGE
+    // PRICE
     if (minPrice) {
       conditions.push(`p.price >= $${i}`);
       values.push(minPrice);
@@ -550,25 +911,29 @@ app.get('/inventory', async (req, res) => {
       conditions.push(`p.discount > 0`);
     }
 
-    // SIZE FILTER (important)
+    // SIZE
     if (sizes) {
       conditions.push(`
         EXISTS (
-          SELECT 1 FROM stocks st2
+          SELECT 1
+          FROM stocks st2
           WHERE st2.variant_id = i.id
           AND st2.size_id = ANY($${i})
         )
       `);
+
       values.push(sizes.split(',').map(Number));
       i++;
     }
 
-    // STOCK FILTER
+    // STOCK
     if (inStock === 'true') {
       conditions.push(`
         EXISTS (
-          SELECT 1 FROM stocks st3
-          WHERE st3.variant_id = i.id AND st3.stock > 0
+          SELECT 1
+          FROM stocks st3
+          WHERE st3.variant_id = i.id
+          AND st3.stock > 0
         )
       `);
     }
@@ -576,58 +941,91 @@ app.get('/inventory', async (req, res) => {
     if (inStock === 'false') {
       conditions.push(`
         NOT EXISTS (
-          SELECT 1 FROM stocks st3
-          WHERE st3.variant_id = i.id AND st3.stock > 0
+          SELECT 1
+          FROM stocks st3
+          WHERE st3.variant_id = i.id
+          AND st3.stock > 0
         )
       `);
     }
 
-    // 🧾 SORTING
+    // SORTING
     let orderBy = 'p.created_at DESC';
 
     switch (sort) {
       case 'name_asc':
         orderBy = 'p.name ASC';
         break;
+
       case 'name_desc':
         orderBy = 'p.name DESC';
         break;
+
       case 'price_asc':
         orderBy = 'p.price ASC';
         break;
+
       case 'price_desc':
         orderBy = 'p.price DESC';
         break;
+
       case 'date_asc':
         orderBy = 'p.created_at ASC';
         break;
+
       case 'date_desc':
         orderBy = 'p.created_at DESC';
         break;
+
       default:
-      orderBy = 'p.created_at DESC, i.id DESC';
+        orderBy = 'p.created_at DESC';
     }
 
+    // COUNT
     const countQuery = `
-      SELECT COUNT(DISTINCT i.id) AS total
-      FROM inventory i
-      JOIN products p ON p.id = i.product_id
+      WITH first_inventory AS (
+        SELECT DISTINCT ON (product_id)
+          id,
+          product_id,
+          color_id
+        FROM inventory
+        ORDER BY product_id, id
+      )
+
+      SELECT COUNT(DISTINCT p.id) AS total
+
+      FROM products p
+      JOIN first_inventory i
+        ON i.product_id = p.id
+
       WHERE ${conditions.join(' AND ')}
     `;
 
     const countResult = await pool.query(countQuery, values);
     const total = Number(countResult.rows[0].total);
 
-    // pagination params go last
     const limitParam = i;
     const offsetParam = i + 1;
 
     values.push(safeLimit, offset);
 
+    // DATA QUERY
     const query = `
+      WITH first_inventory AS (
+        SELECT DISTINCT ON (product_id)
+          id,
+          product_id,
+          color_id,
+          img1,
+          img1_id
+        FROM inventory
+        ORDER BY product_id, id
+      )
+
       SELECT
         i.id AS inventory_id,
         p.id AS product_id,
+
         p.name,
         p.price,
         p.discount,
@@ -659,18 +1057,55 @@ app.get('/inventory', async (req, res) => {
           '[]'
         ) AS sizes
 
-      FROM inventory i
-      JOIN products p ON p.id = i.product_id
-      LEFT JOIN categories c ON c.id = p.categorie_id
-      LEFT JOIN materials m ON m.id = p.material_id
-      LEFT JOIN genders g ON g.id = p.gender_id
-      LEFT JOIN colors col ON col.id = i.color_id
-      LEFT JOIN stocks st ON st.variant_id = i.id
-      LEFT JOIN sizes s ON s.id = st.size_id
+      FROM first_inventory i
+
+      JOIN products p
+        ON p.id = i.product_id
+
+      LEFT JOIN categories c
+        ON c.id = p.categorie_id
+
+      LEFT JOIN materials m
+        ON m.id = p.material_id
+
+      LEFT JOIN genders g
+        ON g.id = p.gender_id
+
+      LEFT JOIN colors col
+        ON col.id = i.color_id
+
+      LEFT JOIN stocks st
+        ON st.variant_id = i.id
+
+      LEFT JOIN sizes s
+        ON s.id = st.size_id
 
       WHERE ${conditions.join(' AND ')}
 
-      GROUP BY i.id, p.id, c.id, m.id, g.id, col.id
+      GROUP BY
+        i.id,
+        i.product_id,
+        i.color_id,
+        i.img1,
+        i.img1_id,
+
+        p.id,
+        p.name,
+        p.price,
+        p.discount,
+        p.created_at,
+
+        c.id,
+        c.categorie,
+
+        m.id,
+        m.material,
+
+        g.id,
+        g.gender,
+
+        col.id,
+        col.color
 
       ORDER BY ${orderBy}
 
@@ -691,11 +1126,13 @@ app.get('/inventory', async (req, res) => {
         hasPrevPage: safePage > 1
       }
     });
-    // res.json(result.rows);
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: 'Server error' });
+
+    res.status(500).json({
+      error: 'Server error'
+    });
   }
 });
 
@@ -721,6 +1158,116 @@ app.get('/orders-done/:type', async (req,res)=>{
   const data = await getOrderValues(pool,true);
   
   res.json(data)
+});
+
+
+app.get('/user-orders/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `
+      WITH order_stats AS (
+        SELECT
+          o.id,
+          o.user_name,
+          o.user_address,
+          o.user_phone,
+          o.user_email,
+          o.date_created,
+          o.created_from,
+          o.status,
+
+          p.id AS product_id,
+          p.name AS product_name,
+
+          c.id AS color_id,
+          c.color,
+
+          i.img1,
+          i.img1_id,
+
+          s.id AS size_id,
+          s.size,
+
+          oi.quantity,
+          oi.price,
+          oi.discount
+
+        FROM orders o
+
+        LEFT JOIN order_inventory oi
+          ON oi.order_id = o.id
+
+        LEFT JOIN products p
+          ON p.id = oi.product_id
+
+        LEFT JOIN inventory i
+          ON i.id = oi.variant_id
+
+        LEFT JOIN colors c
+          ON c.id = i.color_id
+
+        LEFT JOIN sizes s
+          ON s.id = oi.size_id
+
+        WHERE o.id = $1
+      )
+
+      SELECT *
+      FROM order_stats
+      `,
+      [id]
+    );
+
+    if (!result.rows.length) {
+      return res.status(404).json({
+        success: false,
+        message: 'Order not found'
+      });
+    }
+
+    const firstRow = result.rows[0];
+
+    const order = {
+      id: String(firstRow.id),
+      username: firstRow.user_name,
+      address: firstRow.user_address,
+      phone: firstRow.user_phone,
+      email: firstRow.user_email,
+      date_created: firstRow.date_created,
+      created_from: firstRow.created_from,
+      status: firstRow.status,
+
+      orders: result.rows.map(row => ({
+        product_id: String(row.product_id),
+        product_name: row.product_name,
+
+        color_id: String(row.color_id),
+        color: row.color,
+
+        img1: row.img1,
+        img1_id: row.img1_id,
+
+        size_id: String(row.size_id),
+        size: row.size,
+
+        quantity: row.quantity,
+        price: row.price,
+        discount: row.discount
+      }))
+    };
+
+    res.json(order);
+
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      error: 'Server error'
+    });
+  }
 });
 
 
@@ -1220,9 +1767,9 @@ app.get('/orders-inventory-done', async (req, res) => {
 
         WHERE ${conditions.join(' AND ')}
 
-        ORDER BY
-          o.status DESC,
-          o.date_created ASC
+        ORDER BY 
+          o.date_created DESC,
+          o.id DESC
 
         LIMIT $${i++}
         OFFSET $${i++}
@@ -1278,8 +1825,7 @@ app.get('/orders-inventory-done', async (req, res) => {
         ON s.id = oi.size_id
 
       ORDER BY
-        o.status DESC,
-        o.date_created ASC,
+        o.date_created DESC,
         oi.id ASC
     `;
 
@@ -1353,7 +1899,6 @@ app.get('/orders-inventory-done', async (req, res) => {
     res.status(500).json({
       error: 'Internal server error'
     });
-
   }
 });
 
@@ -1544,6 +2089,24 @@ app.put('/orders/:id/done', async (req, res) => {
   }
 });
 
+
+app.get('/sales-data', async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT *
+      FROM sales_data
+    `);
+
+    res.json(result.rows[0] || null);
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch sales data'
+    });
+  }
+});
 
 
 
@@ -1880,7 +2443,7 @@ app.post('/cart/products', async (req, res) => {
 });
 
 
-
+//=================================================================================================================================
 
 app.post('/orders', async (req, res) => {
   const client = await pool.connect();
@@ -1992,33 +2555,74 @@ app.post('/orders', async (req, res) => {
       to: order.user_email,
       subject: `Order #${createdOrder.id} created`,
       html: `
-        <h1>Order Confirmed</h1>
+        <!DOCTYPE html>
+          <html>
+          <body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,sans-serif;">
+            <table style='border-radius:4px;'  width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="padding:40px 20px;">
+                  <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+                    
+                    <tr>
+                      <td style="background:rgb(122, 48, 48);color:#fff;padding:20px;text-align:center; border-radius:8px 8px 0px 0px;">
+                        <h1 style="margin:0;">Order Confirmed</h1>
+                      </td>
+                    </tr>
 
-        <p>Thank you ${order.user_name}</p>
+                    <tr style='color:rgb(61, 61, 61)'>
+                      <td style="padding:30px;">
+                        <p>Pershendetje ${order.user_name},</p>
 
-        <p>Your order has been created successfully.</p>
+                        <p>Faleminderit per Blerjen. Porosia u krye me sukses.</p>
 
-        <h3>Order Details</h3>
+                        <h3>Informacioni i prorosise/h3>
 
-        <p>
-          <strong>Order ID:</strong>
-          ${createdOrder.id}
-        </p>
+                        <table width="100%" cellpadding="10" cellspacing="0">
+                          <tr>
+                            <td><strong>Kodi i prorosise</strong></td>
+                            <td>ORD100${createdOrder.id}</td>
+                          </tr>
 
-        <p>
-          <strong>Total:</strong>
-          ${total.toFixed(2)} Lek
-        </p>
+                          <tr>
+                            <td><strong>Totali</strong></td>
+                            <td>${total.toFixed(2)} Lek</td>
+                          </tr>
 
-        <p>
-          <strong>Address:</strong>
-          ${order.user_address}
-        </p>
+                          <tr>
+                            <td><strong>Telefon</strong></td>
+                            <td>${order.user_phone}</td>
+                          </tr>
 
-        <p>
-          <strong>Phone:</strong>
-          ${order.user_phone}
-        </p>
+                          <tr>
+                            <td><strong>Adresa</strong></td>
+                            <td>${order.user_address}</td>
+                          </tr>
+                        </table>
+
+                        <div style="margin-top:30px;text-align:center;">
+                          <a
+                            href="https://yourwebsite.com/order/${createdOrder.id}"
+                            style="
+                              background:rgb(122, 48, 48);
+                              color:#fff;
+                              text-decoration:none;
+                              padding:12px 24px;
+                              border-radius:4px;
+                              display:inline-block;
+                            "
+                          >
+                            View Order
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </body>
+          </html>
       `
     });
 
@@ -2045,7 +2649,7 @@ app.post('/orders', async (req, res) => {
 });
 
 
-
+//=================================================================================================================================
 
 
 
@@ -2456,7 +3060,8 @@ app.put('/orders/status', async (req, res) => {
     const statusMap = {
       downloaded: 1,
       checked: 2,
-      scanned: 3
+      scanned: 3,
+      returned: 4,
     };
 
     const statusValue = statusMap[status];
@@ -2479,7 +3084,83 @@ app.put('/orders/status', async (req, res) => {
 
     const values = [statusValue, ids];
 
-    const result = await pool.query(query, values);
+    const result = await client.query(query, values);
+
+    await client.query('COMMIT');
+
+    res.json({
+      success: true,
+      updated: result.rows.length,
+      orders: result.rows
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    await client.query('ROLLBACK');
+
+    res.status(500).json({
+      success: false,
+      message: 'Server error'
+    });
+  } finally {
+    client.release();
+  }
+});
+
+app.put('/orders-add/status', async (req, res) => {
+
+  const client = await pool.connect();
+
+  try {
+    const { ids, status } = req.body;
+
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid ids array'
+      });
+    }
+
+    const statusMap = {
+      downloaded: 1,
+      checked: 2,
+      scanned: 3,
+      returned: 4,
+    };
+
+    const statusValue = statusMap[status];
+
+    if (!statusValue) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid status'
+      });
+    }
+
+    await client.query('BEGIN');
+
+    if (statusValue === 4) {
+      await client.query(`
+        UPDATE stocks s
+        SET stock = s.stock + oi.quantity
+        FROM order_inventory oi
+        WHERE oi.order_id = ANY($1::bigint[])
+          AND s.variant_id = oi.variant_id
+          AND s.size_id = oi.size_id
+      `, [ids]);
+    }
+
+    const query = `
+      UPDATE orders
+      SET status = $1
+      WHERE id = ANY($2::bigint[])
+      RETURNING id, status
+    `;
+
+    const values = [statusValue, ids];
+
+    const result = await client.query(query, values);
 
     await client.query('COMMIT');
 
@@ -2506,6 +3187,9 @@ app.put('/orders/status', async (req, res) => {
 app.post('/orders/export', async (req, res) => {
   try {
     const orders = req.body;
+
+    console.log(orders);
+    
 
     // Validate
     if (!Array.isArray(orders) || orders.length === 0) {
@@ -2550,8 +3234,13 @@ app.post('/orders/export', async (req, res) => {
         return Math.round(sum + itemTotal);
       }, 0);
 
+      // const allNames = order.orders.map(user => user.name).join(' ');
+      const orderString = order.orders
+        .map(item => `${item.product_name} ${item.color} ${item.size}`)
+        .join(', ');
+
       // Column 1 → order_id
-      row.getCell(1).value = order.id;
+      row.getCell(1).value = `ORD100${order.id}`;
 
       // Column 4 → username
       row.getCell(4).value = order.username;
@@ -2565,8 +3254,23 @@ app.post('/orders/export', async (req, res) => {
       // Column 8 → phone
       row.getCell(8).value = order.phone;
 
+      // Column 11 → Product names
+      row.getCell(11).value = `${orderString} NUK LEJOHET PROVA`;
+
       // Column 15 → total price
       row.getCell(15).value = totalPrice;
+
+      // Column 17 → total price
+      row.getCell(17).value = 1;
+
+      // Column 18 → total price
+      row.getCell(18).value = 0;
+
+      // Column 19 → total price
+      row.getCell(19).value = 1;
+
+      // Column 20 → total price
+      row.getCell(20).value = 1;
 
       row.commit();
     });
@@ -2747,8 +3451,9 @@ app.post('/orders/import-ids', upload.single('file'),async (req, res) => {
       sheet.eachRow((row, rowNumber) => {
         if (rowNumber === 1) return;
 
-        const value = row.getCell(1).value;
-
+        const valueId = row.getCell(1).value;
+        const value = Number(String(valueId).replace('ORD100', ''));
+        //ORD1008
         if (
           value !== null &&
           value !== undefined &&
@@ -2871,15 +3576,102 @@ app.post('/inventory/by-variants', async (req, res) => {
 
 
 
+app.put('/sales-data', upload.single('image'), async (req, res) => {
+    const client = await pool.connect();
 
+    try {
+      const { field, text } = req.body;
 
+      const num = Number(field);
 
+      if (![1, 2, 3, 4].includes(num)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid field'
+        });
+      }
 
+      await client.query('BEGIN');
 
+      let result = await client.query(`
+        SELECT *
+        FROM sales_data
+        LIMIT 1
+      `);
 
+      if (!result.rows.length) {
+        result = await client.query(`
+          INSERT INTO sales_data DEFAULT VALUES
+          RETURNING *
+        `);
+      }
 
+      const current = result.rows[0];
 
+      let imageUrl = current[`image${num}`];
+      let imageId = current[`image${num}_id`];
 
+      // Only upload if a new file was sent
+      if (req.file) {
+
+        // Delete old image from Cloudinary
+        if (imageId) {
+          try {
+            await cloudinary.uploader.destroy(imageId);
+          } catch (err) {
+            console.error('Cloudinary delete error:', err);
+          }
+        }
+
+        const uploaded = await updateCloudinary(req.file);
+
+        imageUrl = uploaded.url;
+        imageId = uploaded.id;
+      }
+
+      console.log(imageUrl,imageId);
+      
+
+      const updated = await client.query(
+        `
+        UPDATE sales_data
+        SET
+          image${num} = $1,
+          image${num}_id = $2,
+          text${num} = $3
+        WHERE id = $4
+        RETURNING *
+        `,
+        [
+          imageUrl,
+          imageId,
+          text,
+          current.id
+        ]
+      );
+
+      await client.query('COMMIT');
+
+      res.json({
+        success: true,
+        data: updated.rows[0]
+      });
+
+    } catch (err) {
+      await client.query('ROLLBACK');
+
+      console.error(err);
+
+      res.status(500).json({
+        success: false,
+        message: err.message
+      });
+
+    } finally {
+      client.release();
+    }
+  }
+);
 
 
 
@@ -3089,6 +3881,55 @@ const data = [
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+// async function deleteOldOrders() {
+//   try {
+//     const result = await pool.query(`
+//       DELETE FROM orders
+//       WHERE date_created < NOW() - INTERVAL '2 months'
+//     `);
+
+//     console.log(`Deleted ${result.rowCount} old orders`);
+//   } catch (err) {
+//     console.error(err);
+//   }
+// }
+
+// // Run once when server starts
+// deleteOldOrders();
+
+// // Run every 24 hours
+// setInterval(deleteOldOrders, 24 * 60 * 60 * 1000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 app.get('/user', async (req, res) => {
   try {
     // session cookie
@@ -3203,7 +4044,7 @@ app.get('/', async(req, res) => {
   res.sendFile("index.html", homeRoot);
 })
 
-const allowedPages = ["wishlist","home","shop","product","cart","checkout","login","homeedit","testingroute","register","dashboard","orders"];
+const allowedPages = ["wishlist","home","shop","product","cart","checkout","login","homeedit","testingroute","register","dashboard","orders","user-order"];
 const protectedPages = ["register","dashboard","orders"];
 //update for each page ======================================================================================================================
 

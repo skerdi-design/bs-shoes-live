@@ -532,7 +532,7 @@ class Catalog {
         <a href="/product/${child.product_id}/${child.inventory_id}" class="card__cart-button">
           <span class="text">Shto ne shporte</span>
         </a>
-        <div class="card__status ${Number(child.total_stock)==0?'stock':''}">
+        <div class="card__status ${Number(child.total_stock)==0?'stock':'new'}">
           <p class="text-new">New</p>
           <p class="text-sale">Ulje 20%</p>
           <p class="text-stock">Sold out</p>
@@ -639,8 +639,66 @@ const wishlist = new Wishlist();
 
 
 
+let salesCards = document.querySelectorAll('.js-cards');
 
+async function getSalesData() {
+  const response = await fetch(`/sales-data`);
+  const data = await response.json();
+  console.log(data);
+  return data;
+}
 
+let salesData;
+
+function updateSales () {
+  salesCards.forEach(card=>{
+    updateContent(card.getAttribute('data-number'),card);
+  })
+}
+
+function updateContent(number,ele){
+
+  switch (number) {
+    case '1': {
+      let lowQualityUrl = salesData.image1.replace(
+        '/upload/',
+        '/upload/q_auto:low,f_auto/'
+      );
+      ele.querySelector('.image-container').style.backgroundImage = `url('${lowQualityUrl}')`;
+      ele.querySelector('h3').innerHTML = salesData.text1;
+      break;
+    }
+    case '2': {
+      let lowQualityUrl = salesData.image2.replace(
+        '/upload/',
+        '/upload/q_auto:low,f_auto/'
+      );
+      ele.querySelector('.image-container').style.backgroundImage = `url('${lowQualityUrl}')`;
+      ele.querySelector('.discount-text').innerHTML = `${salesData.text2}<span>%</span> Ulje`;
+      break;
+    }
+    case '3': {
+      let lowQualityUrl = salesData.image3.replace(
+        '/upload/',
+        '/upload/q_auto:low,f_auto/'
+      );
+      ele.querySelector('.image-container').style.backgroundImage = `url('${lowQualityUrl}')`;
+      ele.querySelector('h3').innerHTML = salesData.text3;
+      break;
+    }
+    case '4': {
+      let lowQualityUrl = salesData.image4.replace(
+        '/upload/',
+        '/upload/q_auto:low,f_auto/'
+      );
+      ele.querySelector('.image-container').style.backgroundImage = `url('${lowQualityUrl}')`;
+      ele.querySelector('p').innerHTML = salesData.text4;
+      break;
+    }
+    default:
+      break;
+  }
+}
 
 
 
@@ -657,4 +715,8 @@ const wishlist = new Wishlist();
 
   catalog.catalogData = await catalog.getData();
   catalog.buildCatalog();
+
+  salesData = await getSalesData();
+  updateSales();
+
 })();

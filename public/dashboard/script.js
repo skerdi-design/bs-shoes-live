@@ -17,33 +17,6 @@ dropArea.addEventListener('click', (e) => {
   }
 });
 
-// Highlight on drag
-
-
-// Handle manual selection
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -54,11 +27,20 @@ const paramsURL = new URLSearchParams();
 
 class Table {
   constructor(){
+    this.products = [];
+    this.totalProducts = 0;
+    this.row_height = 36;
+    this.overscan = 2;
+    this.rowArr = [];
+    this.visibleRowCount = Math.ceil(window.innerHeight / this.row_height);
+    this.pool_size = this.visibleRowCount + this.overscan * 2;
+    this.selectedRows = new Set();
+
+    this.tableParent = document.querySelector('.js-table-parent');
+
     this.addButton = document.querySelector('.js-add-button');
     this.productOverlay = document.querySelector('.js-product-overlay');
     this.overlay = document.querySelector('.overlay');
-
-
 
     this.filterButton = document.querySelector('.js-filter-button');
     this.filterDrop = document.querySelector('.js-filter-drop');
@@ -68,21 +50,73 @@ class Table {
     this.filterData;
     this.filters = [];
 
-
     this.deleteButton = document.querySelector('.js-delete-button');
 
-
-    this.products = [];
     this.fillerData = [];
-    this.tableParent = document.querySelector('.js-table-parent');
-    this.table=[];
-    this.selectedRows = [];
+  }
 
-    this.filterQuery = [];
+  initTable () {
+    this.tableParent.innerHTML = '';
 
+    for(let i = 0; i<this.pool_size; i++){
+      const row = document.createElement('div');
+      row.className = 'row';
+
+      this.tableParent.appendChild(row);
+      this.rowArr.push(row);
+
+      row.addEventListener('click',(e)=>{
+        const id = Number(row.dataset.id);
+        
+        if(!e.target.hasAttribute('data-select')){
+          overlay.openOverlayData(this.productOverlay,this.overlay,getFullProduct(id))
+          return;
+        }
+
+        if (this.selectedRows.has(id)) {
+          this.selectedRows.delete(id);
+        } else {
+          this.selectedRows.add(id);
+        }
+        
+
+        if(this.selectedRows.size > 0){
+          this.deleteButton.classList.add('open');
+        }else{
+          this.deleteButton.classList.remove('open');
+        }
+
+        this.updateRows(row,id);
+      })
+    }
+
+    this.tableParent.style.height = `${this.totalProducts * this.row_height}px`;
+  }
+
+  updateRows (row, id) {
+    if (this.selectedRows.has(id)) {
+      row.classList.add("selected");
+    } else {
+      row.classList.remove("selected");
+    }
   }
 
   eventListeners(){
+    let ticking = false;
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          this.buildTable();
+          ticking = false;
+        });
+
+        ticking = true;
+      }
+    });
+
+    this.buildTable();
+
     this.filterButton.addEventListener('click',async(e)=>{
       this.filterDrop.classList.toggle('open');
 
@@ -108,8 +142,7 @@ class Table {
     });
 
     this.deleteButton.addEventListener('click', async (e)=>{
-      console.log('clicked removing elements');
-      const ids = this.selectedRows.map(item => item.id);
+      const ids = Array.from(this.selectedRows);
 
       let response = await fetch("/products", {
         method: "DELETE",
@@ -123,116 +156,77 @@ class Table {
 
       let data = await response.json();
 
-
-
-      console.log(data);
       if(data.success){
-        this.selectedRows.forEach(ele=>{
-          ele.row.remove();
-        })
+        this.selectedRows.clear();
+        this.deleteButton.classList.remove('open');
+        await this.getData();
+        this.buildTable();
       }
-      this.selectedRows = [];
     })
   }
 
-
-
   async buildTable(filteredData){
-    // console.log(this.products);
-    // console.log(this.fillerData);
-    
-    this.tableParent.innerHTML = '';
+    let scrollTop = window.pageYOffset;
+    let tableTop = this.tableParent.offsetTop;
 
-    for (let i = 0; i < filteredData.length; i++) {
-      let row = document.createElement('div');
-      row.className = 'row';
+    let startIndex = Math.floor((scrollTop - tableTop) / this.row_height) - this.overscan;
+    startIndex = Math.max(0, startIndex);
+
+    for (let i = 0; i < this.pool_size; i++) {
+      const dataIndex = startIndex + i;
+
+      const row = this.rowArr[i];
+
+      if (dataIndex >= this.totalProducts) {
+        row.style.display = "none";
+        delete row.dataset.id;
+        continue;
+      }
+
+      row.style.display = "flex";
+      row.dataset.id = this.products[dataIndex].id;
+
+      row.style.transform = `translateY(${dataIndex * this.row_height}px)`;
+
+      this.updateRows(row,Number(this.products[dataIndex].id));
+
       row.innerHTML = `
-      <div class="select" data-select="true"></div>
-      <div class="column" id="c-name">
-        <span class="value">${filteredData[i].name}</span>
-      </div>
-      <div class="column" id="c-category">
-        <span class="bg-value">${this.fillerData.categories.find(item => item.id == filteredData[i].categorie_id).categorie}</span>
-      </div>
-      <div class="column" id="c-material">
-        <span class="bg-value">${this.fillerData.materials.find(item => item.id == filteredData[i].material_id).material}</span>
-      </div>
-      <div class="column" id="c-gender">
-        <span class="bg-value">${this.fillerData.genders.find(item => item.id == filteredData[i].gender_id).gender}</span>
-      </div>
-      <div class="column" id="c-stock">
-        <span class="bg-value">${filteredData[i].total_stock}</span>
-      </div>
-      <div class="column" id="c-price">
-        <span class="value">${filteredData[i].price}L</span>
-      </div>
-      <div class="column" id="c-discount">
-        <span class="bg-value">${filteredData[i].discount}%</span>
-      </div>
-      <div class="column" id="c-variations">
-        <span class="bg-value">${filteredData[i].total_variants}</span>
-      </div>
-      <div class="column" id="c-date">
-        <span class="value">${new Date(filteredData[i].created_at).toLocaleDateString("en-GB")}</span>
-      </div>
-      <div class="column" id="c-shop">
-        <div class="${filteredData[i].inshop ? 'checkbox-wraper checked': 'checkbox-wraper'}">
-          <span class="checkbox-name">${filteredData[i].inshop ? 'Yes': 'No'}</span>
-          <div class="checkbox"></div>
-        </div>
-      </div>
-      `
-
-
-
-
-
-
-
-
-      row.addEventListener('click',(e)=>{
-        // console.log('you clicked the element with this ID: ', filteredData[i].id);
-        if(e.target.hasAttribute('data-select')){
-          
-
-          const existingIndex = this.selectedRows.findIndex(
-            item => item.row === row
-          );
-
-          if (existingIndex !== -1) {
-            this.selectedRows.splice(existingIndex, 1);
-            row.classList.remove('selected');
-          }else {
-            this.selectedRows.push({
-              row: row,
-              id: filteredData[i].id
-            });
-
-            row.classList.remove('selected');
-          }
-
-          this.selectedRows.forEach(item => {
-            item.row.classList.add('selected');
-          });
-
-          if(this.selectedRows.length > 0){
-            this.deleteButton.classList.add('open');
-          }else{
-            this.deleteButton.classList.remove('open');
-          }
-          return;
-        }
-        overlay.openOverlayData(this.productOverlay,this.overlay,getFullProduct(filteredData[i].id));
-      })
-
-      
-
-
-
-
-
-      this.table.push({html:row,productInfo:filteredData[i]});
-      this.tableParent.appendChild(row);
+          <div class="select" data-select="true"></div>
+          <div class="column" id="c-name">
+            <span class="value">${this.products[dataIndex].name}</span>
+          </div>
+          <div class="column" id="c-category">
+            <span class="bg-value">${this.fillerData.categories.find(item => item.id == this.products[dataIndex].categorie_id).categorie}</span>
+          </div>
+          <div class="column" id="c-material">
+            <span class="bg-value">${this.fillerData.materials.find(item => item.id == this.products[dataIndex].material_id).material}</span>
+          </div>
+          <div class="column" id="c-gender">
+            <span class="bg-value">${this.fillerData.genders.find(item => item.id == this.products[dataIndex].gender_id).gender}</span>
+          </div>
+          <div class="column" id="c-stock">
+            <span class="bg-value">${this.products[dataIndex].total_stock}</span>
+          </div>
+          <div class="column" id="c-price">
+            <span class="value">${this.products[dataIndex].price}L</span>
+          </div>
+          <div class="column" id="c-discount">
+            <span class="bg-value">${this.products[dataIndex].discount}%</span>
+          </div>
+          <div class="column" id="c-variations">
+            <span class="bg-value">${this.products[dataIndex].total_variants}</span>
+          </div>
+          <div class="column" id="c-date">
+            <span class="value">${new Date(this.products[dataIndex].created_at).toLocaleDateString("en-GB")}</span>
+          </div>
+          <div class="column" id="c-shop">
+            <div class="${this.products[dataIndex].inshop ? 'checkbox-wraper checked': 'checkbox-wraper'}">
+              <span class="checkbox-name">${this.products[dataIndex].inshop ? 'Yes': 'No'}</span>
+              <div class="checkbox"></div>
+            </div>
+          </div>
+        `
+      ;
     }
   }
 
@@ -411,17 +405,6 @@ class Table {
     parent.appendChild(filter);
   }
 
-
-
-
-
-
-
-
-
-
-
-
   async updateTable(name,filter,fillerData,allData){
     if(name == 'categorie'||name == 'material'||name=='gender'){
       let id = undefined;
@@ -465,8 +448,6 @@ class Table {
       // find matches (ignore time part)
       const result = allData.date_created.filter(d => d.slice(0, 10) === target);
 
-      // console.log(name,filter,fillerData,allData);
-      
       if(paramsURL.has(name)){
         paramsURL.set(name,result[0]);
       }else{
@@ -480,34 +461,37 @@ class Table {
       }
     }
 
-    this.products = await getProducts();
-    
-    this.buildTable(this.products);
+    await table.getData();
+
+    this.selectedRows.clear();
+    this.deleteButton.classList.remove('open');
+    this.buildTable();
   }
 
-
-
-
-
-
-
   async removeFilter(name){
-    // console.log(filter);
     if(paramsURL.has(name)){
       paramsURL.set(name,'');
     }
-    this.products = await getProducts();
-    
-    this.buildTable(this.products);
+    await table.getData();
+    this.buildTable();
+  }
+
+  async getData(){
+    try {
+      const response = await fetch(`/products?${paramsURL.toString()}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+
+      this.products = await response.json();
+      this.totalProducts = this.products.length;
+      this.tableParent.style.height = `${this.totalProducts * this.row_height}px`;
+
+    } catch (error) {
+      console.error('Error fetching products:', error);
+    }
   }
 }
-
-
-
-
-
-
-
 
 
 
@@ -597,25 +581,11 @@ class Overlay {
     this.tableData = this.overlay.querySelector('.js-table-data');
     this.headSpacer = this.overlay.querySelector('.js-head-spacer');
     
-
-    // this.tableSpacer = this.overlay.querySelector('.js-table-spacer');
     this.deleteButton = this.overlay.querySelector('.js-delete-variant')
 
 
     this.finishButton = this.overlay.querySelector('.js-finish-button')
   }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -835,14 +805,54 @@ class Overlay {
 
     this.deleteButton.addEventListener('click',async (e)=>{
       console.log('deleating');
-      console.log(this.currentVariant);
-      const response = await fetch(`/variants/${this.currentVariant.id}`, {
-        method: "DELETE"
-      });
-      const data = await response.json();
-      if(data.success){
-        this.currentVariant.row.remove();
-        this.currentVariant = {};
+      // console.log(this.currentVariant);
+      // const response = await fetch(`/variants/${this.currentVariant.id}`, {
+      //   method: "DELETE"
+      // });
+      // const data = await response.json();
+      // if(data.success){
+      //   this.currentVariant.row.remove();
+      //   this.currentVariant = {};
+      // }
+
+      if (!this.currentVariant) return;
+
+      const variantIndex = this.currentVariant.index;
+      const variant = this.variants[variantIndex];
+
+      // ==================================
+      // EXISTING VARIANT -> DELETE SERVER
+      // ==================================
+      if (variant.variant_id) {
+
+        const response = await fetch(
+          `/variants/${variant.variant_id}`,
+          {
+            method: 'DELETE'
+          }
+        );
+
+        const data = await response.json();
+
+        if (!data.success) {
+          console.log('Failed deleting variant');
+          return;
+        }
+      }
+
+      // ==================================
+      // LOCAL DELETE
+      // ==================================
+      this.variants.splice(variantIndex, 1);
+      this.imageURLPlaceholder.splice(variantIndex, 1);
+
+      this.currentVariant = undefined;
+
+      this.buildTable();
+
+      // select first variant if available
+      if (this.rowArray.length > 0) {
+        this.rowArray[0].click();
       }
     })
 
@@ -876,8 +886,6 @@ class Overlay {
 
     this.finishButton.addEventListener('click',async (e)=>{
       
-      
-
       let permition = this.addClass()
       // this.addClass();
 
@@ -929,6 +937,10 @@ class Overlay {
         
         console.log(data);
         this.closeOverlay(table.productOverlay,table.overlay);
+        await table.getData();
+        table.buildTable();
+        table.deleteButton.classList.remove('open');
+        table.selectedRows.clear();
         return;
       }
 
@@ -990,7 +1002,12 @@ class Overlay {
       console.log(data);
       this.closeOverlay(table.productOverlay,table.overlay);
 
+      await table.getData();
+      table.buildTable();
+      table.deleteButton.classList.remove('open');
+      table.selectedRows.clear();
     })
+    
   }
 
 
@@ -1046,10 +1063,6 @@ class Overlay {
     }
     if(this.productInfo.price == ''){
       this.priceInput.parentElement.classList.add('wrong');
-      bool = false
-    }
-    if(this.productInfo.discount == ''){
-      this.discountInput.parentElement.classList.add('wrong');
       bool = false
     }
     if(this.productInfo.description == ''){
@@ -1160,7 +1173,6 @@ class Overlay {
 
       ele.addEventListener('click',(e)=>{
         if(e.target.hasAttribute('data-value')){
-          // this.addSizeColumn(e.target.getAttribute('data-value'));
 
           if(this.variants.length == 0){
             return;
@@ -1196,6 +1208,18 @@ class Overlay {
       `;
 
       ele.addEventListener('click',(e)=>{
+        if (!e.target.hasAttribute('data-value')) return;
+        const colorId = color.id;
+
+        const exists = this.variants.some(
+          variant => String(variant.color_id) === String(colorId)
+        );
+
+        if (exists) {
+          console.log('Color already exists');
+          return;
+        }
+
         if(e.target.hasAttribute('data-value')){
           // this.addVariant(e.target.getAttribute('data-value'))
           let object;
@@ -1262,7 +1286,11 @@ class Overlay {
     })
   }
 
+
+
   buildTable(){
+
+    this.rowArray = [];
     
     this.headData.innerHTML = `
     <div class="name-wraper" id="name">
@@ -1295,6 +1323,34 @@ class Overlay {
       `;
       ele.addEventListener('click',(e)=>{
         console.log('removing size ',size.size,' at index ', index);
+        const sizeId = size.size_id;
+
+        this.variants.forEach(variant => {
+
+          const sizeIndex = variant.sizes.findIndex(
+            s => String(s.size_id) === String(sizeId)
+          );
+
+          if (sizeIndex === -1) return;
+
+          const sizeObj = variant.sizes[sizeIndex];
+
+          // existing stock in DB
+          if (sizeObj.stock_id) {
+
+            console.log('removing from db');
+            
+
+            // placeholder route
+            fetch(`/stocks/${sizeObj.stock_id}`, {
+              method: 'DELETE'
+            }).catch(console.error);
+          }
+
+          variant.sizes.splice(sizeIndex, 1);
+        });
+
+        this.buildTable();
       })
       this.headData.appendChild(ele);
     })
@@ -1345,7 +1401,6 @@ class Overlay {
         let image = this.imageInput.querySelectorAll('.image-input');
         image.forEach((img,index)=>{
           img.querySelector('img').src = this.imageURLPlaceholder[this.currentVariant.index][index];
-
         })
         this.imageOverlay.querySelector('.img').src = image[0].querySelector('img').src;
         this.currentImage = {index:image[0].getAttribute('data-index'),ele:image[0]}
@@ -1381,10 +1436,6 @@ class Overlay {
 
 
 
-
-
-
-
   updateImages(files){
     // console.log(this.variants[this.currentVariant.index]);
     if(files.length == 0) return;
@@ -1398,8 +1449,6 @@ class Overlay {
     this.currentImage.ele.querySelector('img').src = url;
     this.imageOverlay.querySelector('.img').src = url;
   }
-
-
   
   openOverlay(productOverlay,overlay){
     productOverlay.classList.add('open');
@@ -1465,7 +1514,7 @@ class Overlay {
 
 
   async openOverlayData(productOverlay,overlay,dataPromise){
-    console.log(this.sliderData,this.catalogData);
+    // console.log(this.sliderData,this.catalogData);
 
     productOverlay.classList.add('open');
     overlay.classList.add('open');
@@ -1474,7 +1523,7 @@ class Overlay {
 
     let x = await dataPromise;
     let data = x.data;
-    console.log(data);
+    // console.log(data);
 
     this.productInfo = data.product;
     this.variants = data.variants;
@@ -1566,35 +1615,12 @@ async function getFullProduct (id = '2') {
   const response = await fetch(`/products/${id}/full`);
 
   const data = await response.json();
-  console.log(data);
   
   return data;
 }
 
-
-
-let fullProduct;
-
-let Products;
 let fillerData;
 
-async function getProducts () {
-
-  try {
-    const response = await fetch(`/products?${paramsURL.toString()}`);
-    // const response = await fetch(`/products`);
-    
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-
-    const data = await response.json();
-
-    return data;
-  } catch (error) {
-    console.error('Error fetching products:', error);
-  }
-}
 
 async function getFillerData() {
   try {
@@ -1616,7 +1642,7 @@ async function getFillerData() {
 
 const overlay = new Overlay();
 const table = new Table();
-table.eventListeners();
+// table.eventListeners();
 
 
 
@@ -1633,17 +1659,18 @@ async function getCatalogData(){
 }
 
 (async () => {
-  Products = await getProducts();
   fillerData = await getFillerData();
-  console.log(fillerData);
+  
 
   getSliderData();
   getCatalogData();
 
-  // fullProduct = await getFullProduct();
-  table.products = Products;
+  await table.getData();
+  await table.initTable();
   table.fillerData = fillerData;
-  table.buildTable(Products);
+  table.eventListeners();
+  // table.buildTable(Products);
+
 
   overlay.eventListeners();
   overlay.buildDropdowns();

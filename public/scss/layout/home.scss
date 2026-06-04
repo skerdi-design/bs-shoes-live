@@ -490,6 +490,15 @@
   display: flex;
   justify-content: center;
   // border: 1px solid black;
+  margin-top: 4rem;
+
+  &.none .none{
+    pointer-events: none;
+  }
+
+  &.none &__bigImage, &__midImage, &__smallImage, &__discount{
+    cursor: pointer;
+  }
 
   &__container{
     width: 100%;
@@ -511,7 +520,7 @@
     justify-content: center;
     align-items: center;
     // border: 1px solid black;
-    gap: 20px;
+    gap: 18px;
     transition: 0.3s cubic-bezier(0.22,0.61,0.36,1) 0.1s;
     opacity: 1;
     transform: translateY(0px);
@@ -520,6 +529,299 @@
       flex-direction: column;
     }
   }
+
+  &__split{
+    // border: 1px solid black;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1.11;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+    position: relative;
+    @include bp-max(phone){
+      gap: 12px;
+    }
+  }
+  &__vertical-split{
+    // border: 1px solid black;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+    position: relative;
+
+    @include bp-max(phone){
+      gap: 12px;
+    }
+  }
+  // &__small-split{
+  //   border: 1px solid black;
+  //   width: 100%;
+  //   height: 100%;
+  // }
+
+  &__bigImage{
+    .text-wraper{
+      width: 92%;
+      // border: 1px solid white;
+      position: absolute;
+      bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 4px;
+
+      h3{
+        color: $main-white-color;
+        font-weight: 400;
+        font-size: clamp(toRem(20), 1.6vw, toRem(28));
+      }
+      .line{
+        height: 2px;
+        width: 40px;
+        background: $main-white-color;
+      }
+      p{
+        color: $main-white-color;
+        font-weight: 300;
+        font-size: toRem(14);
+        text-transform: uppercase;
+      }
+    }
+
+    &:hover{
+      .overlay-gradient{
+        height: 100%;
+        opacity: 0.8;
+      }
+    }
+
+    .overlay-gradient{
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 50%;
+      opacity: 0.5;
+      background: linear-gradient(0deg,rgba(9, 9, 9, 1) 0%, rgba(9, 9, 9, 0) 100%);
+      transition: 0.15s ease-in-out;
+      cursor: pointer;
+    }
+
+    .image-container{
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background-image: url('');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }
+
+  &__midImage{
+    .text-wraper{
+      width: 92%;
+      // border: 1px solid white;
+      position: absolute;
+      top: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 4px;
+
+      h3{
+        color: $main-white-color;
+        font-weight: 400;
+        font-size: clamp(toRem(20), 1.6vw, toRem(28));
+      }
+    }
+
+    &:hover{
+      .overlay-gradient{
+        height: 100%;
+        opacity: 0.8;
+      }
+    }
+
+    .overlay-gradient{
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 50%;
+      opacity: 0.5;
+      background: linear-gradient(180deg,rgba(9, 9, 9, 1) 0%, rgba(9, 9, 9, 0) 100%);
+      transition: 0.1s ease-in-out;
+      cursor: pointer;
+    }
+
+    .image-container{
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background-image: url('');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }
+
+  &__smallImage{
+    .text-wraper{
+      width: 92%;
+      // border: 1px solid white;
+      position: absolute;
+      top: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 4px;
+
+      h3{
+        color: $main-white-color;
+        font-weight: 400;
+        font-size: clamp(toRem(18), 1.6vw, toRem(28));
+      }
+    }
+
+    &:hover{
+      .overlay-gradient{
+        height: 100%;
+        opacity: 0.8;
+      }
+    }
+
+    .overlay-gradient{
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 50%;
+      opacity: 0.5;
+      background: linear-gradient(180deg,rgba(9, 9, 9, 1) 0%, rgba(9, 9, 9, 0) 100%);
+      transition: 0.1s ease-in-out;
+      cursor: pointer;
+    }
+
+    .image-container{
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background-image: url('');
+      background-position: bottom;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+  }
+
+  &__discount{
+
+    &:hover{
+      .overlay-gradient{
+        opacity: 0.7;
+      }
+    }
+
+    .overlay-gradient{
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.4;
+      background:rgba(9, 9, 9, 1);
+      transition: 0.1s ease-in-out;
+      cursor: pointer;
+    }
+
+    .image-container{
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background-image: url('');
+      background-position: bottom;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .description-text{
+      position: absolute;
+      z-index: 2;
+      color: $main-white-color;
+      font-size: toRem(16);
+      top: 12px;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+    .discount-text{
+      position: relative;
+      z-index: 2;
+      color: $main-white-color;
+      // font-size: clamp(toRem(14), 1.vw, toRem(200));
+      font-size: clamp(toRem(20), 2.4vw, toRem(40));
+      font-weight: 500;
+    
+      @include bp-max(phone){
+        font-size: clamp(toRem(22), 5.2vw, toRem(36));
+      }
+
+      span{
+        font-size: toRem(16);
+        @include bp-max(phone){
+          font-size: toRem(12);
+        }
+      }
+    }
+    .butt{
+      transition: 0.1s ease-in-out;
+      // position: relative;
+      z-index: 2;
+      color: $main-red-color;
+      background-color: $main-white-color;
+      padding: 0.75rem 1rem;
+      position: absolute;
+      bottom: 12px;
+      width: 90%;
+      max-width: 90%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+
+      &:hover{
+        background-color: $main-red-color;
+        span{
+          color: $main-white-color;
+        }
+      }
+
+      @include bp-max(phone){
+        padding: 0.6rem 1rem;
+      }
+
+      span{
+        transition: 0.1s ease-in-out;
+        font-size: toRem(16);
+        letter-spacing: -1px;
+        @include bp-max(phone){
+          font-size: toRem(12);
+        }
+      }
+    }
+  }
+
+
+
+
+
 
   &__big-wraper{
     width: 100%;
@@ -531,7 +833,8 @@
     
     gap: 20px;
     position: relative;
-    aspect-ratio: 1/1.25;
+    aspect-ratio: 1/1;
+    // border: 1px solid black;
 
     .big-image{
       background-image: url('/image/sales-large.png');
@@ -644,6 +947,7 @@
       letter-spacing: -3%;
       display: flex;
       align-items: flex-end;
+      // color: red;
 
       span{
         font-size: 1.9vw;
@@ -659,6 +963,7 @@
       }
       
     }
+
     .button{
       display: flex;
       justify-content: center;
@@ -709,11 +1014,13 @@
     transform: rotate(180deg);
     font-weight: 300;
     position: absolute;
-    bottom: 24px;
+    bottom: 20px;
     right: 12px;
-    font-size: clamp(toRem(20), 1.9vw, toRem(28));
+    font-size: clamp(toRem(20), 1.5vw, toRem(26));
+
+    // color: red;
     @include bp-max(phone){
-      font-size: clamp(toRem(16), 3.9vw, toRem(28));
+      font-size: clamp(toRem(16), 3.9vw, toRem(26));
     }
   }
 }

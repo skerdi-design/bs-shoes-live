@@ -31,9 +31,9 @@ export async function resetDB(pool) {
 // export async function resetDB(pool) {
 //   const query = `
 //     DROP TABLE IF EXISTS 
-//     slider_data,
-//     catalog_data,
-//     sales_data,
+//     genders,
+//     colors,
+//     sizes,
 //     CASCADE;`
 //   ;
 
@@ -149,8 +149,8 @@ export async function createTables(pool) {
       id BIGSERIAL PRIMARY KEY,
 
       order_id BIGINT REFERENCES orders(id) ON DELETE CASCADE,
-      product_id BIGINT REFERENCES products(id),
-      variant_id BIGINT REFERENCES inventory(id),
+      product_id BIGINT REFERENCES products(id) ON DELETE CASCADE,
+      variant_id BIGINT REFERENCES inventory(id) ON DELETE CASCADE,
       size_id BIGINT REFERENCES sizes(id),
 
       quantity INTEGER NOT NULL,
@@ -176,12 +176,19 @@ export async function createTables(pool) {
 
       image1 TEXT,
       image1_id TEXT,
+      text1 TEXT,
 
       image2 TEXT,
       image2_id TEXT,
+      text2 TEXT,
 
       image3 TEXT,
-      image3_id TEXT
+      image3_id TEXT,
+      text3 TEXT,
+
+      image4 TEXT,
+      image4_id TEXT,
+      text4 TEXT
     );`
     ;
 
@@ -375,7 +382,8 @@ export async function seedGender(pool) {
     INSERT INTO genders (gender)
     VALUES
     ('Meshkuj'),
-    ('Femra')
+    ('Femra'),
+    ('Femije')
     ON CONFLICT (gender) DO NOTHING;
   `;
 
@@ -415,17 +423,17 @@ export async function seedColors(pool) {
   const query = `
     INSERT INTO colors (color)
     VALUES
-    ('E zeze'),
-    ('E bardhe'),
-    ('Gri'),
-    ('Kafe'),
-    ('Blu'),
-    ('E verdhe'),
-    ('E kuqe'),
-    ('Portokalli'),
-    ('Jeshile'),
+    ('Black'),
+    ('White'),
+    ('Grey'),
+    ('Brown'),
+    ('BLue'),
+    ('Yellow'),
+    ('Red'),
+    ('Orange'),
+    ('Green'),
     ('Rose'),
-    ('Lejla')
+    ('Purple')
     ON CONFLICT (color) DO NOTHING;
   `;
 
@@ -441,6 +449,16 @@ export async function seedSizes(pool) {
   const query = `
     INSERT INTO sizes (size)
     VALUES
+    ('25'),
+    ('26'),
+    ('27'),
+    ('28'),
+    ('29'),
+    ('30'),
+    ('31'),
+    ('32'),
+    ('33'),
+    ('34'),
     ('35'),
     ('36'),
     ('37'),
@@ -451,10 +469,7 @@ export async function seedSizes(pool) {
     ('42'),
     ('43'),
     ('44'),
-    ('45'),
-    ('46'),
-    ('47'),
-    ('48')
+    ('45')
     ON CONFLICT (size) DO NOTHING;
   `;
 

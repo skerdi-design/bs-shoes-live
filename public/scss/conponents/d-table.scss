@@ -146,9 +146,11 @@
     display: flex;
     flex-direction: column;
     gap: 1px;
+    position: relative;
+    width: 100%;
 
     .row{
-      position: relative;
+      position: absolute;
       display: flex;
       justify-content: flex-start;
       align-items: center;
@@ -232,7 +234,7 @@
       overflow: hidden;
       padding: 0.3rem 0.5rem;
       cursor: pointer;
-      height: 34px;
+      height: 36px;
 
 
       .input-value{

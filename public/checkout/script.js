@@ -276,7 +276,7 @@ class Checkout {
         if(result.message == 'Order created'){
           localStorage.removeItem('cart');
 
-          window.location.href = '/shop';
+          window.location.href = `/user-order?order=${result.order.id}`;
         }
       }
       
@@ -388,7 +388,11 @@ class Checkout {
 
 const checkout = new Checkout();
 
-
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
 
 
 (async () => {

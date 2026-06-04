@@ -54,6 +54,9 @@
     &.scanned{
       background-color: $green-bg;
     }
+    &.returned{
+      background-color: $red-bg;
+    }
 
 
     .order-line{
@@ -139,7 +142,7 @@
           border-radius: 2px;
         }
         .id{
-          font-size: toRem(14);
+          font-size: toRem(10);
           font-weight: 600;
           color: $main-dark-color;
         }

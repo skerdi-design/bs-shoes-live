@@ -112,7 +112,7 @@
   // border: 1px solid black;
   display: flex;
   justify-content: center;
-  margin-bottom: -16px;
+  margin-bottom: 4px;
 
   @include bp-max(phone){
     display: none;
