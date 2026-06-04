@@ -97,20 +97,20 @@ const pool = new Pool({
 //   console.log("connected with DB!!!");
 // });
 
-// resetDB(pool);
-// createTables(pool);
+resetDB(pool);
+createTables(pool);
 
 // createIndexes(pool);
 
 // seedCategories(pool);
 
-// seedColors(pool);
+seedColors(pool);
 
-// seedGender(pool);
+seedGender(pool);
 
 // seedMaterials(pool);
 
-// seedSizes(pool);
+seedSizes(pool);
 
 // updateDateFunction(pool);
 
