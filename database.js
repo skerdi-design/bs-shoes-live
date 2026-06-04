@@ -14,7 +14,8 @@ export async function resetDB(pool) {
     genders,
     colors,
     sizes,
-    materials
+    materials,
+    sales_data
     CASCADE;`
   ;
 
@@ -295,10 +296,10 @@ export async function createIndexes(pool) {
   ON slider_data(variant_id);
 
   CREATE INDEX IF NOT EXISTS idx_catalog_product
-  ON catalog(product_id);
+  ON catalog_data(product_id);
 
   CREATE INDEX IF NOT EXISTS idx_catalog_variant
-  ON catalog(variant_id);
+  ON catalog_data(variant_id);
 
 
   /* USERS */
