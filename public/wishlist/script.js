@@ -579,11 +579,11 @@ const fetchProducts = async () => {
 
 
 
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    window.location.reload();
-  }
-});
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
 
 // shop.eventlistener();
 

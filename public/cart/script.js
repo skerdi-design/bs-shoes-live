@@ -581,11 +581,11 @@ class Wishlist {
 const wishlist = new Wishlist();
 
 
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    window.location.reload();
-  }
-});
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
 
 
 (async () => {

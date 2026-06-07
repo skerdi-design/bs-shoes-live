@@ -124,13 +124,13 @@ export async function initDB(pool) {
 
     await createIndexes(pool);
 
-    await seedCategories(pool);
+    // await seedCategories(pool);
     await seedColors(pool);
-    await seedGender(pool);
-    await seedMaterials(pool);
-    await seedSizes(pool);
+    // await seedGender(pool);
+    // await seedMaterials(pool);
+    // await seedSizes(pool);
 
-    await updateDateFunction(pool);
+    // await updateDateFunction(pool);
 
     // await getTableData(pool);
 
@@ -3893,24 +3893,24 @@ const data = [
 
 
 
-// async function deleteOldOrders() {
-//   try {
-//     const result = await pool.query(`
-//       DELETE FROM orders
-//       WHERE date_created < NOW() - INTERVAL '2 months'
-//     `);
+async function deleteOldOrders() {
+  try {
+    const result = await pool.query(`
+      DELETE FROM orders
+      WHERE date_created < NOW() - INTERVAL '2 months'
+    `);
 
-//     console.log(`Deleted ${result.rowCount} old orders`);
-//   } catch (err) {
-//     console.error(err);
-//   }
-// }
+    console.log(`Deleted ${result.rowCount} old orders`);
+  } catch (err) {
+    console.error(err);
+  }
+}
 
-// // Run once when server starts
-// deleteOldOrders();
+// Run once when server starts
+deleteOldOrders();
 
-// // Run every 24 hours
-// setInterval(deleteOldOrders, 24 * 60 * 60 * 1000);
+// Run every 24 hours
+setInterval(deleteOldOrders, 24 * 60 * 60 * 1000);
 
 
 

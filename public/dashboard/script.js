@@ -522,7 +522,7 @@ class Overlay {
       gender: '',
       gender_id: '',
       price: '',
-      discount: '',
+      discount: '0.00',
       inshop: false,
       description: '',
       created_at: '',
@@ -1501,7 +1501,7 @@ class Overlay {
       gender: '',
       gender_id: '',
       price: '',
-      discount: '',
+      discount: '0.00',
       inshop: false,
       description: '',
       created_at: '',
@@ -1696,11 +1696,11 @@ async function getFilterData (object) {
 
 let logout = document.querySelector('.logout-button');
 
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    window.location.reload();
-  }
-});
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
 
 logout.addEventListener('click',async (e)=>{
   const response = await fetch(`/logout`);

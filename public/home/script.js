@@ -849,11 +849,11 @@ function updateContent(number,ele){
   }
 }
 
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    window.location.reload();
-  }
-});
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
 
 (async () => {
   await wishlist.getData();

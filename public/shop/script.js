@@ -1549,11 +1549,11 @@ async function getAuthUser () {
 
 
 
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) {
-    window.location.reload();
-  }
-});
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
 
 
 
@@ -1567,8 +1567,15 @@ filterMenus.forEach(filter=>{
   filter.addEventListener('click',(e)=>{
 
     if(e.target.classList.contains("filter__top-container")){
-      filter.classList.toggle('closed')
-      
+      // filter.classList.toggle('closed');
+
+      filterMenus.forEach(menu => {
+        if (menu !== filter) {
+          menu.classList.add('closed');
+        }
+      });
+
+      filter.classList.toggle('closed');
     }else{
       return;
     }
