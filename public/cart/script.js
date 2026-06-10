@@ -281,6 +281,7 @@ class Cart {
     this.updateNumber ();
 
     this.fullData.forEach(item=>{
+      
       let child = document.createElement('div');
       child.className = 'cart__product';
 
@@ -289,10 +290,14 @@ class Cart {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_130/"
+      );
       child.innerHTML = `
         <div class="line"></div>
         <div class="cart__image-parent">
-          <img src="${item.img1}" alt="" class="img">
+          <img src="${optimizedImg}" alt="${item.name}" class="img">
         </div>
         <div class="cart__info-parent">
           <p data-remove="remove" class="remove">Hiq</p>
@@ -519,10 +524,15 @@ class Wishlist {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_250/"
+      );
+
       ele.innerHTML = `
         <div class="card__image-parent">
         <div class="card__image-child">
-          <img class="image" src="${item.img1}" alt="">
+          <img class="image" src="${optimizedImg}" alt="${item.name}">
         </div>
         <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
           <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -17,6 +17,10 @@ const upload = multer({
 });
 import { Resend } from 'resend';
 
+import compression from 'compression';
+
+
+
 const resend = new Resend('re_Mpq1ji5F_8c338rpyF5FXEkxxMhpVNZdb');
 
 
@@ -62,6 +66,11 @@ app.use(session({
     httpOnly: true, // when true, cookie is not accessible from javascript
   }
 }))
+
+app.use(compression({
+  level: 6, // compression strength (1-9)
+  threshold: 1024 // only compress if response > 1KB
+}));
 
 // req.session.user = { id: 1 };
 //set the cookie
@@ -700,29 +709,537 @@ app.get('/fullCatalogData',async (req,res)=>{
 
 
 
+const inventoryCache = {
+  data: [],
+  lastUpdate: null
+};
+
+async function rebuildInventoryCache() {
+  const query = `
+    WITH first_inventory AS (
+      SELECT DISTINCT ON (product_id)
+        id,
+        product_id,
+        color_id,
+        img1,
+        img1_id
+      FROM inventory
+      ORDER BY product_id, id
+    )
+
+    SELECT
+      i.id AS inventory_id,
+      p.id AS product_id,
+
+      p.name,
+      p.price,
+      p.discount,
+      p.created_at,
+
+      c.id AS categorie_id,
+      c.categorie,
+
+      m.id AS material_id,
+      m.material,
+
+      g.id AS gender_id,
+      g.gender,
+
+      col.id AS color_id,
+      col.color,
+
+      i.img1,
+      i.img1_id,
+
+      COALESCE(
+        json_agg(
+          DISTINCT jsonb_build_object(
+            'size_id', s.id,
+            'size', s.size,
+            'stock', st.stock
+          )
+        ) FILTER (WHERE s.id IS NOT NULL),
+        '[]'
+      ) AS sizes
+
+    FROM first_inventory i
+
+    JOIN products p
+      ON p.id = i.product_id
+
+    LEFT JOIN categories c
+      ON c.id = p.categorie_id
+
+    LEFT JOIN materials m
+      ON m.id = p.material_id
+
+    LEFT JOIN genders g
+      ON g.id = p.gender_id
+
+    LEFT JOIN colors col
+      ON col.id = i.color_id
+
+    LEFT JOIN stocks st
+      ON st.variant_id = i.id
+
+    LEFT JOIN sizes s
+      ON s.id = st.size_id
+
+    WHERE p.inshop = true
+
+    GROUP BY
+      i.id,
+      i.product_id,
+      i.color_id,
+      i.img1,
+      i.img1_id,
+
+      p.id,
+      p.name,
+      p.price,
+      p.discount,
+      p.created_at,
+
+      c.id,
+      c.categorie,
+
+      m.id,
+      m.material,
+
+      g.id,
+      g.gender,
+
+      col.id,
+      col.color
+  `;
+
+  const result = await pool.query(query);
+
+  inventoryCache.data = result.rows;
+}
+
+async function updateCache() {
+  await rebuildInventoryCache();
+}
+
+app.get('/inventory', async (req, res) => {
+  try {
+
+    if (!inventoryCache.data.length) {
+      await rebuildInventoryCache();
+    }
+
+    const {
+      search,
+      categories,
+      materials,
+      genders,
+      sizes,
+      colors,
+      minPrice,
+      maxPrice,
+      inStock,
+      discount,
+      sort,
+      page = 1,
+      limit = 50
+    } = req.query;
+
+    const safeLimit = Math.min(Number(limit) || 50, 100);
+    const safePage = Math.max(Number(page) || 1, 1);
+
+    let products = inventoryCache.data.filter(Boolean);
+
+    // SEARCH
+
+    if (search) {
+      const term = search.toLowerCase().trim();
+
+      products = products.filter(product =>
+        product.name?.toLowerCase().includes(term)
+      );
+    }
+
+    // CATEGORY
+
+    if (categories) {
+      const ids = categories
+        .split(',')
+        .map(Number);
+
+      products = products.filter(product =>
+        ids.includes(Number(product.categorie_id))
+      );
+    }
+
+    // MATERIAL
+
+    if (materials) {
+      const ids = materials
+        .split(',')
+        .map(Number);
+
+      products = products.filter(product =>
+        ids.includes(Number(product.material_id))
+      );
+    }
+
+    // GENDER
+
+    if (genders) {
+      const ids = genders
+        .split(',')
+        .map(Number);
+
+      products = products.filter(product =>
+        ids.includes(Number(product.gender_id))
+      );
+    }
+
+    // COLOR
+
+    if (colors) {
+      const ids = colors
+        .split(',')
+        .map(Number);
+
+      products = products.filter(product =>
+        ids.includes(Number(product.color_id))
+      );
+    }
+
+    // MIN PRICE
+
+    if (minPrice) {
+      products = products.filter(product =>
+        Number(product.price) >= Number(minPrice)
+      );
+    }
+
+    // MAX PRICE
+
+    if (maxPrice) {
+      products = products.filter(product =>
+        Number(product.price) <= Number(maxPrice)
+      );
+    }
+
+    // DISCOUNT
+
+    if (discount === 'true') {
+      products = products.filter(product =>
+        Number(product.discount) > 0
+      );
+    }
+
+    // SIZE
+
+    if (sizes) {
+      const ids = sizes
+        .split(',')
+        .map(Number);
+
+      products = products.filter(product =>
+        Array.isArray(product.sizes) &&
+        product.sizes.some(size =>
+          ids.includes(Number(size.size_id))
+        )
+      );
+    }
+
+    // STOCK
+
+    if (inStock === 'true') {
+      products = products.filter(product =>
+        Array.isArray(product.sizes) &&
+        product.sizes.some(size =>
+          Number(size.stock) > 0
+        )
+      );
+    }
+
+    if (inStock === 'false') {
+      products = products.filter(product =>
+        !product.sizes?.some(size =>
+          Number(size.stock) > 0
+        )
+      );
+    }
+
+    // SORTING
+
+    switch (sort) {
+
+      case 'name_asc':
+        products.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+        break;
+
+      case 'name_desc':
+        products.sort((a, b) =>
+          b.name.localeCompare(a.name)
+        );
+        break;
+
+      case 'price_asc':
+        products.sort((a, b) =>
+          Number(a.price) - Number(b.price)
+        );
+        break;
+
+      case 'price_desc':
+        products.sort((a, b) =>
+          Number(b.price) - Number(a.price)
+        );
+        break;
+
+      case 'date_asc':
+        products.sort((a, b) =>
+          new Date(a.created_at) -
+          new Date(b.created_at)
+        );
+        break;
+
+      case 'date_desc':
+      default:
+        products.sort((a, b) =>
+          new Date(b.created_at) -
+          new Date(a.created_at)
+        );
+    }
+
+    const total = products.length;
+
+    const start = (safePage - 1) * safeLimit;
+
+    const paginated = products.slice(
+      start,
+      start + safeLimit
+    );
+
+    res.set('Cache-Control', 'public, max-age=86400');
+
+    res.json({
+      data: paginated,
+
+      pagination: {
+        total,
+        page: safePage,
+        limit: safeLimit,
+        totalPages: Math.ceil(total / safeLimit),
+        hasNextPage: safePage * safeLimit < total,
+        hasPrevPage: safePage > 1
+      }
+    });
+
+  } catch (err) {
+
+    console.error(err);
+
+    res.status(500).json({
+      error: 'Server error'
+    });
+
+  }
+});
+
+//await updateCache();
+
 // app.get('/inventory', async (req, res) => {
 //   try {
 //     const {
+//       search,
+//       categories,
+//       materials,
+//       genders,
+//       sizes,
+//       colors,
+//       minPrice,
+//       maxPrice,
+//       inStock,
+//       discount,
+//       sort,
 //       page = 1,
 //       limit = 50
 //     } = req.query;
+
+//     let conditions = ['p.inshop = true'];
+//     let values = [];
+//     let i = 1;
 
 //     const safeLimit = Math.min(Number(limit) || 50, 100);
 //     const safePage = Math.max(Number(page) || 1, 1);
 //     const offset = (safePage - 1) * safeLimit;
 
-//     const countResult = await pool.query(`
-//       SELECT COUNT(*) AS total
-//       FROM products
-//       WHERE inshop = true
-//     `);
+//     // SEARCH
+//     if (search) {
+//       conditions.push(`p.name ILIKE $${i}`);
+//       values.push(`%${search}%`);
+//       i++;
+//     }
 
+//     // CATEGORY
+//     if (categories) {
+//       conditions.push(`p.categorie_id = ANY($${i})`);
+//       values.push(categories.split(',').map(Number));
+//       i++;
+//     }
+
+//     // MATERIAL
+//     if (materials) {
+//       conditions.push(`p.material_id = ANY($${i})`);
+//       values.push(materials.split(',').map(Number));
+//       i++;
+//     }
+
+//     // GENDER
+//     if (genders) {
+//       conditions.push(`p.gender_id = ANY($${i})`);
+//       values.push(genders.split(',').map(Number));
+//       i++;
+//     }
+
+//     // COLOR (first variant only)
+//     if (colors) {
+//       conditions.push(`i.color_id = ANY($${i})`);
+//       values.push(colors.split(',').map(Number));
+//       i++;
+//     }
+
+//     // PRICE
+//     if (minPrice) {
+//       conditions.push(`p.price >= $${i}`);
+//       values.push(minPrice);
+//       i++;
+//     }
+
+//     if (maxPrice) {
+//       conditions.push(`p.price <= $${i}`);
+//       values.push(maxPrice);
+//       i++;
+//     }
+
+//     // DISCOUNT
+//     if (discount === 'true') {
+//       conditions.push(`p.discount > 0`);
+//     }
+
+//     // SIZE
+//     if (sizes) {
+//       conditions.push(`
+//         EXISTS (
+//           SELECT 1
+//           FROM stocks st2
+//           WHERE st2.variant_id = i.id
+//           AND st2.size_id = ANY($${i})
+//         )
+//       `);
+
+//       values.push(sizes.split(',').map(Number));
+//       i++;
+//     }
+
+//     // STOCK
+//     if (inStock === 'true') {
+//       conditions.push(`
+//         EXISTS (
+//           SELECT 1
+//           FROM stocks st3
+//           WHERE st3.variant_id = i.id
+//           AND st3.stock > 0
+//         )
+//       `);
+//     }
+
+//     if (inStock === 'false') {
+//       conditions.push(`
+//         NOT EXISTS (
+//           SELECT 1
+//           FROM stocks st3
+//           WHERE st3.variant_id = i.id
+//           AND st3.stock > 0
+//         )
+//       `);
+//     }
+
+//     // SORTING
+//     let orderBy = 'p.created_at DESC';
+
+//     switch (sort) {
+//       case 'name_asc':
+//         orderBy = 'p.name ASC';
+//         break;
+
+//       case 'name_desc':
+//         orderBy = 'p.name DESC';
+//         break;
+
+//       case 'price_asc':
+//         orderBy = 'p.price ASC';
+//         break;
+
+//       case 'price_desc':
+//         orderBy = 'p.price DESC';
+//         break;
+
+//       case 'date_asc':
+//         orderBy = 'p.created_at ASC';
+//         break;
+
+//       case 'date_desc':
+//         orderBy = 'p.created_at DESC';
+//         break;
+
+//       default:
+//         orderBy = 'p.created_at DESC';
+//     }
+
+//     // COUNT
+//     const countQuery = `
+//       WITH first_inventory AS (
+//         SELECT DISTINCT ON (product_id)
+//           id,
+//           product_id,
+//           color_id
+//         FROM inventory
+//         ORDER BY product_id, id
+//       )
+
+//       SELECT COUNT(DISTINCT p.id) AS total
+
+//       FROM products p
+//       JOIN first_inventory i
+//         ON i.product_id = p.id
+
+//       WHERE ${conditions.join(' AND ')}
+//     `;
+
+//     const countResult = await pool.query(countQuery, values);
 //     const total = Number(countResult.rows[0].total);
 
+//     const limitParam = i;
+//     const offsetParam = i + 1;
+
+//     values.push(safeLimit, offset);
+
+//     // DATA QUERY
 //     const query = `
+//       WITH first_inventory AS (
+//         SELECT DISTINCT ON (product_id)
+//           id,
+//           product_id,
+//           color_id,
+//           img1,
+//           img1_id
+//         FROM inventory
+//         ORDER BY product_id, id
+//       )
+
 //       SELECT
 //         i.id AS inventory_id,
 //         p.id AS product_id,
+
 //         p.name,
 //         p.price,
 //         p.discount,
@@ -754,16 +1271,7 @@ app.get('/fullCatalogData',async (req,res)=>{
 //           '[]'
 //         ) AS sizes
 
-//       FROM (
-//         SELECT DISTINCT ON (product_id)
-//           id,
-//           product_id,
-//           color_id,
-//           img1,
-//           img1_id
-//         FROM inventory
-//         ORDER BY product_id, id
-//       ) i
+//       FROM first_inventory i
 
 //       JOIN products p
 //         ON p.id = i.product_id
@@ -786,7 +1294,7 @@ app.get('/fullCatalogData',async (req,res)=>{
 //       LEFT JOIN sizes s
 //         ON s.id = st.size_id
 
-//       WHERE p.inshop = true
+//       WHERE ${conditions.join(' AND ')}
 
 //       GROUP BY
 //         i.id,
@@ -794,22 +1302,32 @@ app.get('/fullCatalogData',async (req,res)=>{
 //         i.color_id,
 //         i.img1,
 //         i.img1_id,
+
 //         p.id,
+//         p.name,
+//         p.price,
+//         p.discount,
+//         p.created_at,
+
 //         c.id,
+//         c.categorie,
+
 //         m.id,
+//         m.material,
+
 //         g.id,
-//         col.id
+//         g.gender,
 
-//       ORDER BY p.created_at DESC, p.id DESC
+//         col.id,
+//         col.color
 
-//       LIMIT $1
-//       OFFSET $2
+//       ORDER BY ${orderBy}
+
+//       LIMIT $${limitParam}
+//       OFFSET $${offsetParam}
 //     `;
 
-//     const result = await pool.query(query, [
-//       safeLimit,
-//       offset
-//     ]);
+//     const result = await pool.query(query, values);
 
 //     res.json({
 //       data: result.rows,
@@ -831,310 +1349,6 @@ app.get('/fullCatalogData',async (req,res)=>{
 //     });
 //   }
 // });
-
-app.get('/inventory', async (req, res) => {
-  try {
-    const {
-      search,
-      categories,
-      materials,
-      genders,
-      sizes,
-      colors,
-      minPrice,
-      maxPrice,
-      inStock,
-      discount,
-      sort,
-      page = 1,
-      limit = 50
-    } = req.query;
-
-    let conditions = ['p.inshop = true'];
-    let values = [];
-    let i = 1;
-
-    const safeLimit = Math.min(Number(limit) || 50, 100);
-    const safePage = Math.max(Number(page) || 1, 1);
-    const offset = (safePage - 1) * safeLimit;
-
-    // SEARCH
-    if (search) {
-      conditions.push(`p.name ILIKE $${i}`);
-      values.push(`%${search}%`);
-      i++;
-    }
-
-    // CATEGORY
-    if (categories) {
-      conditions.push(`p.categorie_id = ANY($${i})`);
-      values.push(categories.split(',').map(Number));
-      i++;
-    }
-
-    // MATERIAL
-    if (materials) {
-      conditions.push(`p.material_id = ANY($${i})`);
-      values.push(materials.split(',').map(Number));
-      i++;
-    }
-
-    // GENDER
-    if (genders) {
-      conditions.push(`p.gender_id = ANY($${i})`);
-      values.push(genders.split(',').map(Number));
-      i++;
-    }
-
-    // COLOR (first variant only)
-    if (colors) {
-      conditions.push(`i.color_id = ANY($${i})`);
-      values.push(colors.split(',').map(Number));
-      i++;
-    }
-
-    // PRICE
-    if (minPrice) {
-      conditions.push(`p.price >= $${i}`);
-      values.push(minPrice);
-      i++;
-    }
-
-    if (maxPrice) {
-      conditions.push(`p.price <= $${i}`);
-      values.push(maxPrice);
-      i++;
-    }
-
-    // DISCOUNT
-    if (discount === 'true') {
-      conditions.push(`p.discount > 0`);
-    }
-
-    // SIZE
-    if (sizes) {
-      conditions.push(`
-        EXISTS (
-          SELECT 1
-          FROM stocks st2
-          WHERE st2.variant_id = i.id
-          AND st2.size_id = ANY($${i})
-        )
-      `);
-
-      values.push(sizes.split(',').map(Number));
-      i++;
-    }
-
-    // STOCK
-    if (inStock === 'true') {
-      conditions.push(`
-        EXISTS (
-          SELECT 1
-          FROM stocks st3
-          WHERE st3.variant_id = i.id
-          AND st3.stock > 0
-        )
-      `);
-    }
-
-    if (inStock === 'false') {
-      conditions.push(`
-        NOT EXISTS (
-          SELECT 1
-          FROM stocks st3
-          WHERE st3.variant_id = i.id
-          AND st3.stock > 0
-        )
-      `);
-    }
-
-    // SORTING
-    let orderBy = 'p.created_at DESC';
-
-    switch (sort) {
-      case 'name_asc':
-        orderBy = 'p.name ASC';
-        break;
-
-      case 'name_desc':
-        orderBy = 'p.name DESC';
-        break;
-
-      case 'price_asc':
-        orderBy = 'p.price ASC';
-        break;
-
-      case 'price_desc':
-        orderBy = 'p.price DESC';
-        break;
-
-      case 'date_asc':
-        orderBy = 'p.created_at ASC';
-        break;
-
-      case 'date_desc':
-        orderBy = 'p.created_at DESC';
-        break;
-
-      default:
-        orderBy = 'p.created_at DESC';
-    }
-
-    // COUNT
-    const countQuery = `
-      WITH first_inventory AS (
-        SELECT DISTINCT ON (product_id)
-          id,
-          product_id,
-          color_id
-        FROM inventory
-        ORDER BY product_id, id
-      )
-
-      SELECT COUNT(DISTINCT p.id) AS total
-
-      FROM products p
-      JOIN first_inventory i
-        ON i.product_id = p.id
-
-      WHERE ${conditions.join(' AND ')}
-    `;
-
-    const countResult = await pool.query(countQuery, values);
-    const total = Number(countResult.rows[0].total);
-
-    const limitParam = i;
-    const offsetParam = i + 1;
-
-    values.push(safeLimit, offset);
-
-    // DATA QUERY
-    const query = `
-      WITH first_inventory AS (
-        SELECT DISTINCT ON (product_id)
-          id,
-          product_id,
-          color_id,
-          img1,
-          img1_id
-        FROM inventory
-        ORDER BY product_id, id
-      )
-
-      SELECT
-        i.id AS inventory_id,
-        p.id AS product_id,
-
-        p.name,
-        p.price,
-        p.discount,
-        p.created_at,
-
-        c.id AS categorie_id,
-        c.categorie,
-
-        m.id AS material_id,
-        m.material,
-
-        g.id AS gender_id,
-        g.gender,
-
-        col.id AS color_id,
-        col.color,
-
-        i.img1,
-        i.img1_id,
-
-        COALESCE(
-          json_agg(
-            DISTINCT jsonb_build_object(
-              'size_id', s.id,
-              'size', s.size,
-              'stock', st.stock
-            )
-          ) FILTER (WHERE s.id IS NOT NULL),
-          '[]'
-        ) AS sizes
-
-      FROM first_inventory i
-
-      JOIN products p
-        ON p.id = i.product_id
-
-      LEFT JOIN categories c
-        ON c.id = p.categorie_id
-
-      LEFT JOIN materials m
-        ON m.id = p.material_id
-
-      LEFT JOIN genders g
-        ON g.id = p.gender_id
-
-      LEFT JOIN colors col
-        ON col.id = i.color_id
-
-      LEFT JOIN stocks st
-        ON st.variant_id = i.id
-
-      LEFT JOIN sizes s
-        ON s.id = st.size_id
-
-      WHERE ${conditions.join(' AND ')}
-
-      GROUP BY
-        i.id,
-        i.product_id,
-        i.color_id,
-        i.img1,
-        i.img1_id,
-
-        p.id,
-        p.name,
-        p.price,
-        p.discount,
-        p.created_at,
-
-        c.id,
-        c.categorie,
-
-        m.id,
-        m.material,
-
-        g.id,
-        g.gender,
-
-        col.id,
-        col.color
-
-      ORDER BY ${orderBy}
-
-      LIMIT $${limitParam}
-      OFFSET $${offsetParam}
-    `;
-
-    const result = await pool.query(query, values);
-
-    res.json({
-      data: result.rows,
-      pagination: {
-        total,
-        page: safePage,
-        limit: safeLimit,
-        totalPages: Math.ceil(total / safeLimit),
-        hasNextPage: safePage * safeLimit < total,
-        hasPrevPage: safePage > 1
-      }
-    });
-
-  } catch (err) {
-    console.error(err);
-
-    res.status(500).json({
-      error: 'Server error'
-    });
-  }
-});
 
 
 
@@ -2173,6 +2387,7 @@ app.post('/addProduct',  upload.any(), async (req,res)=>{
     }
 
     await client.query("COMMIT");
+    await updateCache();
 
     res.json({
       success: true,
@@ -2627,6 +2842,7 @@ app.post('/orders', async (req, res) => {
     });
 
     await client.query('COMMIT');
+    await updateCache();
 
     res.status(201).json({
       message: 'Order created',
@@ -2744,6 +2960,7 @@ app.delete("/products", async (req, res) => {
     await deleteMultipleProducts(client, ids);
 
     await client.query("COMMIT");
+    await updateCache();
 
     res.json({
       success: true,
@@ -2861,6 +3078,7 @@ app.put("/products/:id", upload.any(), async (req, res) => {
     }
 
     await client.query("COMMIT");
+    await updateCache();
 
     res.json({ success: true });
 
@@ -3163,6 +3381,7 @@ app.put('/orders-add/status', async (req, res) => {
     const result = await client.query(query, values);
 
     await client.query('COMMIT');
+    await updateCache();
 
     res.json({
       success: true,

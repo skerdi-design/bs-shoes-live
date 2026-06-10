@@ -982,7 +982,7 @@ class Overlay {
       };
 
       this.finishButton.style.pointerEvents = 'none';
-      this.finishButton.style.opacity = '0.6';
+      this.finishButton.style.opacity = '0.4';
       formData.append("data", JSON.stringify(payload)); //req.body.data
 
       const response = await fetch("/addProduct", {
@@ -1091,11 +1091,6 @@ class Overlay {
     }
     return bool;
   }
-
-
-
-
-
 
 
 

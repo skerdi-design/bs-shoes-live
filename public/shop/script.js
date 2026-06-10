@@ -236,10 +236,14 @@ class Wishlist {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_250/"
+      );
       ele.innerHTML = `
         <div class="card__image-parent">
         <div class="card__image-child">
-          <img class="image" src="${item.img1}" alt="">
+          <img class="image" src="${optimizedImg}" alt="${item.name}">
         </div>
         <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
           <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -418,13 +422,18 @@ class Cart {
 
     this.updateNumber ();
 
+
     this.fullData.forEach(item=>{
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_120/"
+      );
       let child = document.createElement('div');
       child.className = 'cart-overlay__items__wraper';
       child.innerHTML = `
         <div class="line"></div>
         <div class="cart-overlay__items__image-parent">
-          <img src="${item.img1}" alt="">
+          <img src="${optimizedImg}" alt="${item.name}">
         </div>
         <div class="cart-overlay__items__info-parent">
           <button data-remove="remove" class="cart-overlay__items__remove-butt">Hiq</button>
@@ -1207,9 +1216,10 @@ class Shop {
       
       remove.addEventListener('click',(e)=>{
         this.filtersParent.innerHTML = ``;
-        this.filterArr.forEach(ele=>{
-          ele.ele?.classList.remove('checked');
-        })
+        // this.filterArr.forEach(ele=>{
+        //   ele.ele?.classList.remove('checked');
+        // })
+        document.querySelectorAll('.checked').forEach(el => el.classList.remove('checked'));
         this.filterArr = [];
         this.buildParams();
         this.getProducts();
@@ -1225,8 +1235,12 @@ class Shop {
         let removeButton = ele.querySelector('.remove');
         removeButton.addEventListener('click',(e)=>{
 
-          this.filterArr.splice(index,1);
-          filter.ele?.classList.remove('checked');
+          // this.filterArr.splice(index,1);
+          // filter.ele?.classList.remove('checked');
+
+          this.filterArr.splice(index, 1);
+          // document.querySelector(`[data-uid="${filter.uid}"]`)?.classList.remove('checked');
+          document.querySelectorAll(`[data-uid="${filter.uid}"]`).forEach(el => el.classList.remove('checked'));
           
           this.buildFilter();
         });
@@ -1348,10 +1362,14 @@ class Shop {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_300/"
+      );
       ele.innerHTML = `
         <div class="card__image-parent">
         <div class="card__image-child">
-          <img class="image" src="${item.img1}" alt="">
+          <img class="image" src="${optimizedImg}" alt="${item.name}" loading="lazy" >
         </div>
         <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
           <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1517,6 +1535,8 @@ async function getAuthUser () {
 
 
 (async () => {
+  const hasQuery = window.location.search.length > 1;
+
   await wishlist.getData();
   await wishlist.fetchData();
   // wishlist.validateLocalStorage();
@@ -1526,13 +1546,23 @@ async function getAuthUser () {
   cart.updateCart();
   cart.eventListener();
   cart.validateLocalStorage();
-
-  await shop.getProducts();
-  // await fetchProducts();
+  
   shop.fillerData = await getFillerData();
   await getFilterData();
+
   shop.buildDropdowns();
-  shop.applyQueryFilters();
+
+  if(hasQuery){
+    await shop.applyQueryFilters();
+    await shop.getProducts();
+  }else{
+    await shop.getProducts();
+  }
+
+  
+  // await fetchProducts();
+  
+  
 
   getAuthUser();
 })();

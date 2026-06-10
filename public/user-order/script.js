@@ -94,11 +94,16 @@ function buildOrderDetails (data) {
 
     row.className = 'orders-table__row';
 
+    const optimizedImg = child.img1.replace(
+      "/upload/",
+      "/upload/f_auto,q_auto,w_200/"
+    );
+
     row.innerHTML = `
       <div>
         <img
           class="orders-table__image"
-          src="${order.img1}"
+          src="${optimizedImg}"
           alt="${order.product_name}"
         >
       </div>

@@ -667,7 +667,7 @@ body {
   .footer__left-wraper {
     align-items: center;
     gap: 32px;
-    padding: 2.5rem;
+    padding: 1.5rem;
   }
 }
 .footer__left-wraper .logo {
@@ -699,10 +699,13 @@ body {
   padding: 1rem 3rem;
   cursor: pointer;
   transition: 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 @media (max-width: 769px) {
   .footer__left-wraper .button {
-    padding: 1rem 2.5rem;
+    padding: 0.9rem 2.5rem;
   }
 }
 .footer__left-wraper .button span {
@@ -731,12 +734,14 @@ body {
 @media (max-width: 769px) {
   .footer__right-wraper {
     justify-content: center;
+    flex-direction: column;
+    padding: 1.5rem;
   }
 }
 .footer__wraper {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 .footer__header {
   color: rgb(255, 255, 255);
@@ -746,6 +751,7 @@ body {
 @media (max-width: 769px) {
   .footer__header {
     font-size: 1.125rem;
+    margin: 2rem 0rem 0rem 0rem;
   }
 }
 .footer__text {
@@ -766,6 +772,7 @@ body {
   align-items: center;
   width: 100%;
   gap: 4px;
+  padding: 4px 0px;
 }
 .footer__child .text {
   font-size: 1rem;
@@ -803,6 +810,20 @@ body {
     width: 20px;
     height: 20px;
   }
+}
+.footer__child-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0px;
+}
+.footer__child-icons .icon-social {
+  width: 24px;
+  height: 24px;
+}
+.footer__child-icons .icon-social path {
+  stroke: rgb(255, 255, 255);
+  stroke-width: 3;
 }
 
 .overlay {

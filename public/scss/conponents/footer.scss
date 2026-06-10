@@ -48,7 +48,7 @@
     @include bp-max(phone){
       align-items: center;
       gap: 32px;
-      padding: 2.5rem;
+      padding: 1.5rem;
     }
 
     .logo{
@@ -76,8 +76,12 @@
       padding: 1rem 3rem;
       cursor: pointer;
       transition: 0.4s cubic-bezier(0.86,0,0.07,1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
       @include bp-max(phone){
-        padding: 1rem 2.5rem;
+        padding: 0.9rem 2.5rem;
       }
 
       span{
@@ -107,13 +111,15 @@
 
     @include bp-max(phone){
       justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
     }
 
   }
   &__wraper{
     display: flex;
     flex-direction: column;
-    gap: (20px);
+    gap: (12px);
   }
   &__header{
     color: $main-white-color;
@@ -121,6 +127,7 @@
     font-weight: 600;
     @include bp-max(phone){
       font-size: toRem(18);
+      margin: 2rem 0rem 0rem 0rem;
     }
   }
   &__text{
@@ -139,6 +146,8 @@
     align-items: center;
     width: 100%;
     gap: (4px);
+    // border: 1px solid black;
+    padding: 4px 0px;
 
     .text{
       font-size: toRem(16);
@@ -163,6 +172,7 @@
     .icon-social{
       width: 24px;
       height: 24px;
+      // border: 1px solid black;
       path{
         stroke: $main-white-color;
         stroke-width: 3;
@@ -174,5 +184,22 @@
     }
   }
 
+  &__child-icons{
+    // border: 1px solid white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0px;
 
+
+    .icon-social{
+      width: 24px;
+      height: 24px;
+      // border: 1px solid black;
+      path{
+        stroke: $main-white-color;
+        stroke-width: 3;
+      }
+    }
+  }
 }

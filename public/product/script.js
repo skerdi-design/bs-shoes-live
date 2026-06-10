@@ -207,10 +207,15 @@ class Wishlist {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_250/"
+      );
+
       ele.innerHTML = `
         <div class="card__image-parent">
         <div class="card__image-child">
-          <img class="image" src="${item.img1}" alt="">
+          <img class="image" src="${optimizedImg}" alt="${item.name}">
         </div>
         <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${item.inventory_id}">
           <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -390,12 +395,16 @@ class Cart {
     this.updateNumber ();
 
     this.fullData.forEach(item=>{
+      const optimizedImg = item.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_120/"
+      );
       let child = document.createElement('div');
       child.className = 'cart-overlay__items__wraper';
       child.innerHTML = `
         <div class="line"></div>
         <div class="cart-overlay__items__image-parent">
-          <img src="${item.img1}" alt="">
+          <img src="${optimizedImg}" alt="${item.name}">
         </div>
         <div class="cart-overlay__items__info-parent">
           <button data-remove="remove" class="cart-overlay__items__remove-butt">Hiq</button>
@@ -612,8 +621,12 @@ class Product {
     this.variantsData.forEach((variant,index)=>{
       let child = document.createElement('div');
       child.className = 'child';
+      const optimizedImg = variant.images[0].url.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_100/"
+      );
       child.innerHTML = `
-        <img class="img" src="${variant.images[0].url}" alt="">
+        <img class="img" src="${optimizedImg}" alt="">
       `;
       
       child.addEventListener('click', async (e)=>{
@@ -853,10 +866,15 @@ class Slider {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+      const optimizedImg = child.img1.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_250/"
+      );
+
       ele.innerHTML = `
         <div class="card__image-parent">
         <div class="card__image-child">
-          <img class="image" src="${child.img1}" alt="">
+          <img class="image" src="${optimizedImg}" alt="${child.name}">
         </div>
         <div class="card__wishlist ${result?'clicked':''}" data-wishlist="${child.inventory_id}">
           <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
