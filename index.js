@@ -21,7 +21,8 @@ import compression from 'compression';
 
 
 
-const resend = new Resend('re_Mpq1ji5F_8c338rpyF5FXEkxxMhpVNZdb');
+const resend = new Resend(process.env.RESEND_API);
+//re_LUKPihgY_3AG5vRVrG13k973TiS89Bvqb api key for BS-shoes
 
 
 
@@ -39,10 +40,20 @@ import { resetDB, createTables, createIndexes, getTableData, updateDateFunction,
 import { getCategories, getColors, getGenders, getMaterials, getSizes, getProducts, getInventory, getStocks, getValue, getOrderValues, addProduct } from './db-functions.js'
 
 
+//BS shoes credentials
+// Cloud Name: diydywafo
+// API Key: 589297826928119
+// API Secret: fc7bM8GCOxfpPiL1H6Z0OHK22Fo
+
+// cloudinary.config({
+//   cloud_name: 'dumi4glsw',
+//   api_key: '165756183645637',
+//   api_secret: 'vq0uYQCb_0KFmDd3w4t6sUkBFVs'
+// })
 cloudinary.config({
-  cloud_name: 'dumi4glsw',
-  api_key: '165756183645637',
-  api_secret: 'vq0uYQCb_0KFmDd3w4t6sUkBFVs'
+  cloud_name: process.env.CLOUDNAME,
+  api_key: process.env.CLOUD_KEY,
+  api_secret: process.env.CLOUD_SECRET
 })
 
 // cloudinary.api.ping()
@@ -60,7 +71,7 @@ const app = express();
 
 app.use(session({
   cookieName: "session", //name of the cookie
-  secret: "mysecret",
+  secret: process.env.COOKIE_SECRET,
   duration: 60 * 60 * 1000 * 24, //24 hours
   cookie: {
     httpOnly: true, // when true, cookie is not accessible from javascript
