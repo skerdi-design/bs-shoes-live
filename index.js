@@ -50,6 +50,13 @@ import { getCategories, getColors, getGenders, getMaterials, getSizes, getProduc
 //   api_key: '165756183645637',
 //   api_secret: 'vq0uYQCb_0KFmDd3w4t6sUkBFVs'
 // })
+
+
+//some text
+console.log('changes');
+
+
+
 cloudinary.config({
   cloud_name: process.env.CLOUDNAME,
   api_key: process.env.CLOUD_KEY,
