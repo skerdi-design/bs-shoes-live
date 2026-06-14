@@ -255,7 +255,7 @@ class Wishlist {
         </a>
         <div class="card__status ${Number(item.total_stock)==0?'stock':''}">
           <p class="text-new">New</p>
-          <p class="text-sale">Ulje 20%</p>
+          <p class="text-sale">Ulje ${item.discount}%</p>
           <p class="text-stock">Sold out</p>
         </div>
       </div>
@@ -600,22 +600,13 @@ let counter = 0
 
 const url = new URL(window.location.origin + '/shop');
 const params = new URLSearchParams({
-  search: "",
-  categories: '',
-  materials: "",
-  sizes: "",
-  genders: "",
-  colors: "",
-  minPrice: "",
-  maxPrice: "",
-  inStock: "",
-  discount: "",
   sort: "",
   page: '1',
   limit: '30',
 });
 
 const fetchProducts = async () => {
+  console.log(Object.fromEntries(params));
 
   const res = await fetch(`/inventory?${params}`);
   const data = await res.json();
@@ -1555,8 +1546,11 @@ async function getAuthUser () {
   if(hasQuery){
     await shop.applyQueryFilters();
     await shop.getProducts();
+    console.log('has query');
+    
   }else{
     await shop.getProducts();
+    console.log('does not have query');
   }
 
   

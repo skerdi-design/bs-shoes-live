@@ -162,7 +162,7 @@ export async function initDB(pool) {
   }
 }
 
-// initDB(pool);
+initDB(pool);
 
 
 
@@ -827,6 +827,11 @@ async function rebuildInventoryCache() {
 
   const result = await pool.query(query);
 
+  console.log('updated the cache');
+  console.log(result.rows);
+  
+  
+
   inventoryCache.data = result.rows;
 }
 
@@ -861,6 +866,9 @@ app.get('/inventory', async (req, res) => {
     const safePage = Math.max(Number(page) || 1, 1);
 
     let products = inventoryCache.data.filter(Boolean);
+
+    console.log(products);
+    
 
     // SEARCH
 
@@ -1030,7 +1038,7 @@ app.get('/inventory', async (req, res) => {
       start + safeLimit
     );
 
-    res.set('Cache-Control', 'public, max-age=86400');
+    // res.set('Cache-Control', 'public, max-age=86400');
 
     res.json({
       data: paginated,
@@ -4246,7 +4254,7 @@ app.post('/auth',async (req,res)=>{
   res.json({ success: true, userId: user.id });
 })
 
-// createUser('admin','1234');
+createUser('admin','1234');
 async function createUser(username, password) {
   try {
     const saltRounds = 10;

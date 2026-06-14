@@ -60,7 +60,7 @@
     .text{
       color: $main-white-color;
       font-size: toRem(15);
-      max-width: 400px;
+      max-width: 450px;
       line-height: 29px;
       @include bp-max(phone){
         width: 100%;

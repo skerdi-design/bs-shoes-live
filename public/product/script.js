@@ -602,8 +602,10 @@ class Product {
     this.stockTotalText.innerHTML = `(${this.productData.total_stock}) in stock`;
     this.genderText.innerHTML = `${this.productData.categorie} per ${this.productData.gender}`;
     this.priceText.innerHTML = `${discountedPrice.toFixed(2)} Lek`;
-    this.priceOriginalText.innerHTML = `${price.toFixed(2)} Lek`;
-    this.discountText.innerHTML = `${this.productData.discount}<span>%</span> Ulje`;
+    if(this.productData.discount > 0){
+      this.priceOriginalText.innerHTML = `${price.toFixed(2)} Lek`;
+      this.discountText.innerHTML = `${this.productData.discount}<span>%</span> Ulje`;
+    }
     this.descriptionText.innerHTML = `${this.productData.description}`;
     this.productLink.innerHTML = `Produkt_${this.productData.name}`;
   }

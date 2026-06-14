@@ -681,7 +681,7 @@ body {
 .footer__left-wraper .text {
   color: rgb(255, 255, 255);
   font-size: 0.9375rem;
-  max-width: 400px;
+  max-width: 450px;
   line-height: 29px;
 }
 @media (max-width: 769px) {
@@ -7921,6 +7921,85 @@ body {
   }
   .thank-you__orders .orders-table__row > div {
     padding: 0;
+  }
+}
+
+.notFound {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.notFound__container {
+  width: 100%;
+  max-width: 1380px;
+  padding: 0rem 2rem 0rem 2rem;
+}
+@media (max-width: 769px) {
+  .notFound__container {
+    padding: 0rem 2vw 0rem 2vw;
+  }
+}
+.notFound__parent {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-direction: column;
+  height: 650px;
+}
+@media (max-width: 769px) {
+  .notFound__parent {
+    gap: 20px;
+  }
+}
+.notFound .msg {
+  color: rgba(61, 61, 61, 0.8);
+  font-size: 1rem;
+}
+@media (max-width: 769px) {
+  .notFound .msg {
+    font-size: 0.9375rem;
+  }
+}
+.notFound p {
+  color: rgba(61, 61, 61, 0.8);
+  text-align: center;
+  max-width: 400px;
+  font-size: 1rem;
+}
+@media (max-width: 769px) {
+  .notFound p {
+    font-size: 0.9375rem;
+  }
+}
+.notFound h1 {
+  color: rgb(61, 61, 61);
+  text-align: center;
+  font-size: 2.375rem;
+  font-weight: 600;
+}
+@media (max-width: 769px) {
+  .notFound h1 {
+    font-size: 1.75rem;
+  }
+}
+.notFound a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(122, 48, 48);
+  padding: 0.8rem 2rem;
+  border-radius: 2px;
+  margin-top: 2rem;
+}
+.notFound a span {
+  color: rgb(255, 255, 255);
+  font-size: 0.9375rem;
+}
+@media (max-width: 769px) {
+  .notFound a span {
+    font-size: 0.875rem;
   }
 }
 

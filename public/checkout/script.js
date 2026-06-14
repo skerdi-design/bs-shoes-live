@@ -1,6 +1,8 @@
 const navbar = document.querySelector('.navBar');
 const navbarDesktop = navbar.querySelector('.navBar--desktop');
 
+let username;
+
 
 function isNearTop(element, offset = 0) {
   const rect = element.getBoundingClientRect();
@@ -400,7 +402,12 @@ class Checkout {
         if(result.message == 'Order created'){
           localStorage.removeItem('cart');
 
-          window.location.href = `/user-order?order=${result.order.id}`;
+          if(!username){
+            window.location.href = `/user-order?order=${result.order.id}`;
+          }else{
+            window.location.href = `/shop`;
+          }
+
         }
       }
       
@@ -528,6 +535,17 @@ window.addEventListener('load', () => {
   });
 });
 
+async function getAuthUser () {
+  const res = await fetch('/user');
+  const data = await res.json();
+  if(data.success){
+    console.log(data.username);
+    document.querySelector('.js-coyright-text').innerHTML = data.username;
+    username = data.username;
+  }else{
+    console.log(data.message);
+  }
+}
 
 (async () => {
   await wishlist.getData();
@@ -538,4 +556,6 @@ window.addEventListener('load', () => {
   await checkout.mergeData();
   checkout.updateCart();
   checkout.eventLisntener();
+
+  getAuthUser();
 })();
