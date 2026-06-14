@@ -162,7 +162,7 @@ export async function initDB(pool) {
   }
 }
 
-initDB(pool);
+// initDB(pool);
 
 
 
