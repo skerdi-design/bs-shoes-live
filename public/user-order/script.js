@@ -59,7 +59,7 @@ const address = document.querySelector('.js-address');
 const phone = document.querySelector('.js-phone');
 
 function populateCredentials(data) {
-  console.log(data);
+  // console.log(data);
   
   name.innerHTML = data.username;
   email.innerHTML = data.email;
@@ -94,9 +94,9 @@ function buildOrderDetails (data) {
 
     row.className = 'orders-table__row';
 
-    const optimizedImg = child.img1.replace(
+    const optimizedImg = order.img1.replace(
       "/upload/",
-      "/upload/f_auto,q_auto,w_200/"
+      "/upload/f_auto,q_auto,w_100/"
     );
 
     row.innerHTML = `

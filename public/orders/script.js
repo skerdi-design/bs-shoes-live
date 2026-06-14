@@ -1087,7 +1087,7 @@ class Orders {
           </div>
           <div class="second-order__right-wraper">
             <div class="second-order__price-parent">
-              <p class="total-price">${discountedPrice_child.toFixed(2)} Lek</p>
+              <p class="total-price">${discountedPrice_child.toFixed(2)*Number(product.quantity)} Lek</p>
             </div>
           </div>
         `;

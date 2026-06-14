@@ -194,7 +194,7 @@ app.get('/products/:id/full', async (req, res) => {
     
     const productId = req.params.id;
     
-    console.log(productId);
+    // console.log(productId);
     // ---------- PRODUCT INFO ----------
     const productQuery = `
       SELECT
@@ -827,8 +827,8 @@ async function rebuildInventoryCache() {
 
   const result = await pool.query(query);
 
-  console.log('updated the cache');
-  console.log(result.rows);
+  // console.log('updated the cache');
+  // console.log(result.rows);
   
   
 
@@ -867,7 +867,7 @@ app.get('/inventory', async (req, res) => {
 
     let products = inventoryCache.data.filter(Boolean);
 
-    console.log(products);
+    // console.log(products);
     
 
     // SEARCH
@@ -2785,10 +2785,13 @@ app.post('/orders', async (req, res) => {
       return sum + (discountedPrice * item.quantity);
     }, 0);
 
+    console.log('sending email');
+    
     await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: 'BS Shoes <orders@maycom.click>',
+      replyTo: 'support@maycom.click',
       to: order.user_email,
-      subject: `Order #${createdOrder.id} created`,
+      subject: `Prosia #ORD100${createdOrder.id} u krye me sukses`,
       html: `
         <!DOCTYPE html>
           <html>
@@ -2836,7 +2839,7 @@ app.post('/orders', async (req, res) => {
 
                         <div style="margin-top:30px;text-align:center;">
                           <a
-                            href="https://yourwebsite.com/order/${createdOrder.id}"
+                            href="https://maycom.click/"
                             style="
                               background:rgb(122, 48, 48);
                               color:#fff;
@@ -2846,7 +2849,7 @@ app.post('/orders', async (req, res) => {
                               display:inline-block;
                             "
                           >
-                            View Order
+                            Shko tek faqja
                           </a>
                         </div>
                       </td>
@@ -2858,7 +2861,8 @@ app.post('/orders', async (req, res) => {
             </table>
           </body>
           </html>
-      `
+      `,
+      text: `Faleminderit per Blerjen #ORD100${createdOrder.id}.`
     });
 
     await client.query('COMMIT');
