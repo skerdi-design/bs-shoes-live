@@ -4254,7 +4254,7 @@ app.post('/auth',async (req,res)=>{
   res.json({ success: true, userId: user.id });
 })
 
-createUser('admin','1234');
+// createUser('admin','1234');
 async function createUser(username, password) {
   try {
     const saltRounds = 10;
