@@ -14,15 +14,7 @@
  
  <div class="overlay"></div>
 
- <!-- <div class="perchase-message show">
-  <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M22.4028 12.0064L21.5939 12.4803C20.6462 13.0097 18.1257 14.8869 17.1501 16.057C16.1746 17.2272 15.4351 18.2584 14.9413 18.994C14.6945 19.3616 14.5094 19.6548 14.3873 19.8541C14.3262 19.9537 14.2809 20.0297 14.2515 20.0797L14.2193 20.1349L14.2122 20.1473L14.2111 20.1492L13.942 20.6255H12.8518L12.5742 20.2057L12.5711 20.2011L12.5573 20.1807C12.5445 20.1618 12.5245 20.1325 12.4976 20.0939C12.4438 20.0167 12.3626 19.9023 12.2565 19.7589C12.0439 19.4716 11.733 19.07 11.3439 18.619C10.5579 17.7078 9.48702 16.6347 8.29242 15.8795L7.5 15.3785L8.50195 13.7937L9.29437 14.2947C10.7111 15.1903 11.9213 16.4177 12.7637 17.3943C12.9668 17.6297 13.1505 17.853 13.3126 18.0565C13.336 18.0213 13.36 17.9854 13.3845 17.9489C13.9086 17.1683 14.6866 16.0838 15.71 14.8564C17.1501 13.129 19.5801 11.6386 20.6462 10.8624L21.4551 10.3886L22.4028 12.0064Z" fill="white"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M2.15234 15C2.15234 8.09644 7.74878 2.5 14.6523 2.5C21.5559 2.5 27.1523 8.09644 27.1523 15C27.1523 21.9036 21.5559 27.5 14.6523 27.5C7.74878 27.5 2.15234 21.9036 2.15234 15ZM14.6523 4.375C8.78432 4.375 4.02734 9.13197 4.02734 15C4.02734 20.868 8.78432 25.625 14.6523 25.625C20.5204 25.625 25.2773 20.868 25.2773 15C25.2773 9.13197 20.5204 4.375 14.6523 4.375Z" fill="white"/>
-  </svg>
-  <p class="text">Pagesa u krye me sukses!</p>
- </div> -->
-
-  <div class="cart-overlay" id="overlay-option"> <!--open-->
+  <aside class="cart-overlay" aria-label="Shopping cart" id="overlay-option"> <!--open-->
     <div class="cart-overlay__title">
       <div class="cart-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +25,7 @@
         </svg>
         <div class="text">Cart</div>
       </div>
-      <div id="remove-overlay-butt" class="cart-overlay__close-wraper">
+      <div id="remove-overlay-butt" class="cart-overlay__close-wraper js-remove-butt">
         <svg class="icon close" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M23.2871 9.23427L9.25576 23.2656L6.71289 20.7228L20.7443 6.69141L23.2871 9.23427Z" fill="white"/>
           <path fill-rule="evenodd" clip-rule="evenodd" d="M9.2443 6.68555L23.285 20.7292L20.7419 23.2718L6.70117 9.22815L9.2443 6.68555Z" fill="white"/>
@@ -41,48 +33,21 @@
         <div class="text close">Close</div>
       </div>
     </div>
-    <div class="cart-overlay__items">
-
-
-      <div class="cart-overlay__items__wraper">
-        <div class="line"></div>
-        <div class="cart-overlay__items__image-parent">
-          <img src="/image/slider2.png" alt="">
-        </div>
-        <div class="cart-overlay__items__info-parent">
-          <button class="cart-overlay__items__remove-butt">Hiq</button>
-          <div class="cart-overlay__items__child">
-            <p class="model">Run 84 Shoes <span>Black</span> <span>26</span></p>
-          </div>
-          <div class="cart-overlay__items__child">
-            <p class="price">1.500.00 Lek <span>*2</span></p>
-          </div>
-          <div class="cart-overlay__items__child">
-            <div class="buttons-wraper">
-              <button class="butt">+</button>
-              <button class="num">1</button>
-              <button class="butt">-</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
+    <div class="cart-overlay__items js-cart-parent">
     </div>
     <div class="cart-overlay__total">
       <div class="line"></div>
       <div class="cart-overlay__total__total">
         <p class="total-text">Totali</p>
-        <p class="total-number">6.000.00Lek</p>
+        <p class="total-number js-total-amount">6.000.00Lek</p>
       </div>
       <p class="text">Taksat dhe shpenzimet e transportit llogariten në arkë</p>
-      <button class="button"><span>Perfundo porosine</span></button>
-      <p class="lookCart">Shiko shporten</p>
+      <a href="/checkout" class="button"><span>Perfundo porosine</span></a>
+      <a href="/cart" class="lookCart">Shiko shporten</a>
     </div>
-  </div>
+  </aside>
 
-  <div class="menu-overlay js-menu-overlay" id="overlay-menu">
-
+  <aside class="menu-overlay js-menu-overlay" aria-label="Navigation menu" id="overlay-menu">
     <div class="menu-overlay__title">
       <div class="menu-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +65,6 @@
         <div class="text close">Close</div>
       </div>
     </div>
-
     <div class="menu-overlay__options-wraper">
       <a href="/shop?genders=1" class="menu-overlay__option">
         <div class="line"></div>
@@ -123,15 +87,14 @@
         <p class="text">Femije</p>
       </a>
     </div>
-
     <div class="menu-overlay__contact-wraper">
-      <div class="menu-overlay__option">
+      <a href="https://wa.me/355693638779" target="_blank" class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
         </svg>
-        <p class="text">+355 69 555 5555</p>
-      </div>
+        <p class="text">+355 69 363 8779</p>
+      </a>
       <div class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -141,8 +104,7 @@
         <p class="text">Bshoes@gmail.com</p>
       </div>
     </div>
-
-  </div>
+  </aside>
 
   <div class="copyright">
     <div class="copyright__container">
@@ -152,14 +114,12 @@
     </div>
   </div>
 
-  <div class="navBar">
+  <nav class="navBar" aria-label="Main navigation">
     <div class="navBar__container">
-
-
       <div class="navBar--desktop loading">
         <div class="navBar--desktop__parents-wraper">
           <a href="/" class="navBar--desktop__logo-parent">
-            <img class="logo" src="/image/logo1.svg" alt="">
+            <img class="logo" src="/image/logo1.svg" alt="BS Shoes logo">
           </a>
           <div class="navBar--desktop__options-parent">
             <a href="/shop?genders=1" class="navBar--desktop__options-child">
@@ -220,8 +180,6 @@
           </div>
         </div>
       </div>
-
-
       <div class="navBar--mobile loading">
         <div class="navBar--mobile__parent-wraper">
           <div class="navBar--mobile__options-parent">
@@ -265,16 +223,13 @@
           </div>
         </div>
       </div>
-
-
     </div>
-  </div>
+  </nav>
 
   <div class="description">
     <div class="description__container">
       <div class="description__parent">
         <div class="description__breadcrumbs">
-          <!-- <p class="link"><a href="/">Home</a> <span>/</span> Shop <span>/</span> <a href="/">somthing-here</a></p> -->
         </div>
         <div class="description__title">
           <h1 class="title">Te dhenat e porosise</h1>
@@ -395,8 +350,8 @@
           <div class="checkout__total-wraper">
             <div class="line"></div>
             <div class="subtotal">
-              <p class="text js-submit-quantity">Subtotali - 2 Produkte</p>
-              <p class="text js-subtotal-amount">12.000.00 Lek</p>
+              <p class="text js-submit-quantity">Subtotali - 0 Produkte</p>
+              <p class="text js-subtotal-amount">0 Lek</p>
             </div>
             <div class="transport">
               <p class="text">Transporti</p>
@@ -404,7 +359,7 @@
             </div>
             <div class="total">
               <p class="big-text">Totali</p>
-              <p class="price js-total-amount">9.000.00 Lek</p>
+              <p class="price js-total-amount">0 Lek</p>
             </div>
           </div>
         </div>
@@ -412,24 +367,26 @@
     </div>
   </div>
 
-  <div class="footer">
+  <footer class="footer">
     <div class="footer__container">
       <div class="footer__parent">
         <div class="footer__left-wraper">
-          <img src="/image/logo1.svg" class="logo">
+          <img src="/image/logo1.svg" alt="BS Shoes logo" class="logo">
           <p class="text">Kepuce qe kombinojne stilin, cilesine dhe komoditetin. Zbuloni koleksionet tona te perzgjedhura per cdo sezon dhe cdo rast. Hapi juaj i radhes fillon ketu.</p>
           <a href="/shop" class="button"><span>Zbulo produktet</span></a>
         </div>
         <div class="footer__right-wraper">
-          <div class="footer__wraper">
-            <h4 class="footer__header">Kategorite:</h4>
+
+          <nav aria-label="Footer links" class="footer__wraper">
+            <h3 class="footer__header">Kategorite:</h3>
             <a href="/shop?genders=1" class="footer__text">Meshkuj</a>
             <a href="/shop?genders=2" class="footer__text">Femra</a>
             <a href="/shop?discount=true" class="footer__text">Zbritje</a>
             <a href="/shop?sort=date_desc" class="footer__text">Koleksioni i ri</a>
             <a href="/shop?genders=3" class="footer__text">Femije</a>
-          </div>
-          <div class="footer__wraper">
+          </nav>
+
+          <address class="footer__wraper">
             <h4 class="footer__header">Kontakt:</h4>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -439,11 +396,11 @@
               </svg>
               <p class="text">Rruga 5 maji Tirane</p>
             </div>
-            <a href="https://wa.me/355696983615" target="_blank" class="footer__child">
+            <a href="https://wa.me/355693638779" target="_blank" class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
               </svg>
-              <p class="text">+355 69 698 3615</p>
+              <p class="text">+355 69 363 8779</p>
             </a>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -465,11 +422,12 @@
                 </svg>
               </a>
             </div>
-          </div>
+          </address>
+
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 
   <div class="copyright">
     <div class="copyright__container">

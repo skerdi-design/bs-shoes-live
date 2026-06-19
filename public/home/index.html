@@ -17,7 +17,7 @@
 
   <div class="overlay"></div>
 
-  <div class="cart-overlay" id="overlay-option"> <!--open-->
+  <aside class="cart-overlay" aria-label="Shopping cart" id="overlay-option"> <!--open-->
     <div class="cart-overlay__title">
       <div class="cart-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,7 +37,6 @@
       </div>
     </div>
     <div class="cart-overlay__items js-cart-parent">
-
     </div>
     <div class="cart-overlay__total">
       <div class="line"></div>
@@ -49,10 +48,9 @@
       <a href="/checkout" class="button"><span>Perfundo porosine</span></a>
       <a href="/cart" class="lookCart">Shiko shporten</a>
     </div>
-  </div>
+  </aside>
 
-  <div class="menu-overlay js-menu-overlay" id="overlay-menu">
-
+  <aside class="menu-overlay js-menu-overlay" aria-label="Navigation menu" id="overlay-menu">
     <div class="menu-overlay__title">
       <div class="menu-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -70,7 +68,6 @@
         <div class="text close">Close</div>
       </div>
     </div>
-
     <div class="menu-overlay__options-wraper">
       <a href="/shop?genders=1" class="menu-overlay__option">
         <div class="line"></div>
@@ -93,15 +90,14 @@
         <p class="text">Femije</p>
       </a>
     </div>
-
     <div class="menu-overlay__contact-wraper">
-      <div class="menu-overlay__option">
+      <a href="https://wa.me/355693638779" target="_blank" class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
         </svg>
-        <p class="text">+355 69 555 5555</p>
-      </div>
+        <p class="text">+355 69 363 8779</p>
+      </a>
       <div class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -111,8 +107,7 @@
         <p class="text">Bshoes@gmail.com</p>
       </div>
     </div>
-
-  </div>
+  </aside>
 
   <div class="copyright">
     <div class="copyright__container">
@@ -122,14 +117,12 @@
     </div>
   </div>
 
-  <div class="navBar">
+  <nav class="navBar" aria-label="Main navigation">
     <div class="navBar__container">
-
-
       <div class="navBar--desktop loading">
         <div class="navBar--desktop__parents-wraper">
           <a href="/" class="navBar--desktop__logo-parent">
-            <img class="logo" src="/image/logo1.svg" alt="">
+            <img class="logo" src="/image/logo1.svg" alt="BS Shoes logo">
           </a>
           <div class="navBar--desktop__options-parent">
             <a href="/shop?genders=1" class="navBar--desktop__options-child">
@@ -190,8 +183,6 @@
           </div>
         </div>
       </div>
-
-
       <div class="navBar--mobile loading">
         <div class="navBar--mobile__parent-wraper">
           <div class="navBar--mobile__options-parent">
@@ -235,12 +226,10 @@
           </div>
         </div>
       </div>
-
-
     </div>
-  </div>
+  </nav>
 
-  <div class="hero" id="hero-content">
+  <section class="hero" id="hero-content">
     <div class="hero__container">
       <div class="hero__images-parent">
         <div class="hero__images-container">
@@ -270,7 +259,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="redStrip">
     <div class="redStrip__container">
@@ -345,40 +334,6 @@
             <p>Beje kte sezonin tend</p>
           </div>
         </a>
-
-        <!-- <div class="sales__big-wraper left">
-          <div class="sales__medium-wraper up">
-            <a href="/shop" class="sales__small-wraper">
-              <div class="sales__overlay">
-                <p class="sales__text">BS originals</p>
-              </div>
-              <div class="small-image"></div>
-            </a>
-            <div class="sales__small-wraper content">
-              <p class="text">Uljet e Fundit</p>
-              <p class="sales">10<span>%</span> Ulje</p>
-              <a href="/shop" class="button"><span>Zbulo produktet</span></a>
-            </div>
-          </div>
-          <div class="sales__medium-wraper down">
-            <div class="sales__overlay">
-              <p class="sales__text">Men and Woman</p>
-            </div>
-            <div class="medium-image"></div>
-
-          </div>
-        </div>
-        <div class="sales__big-wraper right">
-          <div class="sales__overlay">
-            <p class="sales__text">Na ndiqni ne Instagram</p>
-          </div>
-          <div class="big-image"></div>
-          <div class="sales__hover-overlay">
-            <svg class="sales__icon" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M35 13H35.02M14 4H34C39.5228 4 44 8.47715 44 14V34C44 39.5228 39.5228 44 34 44H14C8.47715 44 4 39.5228 4 34V14C4 8.47715 8.47715 4 14 4ZM32 22.74C32.2468 24.4045 31.9625 26.1044 31.1875 27.598C30.4125 29.0916 29.1863 30.3028 27.6833 31.0593C26.1802 31.8159 24.4769 32.0792 22.8156 31.8119C21.1543 31.5445 19.6195 30.7602 18.4297 29.5703C17.2398 28.3805 16.4555 26.8457 16.1881 25.1844C15.9208 23.5231 16.1841 21.8198 16.9407 20.3167C17.6972 18.8137 18.9084 17.5875 20.402 16.8125C21.8956 16.0375 23.5955 15.7532 25.26 16C26.9578 16.2518 28.5297 17.0429 29.7434 18.2566C30.9571 19.4703 31.7482 21.0422 32 22.74Z" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-          </div>
-        </div> -->
       </div>
     </div>
   </div>
@@ -392,7 +347,6 @@
         <div class="sectionHeader__child">
           <a href="/shop" class="sectionHeader__wraper">
             <div class="sectionHeader__text">Dyqani</div>
-            
             <svg class="sectionHeader__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29883 23.7503L18.0488 15.0003L9.29883 6.25035L10.6247 4.92452L20.7005 15.0003L10.6247 25.0762L9.29883 23.7503Z" fill="white"/>
             </svg>
@@ -504,7 +458,6 @@
         <div class="sectionHeader__child">
           <a href="/shop" class="sectionHeader__wraper">
             <div class="sectionHeader__text">Dyqani</div>
-            
             <svg class="sectionHeader__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29883 23.7503L18.0488 15.0003L9.29883 6.25035L10.6247 4.92452L20.7005 15.0003L10.6247 25.0762L9.29883 23.7503Z" fill="white"/>
             </svg>
@@ -520,49 +473,20 @@
         <section id="slider-slide" class="splide slider__child" aria-label="Splide Basic HTML Example">
           <div class="splide__track slider__track">
             <ul class="splide__list slider__list">
-              <li class="splide__slide slider__card">
-
-              </li>
-              <li class="splide__slide slider__card">
-            
-              </li>
-              <li class="splide__slide slider__card">
-             
-              </li>
-              <li class="splide__slide slider__card">
-               
-              </li>
-              <li class="splide__slide slider__card">
-              
-              </li>
-              <li class="splide__slide slider__card">
-            
-              </li>
-              <li class="splide__slide slider__card">
-              
-              </li>
-              <li class="splide__slide slider__card">
-               
-              </li>
-              <li class="splide__slide slider__card">
-             
-              </li>
-              <li class="splide__slide slider__card">
-               
-              </li>
-              <li class="splide__slide slider__card">
-              
-              </li>
-              <li class="splide__slide slider__card">
-              
-              </li>
-              <li class="splide__slide slider__card">
-               
-              </li>
-              <li class="splide__slide slider__card">
-              
-              </li>
-              
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
+              <li class="splide__slide slider__card"></li>
             </ul>
           </div>
         </section>
@@ -585,7 +509,6 @@
         <div class="sectionHeader__child">
           <a href="/shop" class="sectionHeader__wraper">
             <div class="sectionHeader__text">Dyqani</div>
-            
             <svg class="sectionHeader__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M9.29883 23.7503L18.0488 15.0003L9.29883 6.25035L10.6247 4.92452L20.7005 15.0003L10.6247 25.0762L9.29883 23.7503Z" fill="white"/>
             </svg>
@@ -598,30 +521,14 @@
   <div class="catalog" id="catalog">
     <div class="catalog__container">
       <div class="catalog__parent loading">
-        <div class="catalog__child">
-
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
-        <div class="catalog__child">
-          
-        </div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"> </div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"></div>
+        <div class="catalog__child"></div>
       </div>
     </div>
   </div>
@@ -645,24 +552,26 @@
     </div>
   </div>
 
-  <div class="footer">
+  <footer class="footer">
     <div class="footer__container">
       <div class="footer__parent">
         <div class="footer__left-wraper">
-          <img src="/image/logo1.svg" class="logo">
+          <img src="/image/logo1.svg" alt="BS Shoes logo" class="logo">
           <p class="text">Kepuce qe kombinojne stilin, cilesine dhe komoditetin. Zbuloni koleksionet tona te perzgjedhura per cdo sezon dhe cdo rast. Hapi juaj i radhes fillon ketu.</p>
           <a href="/shop" class="button"><span>Zbulo produktet</span></a>
         </div>
         <div class="footer__right-wraper">
-          <div class="footer__wraper">
-            <h4 class="footer__header">Kategorite:</h4>
+
+          <nav aria-label="Footer links" class="footer__wraper">
+            <h3 class="footer__header">Kategorite:</h3>
             <a href="/shop?genders=1" class="footer__text">Meshkuj</a>
             <a href="/shop?genders=2" class="footer__text">Femra</a>
             <a href="/shop?discount=true" class="footer__text">Zbritje</a>
             <a href="/shop?sort=date_desc" class="footer__text">Koleksioni i ri</a>
             <a href="/shop?genders=3" class="footer__text">Femije</a>
-          </div>
-          <div class="footer__wraper">
+          </nav>
+
+          <address class="footer__wraper">
             <h4 class="footer__header">Kontakt:</h4>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -672,11 +581,11 @@
               </svg>
               <p class="text">Rruga 5 maji Tirane</p>
             </div>
-            <a href="https://wa.me/355696983615" target="_blank" class="footer__child">
+            <a href="https://wa.me/355693638779" target="_blank" class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
               </svg>
-              <p class="text">+355 69 698 3615</p>
+              <p class="text">+355 69 363 8779</p>
             </a>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -698,11 +607,12 @@
                 </svg>
               </a>
             </div>
-          </div>
+          </address>
+
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 
   <div class="copyright">
     <div class="copyright__container">

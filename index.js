@@ -823,6 +823,14 @@ async function rebuildInventoryCache() {
 
       col.id,
       col.color
+
+    HAVING (
+      SELECT COALESCE(SUM(st2.stock),0)
+      FROM inventory i2
+      LEFT JOIN stocks st2
+        ON st2.variant_id = i2.id
+      WHERE i2.product_id = p.id
+    ) > 0
   `;
 
   const result = await pool.query(query);
@@ -4327,7 +4335,7 @@ app.get("/:page", (req, res, next) => {
   const isLoggedIn = req.session.userId != null;
 
   if (!isLoggedIn && protectedPages.includes(pageText)) {
-    return res.redirect("/");
+    return res.redirect("/login");
   }
 
   if (!allowedPages.includes(pageText)) {

@@ -319,6 +319,10 @@ class Checkout {
       this.surnameInput.style.pointerEvents = 'none';
       this.surnameInput.style.opacity = '0.7';
 
+      this.emailInput.value = '/';
+      this.emailInput.style.pointerEvents = 'none';
+      this.emailInput.style.opacity = '0.7';
+
       this.user = data.username;
 
     }else{

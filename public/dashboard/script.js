@@ -1,7 +1,4 @@
 
-
-
-
 const dropArea = document.querySelector('.drop-value');
 const fileInput = document.querySelector('.drop-input');
 const dropButt = document.querySelector('.drop-butt');
@@ -536,6 +533,7 @@ class Overlay {
 
     this.rowArray = [];
 
+    this.closeButt = document.querySelector('.js-close-butt');
 
     this.overlay = document.querySelector('.js-product-overlay')
 
@@ -581,10 +579,10 @@ class Overlay {
     this.tableData = this.overlay.querySelector('.js-table-data');
     this.headSpacer = this.overlay.querySelector('.js-head-spacer');
     
-    this.deleteButton = this.overlay.querySelector('.js-delete-variant')
+    this.deleteButton = this.overlay.querySelector('.js-delete-variant');
 
 
-    this.finishButton = this.overlay.querySelector('.js-finish-button')
+    this.finishButton = this.overlay.querySelector('.js-finish-button');
   }
 
 
@@ -659,6 +657,10 @@ class Overlay {
         this.productInfo.inshop = false;
         this.shopInput.querySelector('.checkbox-text').innerHTML = 'No';
       }
+    })
+
+    this.closeButt.addEventListener('click',(e)=>{
+      this.closeOverlay(table.productOverlay,table.overlay);
     })
 
 
@@ -1009,14 +1011,6 @@ class Overlay {
     })
     
   }
-
-
-
-
-
-
-
-
 
 
 
@@ -1653,6 +1647,20 @@ async function getCatalogData(){
   overlay.catalogData = data
 }
 
+
+
+async function getAuthUser () {
+  const res = await fetch('/user');
+  const data = await res.json();
+  if(data.success){
+    console.log(data.username);
+    document.querySelector('.js-user').innerHTML = `Pershendetje: ${data.username}`;
+  }else{
+    console.log(data.message);
+  }
+}
+
+
 (async () => {
   fillerData = await getFillerData();
   
@@ -1669,6 +1677,8 @@ async function getCatalogData(){
 
   overlay.eventListeners();
   overlay.buildDropdowns();
+
+  getAuthUser()
 })();
 
 

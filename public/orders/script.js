@@ -1216,7 +1216,16 @@ orders.eventListeners();
 
 
 
-
+async function getAuthUser () {
+  const res = await fetch('/user');
+  const data = await res.json();
+  if(data.success){
+    console.log(data.username);
+    document.querySelector('.js-user').innerHTML = `Pershendetje: ${data.username}`;
+  }else{
+    console.log(data.message);
+  }
+}
 
 (async () => {
   await orders.fetchOrders();
@@ -1225,4 +1234,24 @@ orders.eventListeners();
   await orders.buildOrders();
 
   orders.buildPagination();
+
+  getAuthUser();
 })();
+
+
+let logout = document.querySelector('.logout-button');
+
+// window.addEventListener('pageshow', (event) => {
+//   if (event.persisted) {
+//     window.location.reload();
+//   }
+// });
+
+logout.addEventListener('click',async (e)=>{
+  const response = await fetch(`/logout`);
+  const data = await response.json();
+
+  if(data.success){
+    window.location.href = "/login";
+  }
+})

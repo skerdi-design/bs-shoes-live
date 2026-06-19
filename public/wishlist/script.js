@@ -504,6 +504,7 @@ class Cart {
       'cart',
       JSON.stringify(this.localData)
     );
+    this.updateNumber();
   }
 
   updateTotal() {

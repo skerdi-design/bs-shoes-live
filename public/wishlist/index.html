@@ -18,7 +18,7 @@
 
   <div class="overlay"></div>
 
-  <div class="cart-overlay" id="overlay-option"> <!--open-->
+  <aside class="cart-overlay" aria-label="Shopping cart" id="overlay-option"> <!--open-->
     <div class="cart-overlay__title">
       <div class="cart-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -38,7 +38,6 @@
       </div>
     </div>
     <div class="cart-overlay__items js-cart-parent">
-
     </div>
     <div class="cart-overlay__total">
       <div class="line"></div>
@@ -50,10 +49,9 @@
       <a href="/checkout" class="button"><span>Perfundo porosine</span></a>
       <a href="/cart" class="lookCart">Shiko shporten</a>
     </div>
-  </div>
+  </aside>
 
-  <div class="menu-overlay js-menu-overlay" id="overlay-menu">
-
+  <aside class="menu-overlay js-menu-overlay" aria-label="Navigation menu" id="overlay-menu">
     <div class="menu-overlay__title">
       <div class="menu-overlay__title-wraper">
         <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +69,6 @@
         <div class="text close">Close</div>
       </div>
     </div>
-
     <div class="menu-overlay__options-wraper">
       <a href="/shop?genders=1" class="menu-overlay__option">
         <div class="line"></div>
@@ -94,15 +91,14 @@
         <p class="text">Femije</p>
       </a>
     </div>
-
     <div class="menu-overlay__contact-wraper">
-      <div class="menu-overlay__option">
+      <a href="https://wa.me/355693638779" target="_blank" class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
         </svg>
-        <p class="text">+355 69 555 5555</p>
-      </div>
+        <p class="text">+355 69 363 8779</p>
+      </a>
       <div class="menu-overlay__option">
         <div class="line"></div>
         <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -112,17 +108,14 @@
         <p class="text">Bshoes@gmail.com</p>
       </div>
     </div>
+  </aside>
 
-  </div>
-
-  <div class="navBar">
+  <nav class="navBar" aria-label="Main navigation">
     <div class="navBar__container">
-
-
       <div class="navBar--desktop loading">
         <div class="navBar--desktop__parents-wraper">
           <a href="/" class="navBar--desktop__logo-parent">
-            <img class="logo" src="/image/logo1.svg" alt="">
+            <img class="logo" src="/image/logo1.svg" alt="BS Shoes logo">
           </a>
           <div class="navBar--desktop__options-parent">
             <a href="/shop?genders=1" class="navBar--desktop__options-child">
@@ -183,8 +176,6 @@
           </div>
         </div>
       </div>
-
-
       <div class="navBar--mobile loading">
         <div class="navBar--mobile__parent-wraper">
           <div class="navBar--mobile__options-parent">
@@ -228,10 +219,8 @@
           </div>
         </div>
       </div>
-
-
     </div>
-  </div>
+  </nav>
 
   <div class="description">
     <div class="description__container">
@@ -250,641 +239,32 @@
     <div class="wishlist__container">
       <div class="wishlist__parent loading">
         <div class="wishlist__products-wraper js-wishlist-parent">
-          <!-- <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div>
-          <div class="wishlist__card"></div> -->
-          <!-- <div class="shop__card">
-            <div class="card">
-              <div class="card__image-parent">
-                <div class="card__image-child">
-                  <img class="image" src="/image/slider2.png" alt="">
-                </div>
-                <div class="card__wishlist">
-                  <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                  </svg>
-                </div>
-                <div class="card__cart-button">
-                  <span class="text">Shto ne shporte</span>
-                </div>
-                <div class="card__status new">
-                  <p class="text-new">New</p>
-                  <p class="text-sale">Ulje 20%</p>
-                  <p class="text-stock">Sold out</p>
-                </div>
-              </div>
-
-              <div class="card__info-parent">
-                <div class="card__name-wraper">
-                  <p class="name">Run 84 Shoes</p>
-                  <p class="price">1.300 Lek</p>
-                </div>
-                <div class="card__color-wraper">
-                  <p class="type">Boots</p>
-                  <div class="colors">
-                    <div class="color"></div>
-                    <div class="color"></div>
-                    <div class="color"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div>
-          <div class="shop__card">
-            <div class="card">
-
-                  <div class="card__image-parent">
-                    <div class="card__image-child">
-                      <img class="image" src="/image/slider2.png" alt="">
-                    </div>
-                    <div class="card__wishlist">
-                      <svg class="icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M15.0001 26.4646L14.6251 26.3021C8.73757 23.6896 2.47507 18.5646 2.50007 11.9896C2.51257 8.11461 4.66257 5.00211 8.10007 3.90211C10.7376 3.05211 13.1501 3.68961 15.0001 5.70211C16.8501 3.68961 19.2626 3.05211 21.9001 3.90211C25.3376 5.01461 27.4876 8.11461 27.5001 12.0021C27.5376 18.5646 21.2626 23.6896 15.3751 26.3021L15.0001 26.4646ZM10.3126 5.40211C9.78757 5.40211 9.25007 5.48961 8.67507 5.67711C5.51257 6.68961 4.37507 9.61461 4.37507 12.0021C4.35007 17.5271 10.0001 22.0896 15.0001 24.4021C20.0001 22.0896 25.6501 17.5271 25.6251 12.0021C25.6251 9.61461 24.4751 6.70211 21.3251 5.67711C19.0876 4.95211 17.2251 5.65211 15.7751 7.72711L15.0001 8.82711L14.2251 7.72711C13.1501 6.17711 11.8376 5.38961 10.3126 5.38961V5.40211Z" fill="#7A3030"/>
-                      </svg>
-                    </div>
-                    <div class="card__cart-button">
-                      <span class="text">Shto ne shporte</span>
-                    </div>
-                    <div class="card__status new">
-                      <p class="text-new">New</p>
-                      <p class="text-sale">Ulje 20%</p>
-                      <p class="text-stock">Sold out</p>
-                    </div>
-                  </div>
-
-                  <div class="card__info-parent">
-                    <div class="card__name-wraper">
-                      <p class="name">Run 84 Shoes</p>
-                      <p class="price">1.300 Lek</p>
-                    </div>
-                    <div class="card__color-wraper">
-                      <p class="type">Boots</p>
-                      <div class="colors">
-                        <div class="color"></div>
-                        <div class="color"></div>
-                        <div class="color"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-          </div> -->
+          
         </div>
       </div>
     </div>
   </div>
 
-  <div class="footer">
+  <footer class="footer">
     <div class="footer__container">
       <div class="footer__parent">
         <div class="footer__left-wraper">
-          <img src="/image/logo1.svg" class="logo">
+          <img src="/image/logo1.svg" alt="BS Shoes logo" class="logo">
           <p class="text">Kepuce qe kombinojne stilin, cilesine dhe komoditetin. Zbuloni koleksionet tona te perzgjedhura per cdo sezon dhe cdo rast. Hapi juaj i radhes fillon ketu.</p>
           <a href="/shop" class="button"><span>Zbulo produktet</span></a>
         </div>
         <div class="footer__right-wraper">
-          <div class="footer__wraper">
-            <h4 class="footer__header">Kategorite:</h4>
+
+          <nav aria-label="Footer links" class="footer__wraper">
+            <h3 class="footer__header">Kategorite:</h3>
             <a href="/shop?genders=1" class="footer__text">Meshkuj</a>
             <a href="/shop?genders=2" class="footer__text">Femra</a>
             <a href="/shop?discount=true" class="footer__text">Zbritje</a>
             <a href="/shop?sort=date_desc" class="footer__text">Koleksioni i ri</a>
             <a href="/shop?genders=3" class="footer__text">Femije</a>
-          </div>
-          <div class="footer__wraper">
+          </nav>
+
+          <address class="footer__wraper">
             <h4 class="footer__header">Kontakt:</h4>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -894,11 +274,11 @@
               </svg>
               <p class="text">Rruga 5 maji Tirane</p>
             </div>
-            <a href="https://wa.me/355696983615" target="_blank" class="footer__child">
+            <a href="https://wa.me/355693638779" target="_blank" class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.47907 1.75977L10.406 7.15387L8.68105 10.1496C8.74237 10.3305 8.84094 10.5908 8.9878 10.9007C9.28723 11.5324 9.78215 12.3591 10.5617 13.1386C11.3875 13.9645 12.2639 14.5059 12.9345 14.8404C13.2681 15.0068 13.548 15.1206 13.7411 15.1918L16.7283 13.4717L22.2661 17.5553L21.9429 18.1326C21.0176 19.786 19.8364 20.9672 18.183 21.8925L18.0282 21.9792L17.851 21.9873C12.9723 22.2106 8.77729 19.5577 5.95412 16.2741C4.53771 14.6267 3.44292 12.7955 2.76153 11.033C2.08529 9.28372 1.79183 7.53727 2.06358 6.08426L2.0874 5.9569L2.15257 5.8449C3.08734 4.23865 4.29416 3.0413 5.8931 2.10346L6.47907 1.75977ZM13.8237 16.0097C13.6254 16.733 13.6252 16.733 13.6249 16.7329L13.6233 16.7325L13.6205 16.7317L13.6127 16.7295L13.5884 16.7224C13.5685 16.7166 13.5412 16.7083 13.5071 16.6974C13.4388 16.6757 13.3429 16.6437 13.2239 16.5998C12.9861 16.5122 12.6545 16.377 12.265 16.1827C11.4877 15.795 10.4678 15.1661 9.50105 14.1993C8.5727 13.2709 7.98677 12.2909 7.63233 11.5431C7.45474 11.1684 7.33396 10.8492 7.25658 10.6198C7.21786 10.5049 7.18989 10.4122 7.17104 10.3458C7.16162 10.3126 7.15446 10.286 7.14937 10.2665L7.14326 10.2425L7.14131 10.2346L7.14061 10.2317L7.14033 10.2305C7.14027 10.2303 7.14008 10.2295 7.86968 10.0557L7.14008 10.2295L7.07106 9.93967L8.62013 7.24937L6.07925 3.75916C5.01855 4.48141 4.19165 5.35926 3.51675 6.48472C3.35254 7.54819 3.56333 8.94707 4.16062 10.4921C4.7764 12.085 5.77928 13.77 7.09152 15.2962C9.68905 18.3174 13.4068 20.6196 17.6046 20.4956C18.7424 19.8324 19.594 19.0331 20.293 17.9641L16.6272 15.2609L13.9269 16.8157L13.6249 16.7329L13.8237 16.0097Z" fill="white"/>
               </svg>
-              <p class="text">+355 69 698 3615</p>
+              <p class="text">+355 69 363 8779</p>
             </a>
             <div class="footer__child">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -920,11 +300,12 @@
                 </svg>
               </a>
             </div>
-          </div>
+          </address>
+
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 
   <div class="copyright">
     <div class="copyright__container">

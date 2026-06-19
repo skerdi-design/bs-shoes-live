@@ -520,11 +520,15 @@ class Cart {
   }
 
   async validateLocalStorage() {
+    console.log(this.data);
+    console.log(this.localData);
+
     const validUids = new Set(
       this.data.map(item =>
         `${item.product_id}${item.variant_id}${item.size_id}`
       )
     );
+
 
     this.localData = this.localData.filter(item =>
       validUids.has(item.uid)
@@ -534,6 +538,8 @@ class Cart {
       'cart',
       JSON.stringify(this.localData)
     );
+
+    this.updateNumber();
   }
 
   updateTotal() {
