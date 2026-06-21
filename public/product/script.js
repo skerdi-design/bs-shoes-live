@@ -565,7 +565,6 @@ class Product {
     this.priceOriginalText = document.querySelector('.js-priceoriginal-text');
     this.discountText = document.querySelector('.js-discount-text');
     this.descriptionText = document.querySelector('.js-description-text');
-    this.materialText = document.querySelector('.js-material-text');
     this.genderText = document.querySelector('.js-gender-text');
     this.variantText = document.querySelector('.js-variant-text');
     this.variantStock = document.querySelector('.js-variant-stock');
@@ -607,66 +606,9 @@ class Product {
       this.priceOriginalText.innerHTML = `${price.toFixed(2)} Lek`;
       this.discountText.innerHTML = `${this.productData.discount}<span>%</span> Ulje`;
     }
-    this.descriptionText.innerHTML = `${this.productData.description}`;
+    this.descriptionText.innerHTML = `<span>• Pershkrimi:</span>${this.productData.description}`;
     this.productLink.innerHTML = `Produkt_${this.productData.name}`;
-    switch (this.productData.material_id) {
-      case "1":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material lekure cilesore, te dizajnuara per rehati dhe qendrueshmeri. Ofron pamje elegante, pershtatje te rehatshme dhe rezistence per perdorim te perditshem.
-        `;
-        break;
-      case "2":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material sintetik modern, me pamje terheqese dhe ndertim praktik. Materiali ofron fleksibilitet, mirembajtje te lehte dhe pershtatet per perdorim ne situata te ndryshme.
-        `;
-        break;
-      case "3":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material rrjete, e krijuar per qarkullim me te mire te ajrit dhe ndjesi te lehte ne kembe. Dizajni ndihmon ne rehati gjate perdorimit dhe pershtatet per aktivitete te perditshme.
-        `;
-        break;
-      case "4":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material gome, e ndertuar per fleksibilitet dhe rezistence te larte. Ofron kapje te mire dhe qendrueshmeri per perdorim ne kushte dhe siperfaqe te ndryshme.
-        `;
-        break;
-      case "5":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material tekstil, e dizajnuar per ndjesi te bute dhe rehati gjate perdorimit. Materiali eshte i lehte, praktik dhe pershtatet mire me stilin e perditshem.
-        `;
-        break;
-      case "6":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material leshi, e krijuar per ngrohtesi dhe rehati maksimale. Materiali ofron ndjesi te bute dhe pershtatet shume mire per perdorim ne dite me temperatura me te uleta.
-        `;
-        break;
-      case "7":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material kadife, me pamje elegante dhe prekje te bute. Materiali sjell stil unik dhe ndjesi komode, duke e bere te pershtatshme per raste te ndryshme.
-        `;
-        break;
-      case "8":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material shkume, e projektuar per rehati dhe amortizim me te mire gjate levizjes. Materiali eshte i lehte dhe ndihmon ne uljen e presionit gjate perdorimit.
-        `;
-        break;
-      case "9":
-        this.materialText.innerHTML = `
-        <span>• Materiali:</span>
-         Kepuce me material pelhure, e krijuar per rehati dhe perdorim praktik ne perditshmeri. Materiali eshte i lehte, i rehatshem dhe pershtatet lehtesisht me stile te ndryshme.
-        `;
-        break;
-      default:
-        break;
-    }
+    
     
   }
 

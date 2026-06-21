@@ -6046,6 +6046,70 @@ body {
   color: rgb(255, 255, 255);
   transition: 0.1s ease-in-out;
 }
+.checkout .checkbox-wrapper {
+  display: none;
+}
+.checkout .checkbox-wrapper.visible {
+  display: block;
+}
+.checkout .checkbox-wrapper .control {
+  display: block;
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  user-select: none;
+  color: rgba(61, 61, 61, 0.8);
+}
+.checkout .checkbox-wrapper .control input {
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+}
+.checkout .checkbox-wrapper .control__indicator {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background: #e6e6e6;
+}
+.checkout .checkbox-wrapper .control:hover input ~ .control__indicator,
+.checkout .checkbox-wrapper .control input:focus ~ .control__indicator {
+  background: #ccc;
+}
+.checkout .checkbox-wrapper .control input:checked ~ .control__indicator {
+  background: #2aa1c0;
+}
+.checkout .checkbox-wrapper .control:hover input:not([disabled]):checked ~ .control__indicator,
+.checkout .checkbox-wrapper .control input:checked:focus ~ .control__indicator {
+  background: rgb(122, 48, 48);
+}
+.checkout .checkbox-wrapper .control input:disabled ~ .control__indicator {
+  background: #e6e6e6;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.checkout .checkbox-wrapper .control__indicator:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+.checkout .checkbox-wrapper .control input:checked ~ .control__indicator:after {
+  display: block;
+}
+.checkout .checkbox-wrapper .control--checkbox .control__indicator:after {
+  left: 8px;
+  top: 4px;
+  width: 3px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.checkout .checkbox-wrapper .control--checkbox input:disabled ~ .control__indicator:after {
+  border-color: #7b7b7b;
+}
 .checkout__products-wraper {
   width: 20%;
   min-width: 425px;
@@ -7880,6 +7944,11 @@ body {
   align-items: center;
   width: 100%;
 }
+.thank-you__form .wraper-small p {
+  font-size: 0.875rem;
+  color: #50946E;
+  text-align: center;
+}
 .thank-you__form .head {
   color: rgba(61, 61, 61, 0.8);
   font-weight: 500;
@@ -7916,7 +7985,7 @@ body {
   color: rgba(61, 61, 61, 0.8);
 }
 .thank-you__orders .orders-table__row {
-  border-top: 1px solid #ececec;
+  background-color: rgb(250, 248, 248);
 }
 .thank-you__orders .orders-table__row > div {
   padding: 15px;

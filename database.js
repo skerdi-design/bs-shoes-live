@@ -30,6 +30,22 @@ export async function resetDB(pool) {
   // }
 }
 
+export async function showOrders(pool) {
+  const query = `
+    SELECT * FROM orders;
+  `;
+
+  try {
+    const { rows } = await pool.query(query);
+
+    // console.log(rows);
+
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+
 
 export async function createTables(pool) {
   const createTablesSQL = `
@@ -123,6 +139,8 @@ export async function createTables(pool) {
       date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
       created_from VARCHAR(50),
+
+      returned BOOLEAN DEFAULT false,
 
       status INTEGER DEFAULT 0,
       done BOOLEAN DEFAULT false

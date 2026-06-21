@@ -2,6 +2,7 @@ const navbar = document.querySelector('.navBar');
 const navbarDesktop = navbar.querySelector('.navBar--desktop');
 
 let username;
+let returned = false;
 
 
 function isNearTop(element, offset = 0) {
@@ -300,9 +301,11 @@ class Checkout {
     this.cartNumber = document.querySelector('.js-cart-number');
     this.cartNumberMobile = document.querySelector('.js-cart-number-mobile');
 
-    this.totalAmount = document.querySelector('.js-total-amount');
+    this.totalAmount = document.querySelector('.js-total-amountCheck');
     this.subtotalAmount = document.querySelector('.js-subtotal-amount');
     this.subtotalQuantity = document.querySelector('.js-submit-quantity');
+
+    this.checkboxWraper = document.querySelector('.js-checkbox-wraper')
   }
 
   async getAuthUser () {
@@ -322,6 +325,8 @@ class Checkout {
       this.emailInput.value = '/';
       this.emailInput.style.pointerEvents = 'none';
       this.emailInput.style.opacity = '0.7';
+
+      this.checkboxWraper.classList.add('visible');
 
       this.user = data.username;
 
@@ -385,12 +390,15 @@ class Checkout {
           user_address: this.addressInput.value,
           user_phone: this.phoneInput.value,
           user_email: this.emailInput.value.toLowerCase(),
-          created_from:this.user?'Bs_Shoes':'User'
+          created_from:this.user?'Bs_Shoes':'User',
+          returned:returned
         },
 
         items: items
       };
 
+      // console.log(data);
+      
       async function createOrder() {
         const response = await fetch('/orders', {
           method: 'POST',
@@ -416,6 +424,16 @@ class Checkout {
       }
       
       createOrder();
+    })
+
+    this.checkboxWraper.addEventListener('input',(e)=>{
+      // console.log(e);
+      if(returned){
+        returned = false;
+      }else{
+        returned = true;
+      }
+      
     })
   }
 
@@ -454,6 +472,8 @@ class Checkout {
 
       const match = this.localData.find(item => item.uid === uid);
 
+      console.log(match);
+      
       return {
         ...product,
         amount: match ? match.amount : 0,
@@ -520,6 +540,8 @@ class Checkout {
       return sum + (discountedPrice * item.amount);
     }, 0);
 
+    console.log(total,this.totalAmount);
+    
     this.totalAmount.innerHTML = `${total.toFixed(2)} Lek`;
     this.subtotalAmount.innerHTML = `${total.toFixed(2)} Lek`;
     this.subtotalQuantity.innerHTML = `Subtotali - ${totalItems} Produkte`

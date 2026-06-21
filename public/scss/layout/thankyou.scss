@@ -97,6 +97,14 @@
       width: 100%;
     }
 
+    & .wraper-small{
+      p{
+        font-size: toRem(14);
+        color: $green-fg;
+        text-align: center;
+      }
+    }
+
     & .head{
       // border: 1px solid black;
       color: $main-dark-color-alpha;
@@ -164,7 +172,9 @@
       }
 
       &__row {
-        border-top: 1px solid #ececec;
+        // border-top: 1px solid #ececec;
+        // border: 1px solid black;
+        background-color: $main-grey-color;
 
         > div {
           padding: 15px;

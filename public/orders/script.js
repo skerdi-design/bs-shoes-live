@@ -64,6 +64,7 @@ const paramsURL = new URLSearchParams({
   size_id: "",
   amounts: "",
   statuses: "",
+  returned: "",
   page:'1'
 });
 
@@ -79,6 +80,7 @@ async function getFillerData() {
 
     let data = await response.json();
     fillerData = data;
+    // fillerData.returned = [{'kthime':true,'E re':false}]
     return data;
 
   } catch (error) {
@@ -160,8 +162,15 @@ class Orders {
     this.downloadExcelButt.addEventListener('click', async (e)=>{
       console.log('downloading excel');
 
+      if(this.radioState == true){
+
+        if(this.allOrders.length == 0){
+          return;
+        }
+        this.downloadOrdersExel();
+        return;
+      } 
       if(this.orders.length == 0) return;
-      if(this.radioState == true) return;
 
       let response = await this.updateStatuses(this.orders,'downloaded');
       //prepare for excel downloading ==================================================================
@@ -426,6 +435,39 @@ class Orders {
     window.URL.revokeObjectURL(url);
   }
 
+  async downloadOrdersExel(){
+    // console.log('getting exel on orders done');
+    const res = await fetch(`/orders/done/export?${paramsURL}`);
+    // let data = await res.json();
+    // console.log(data);
+
+    // return;
+
+    const blob = await res.blob();
+
+    const url = window.URL.createObjectURL(blob);
+
+    const disposition = res.headers.get('Content-Disposition');
+
+    let filename = 'orders.xlsx';
+
+    if (disposition) {
+      const match = disposition.match(/filename="?([^"]+)"?/);
+      if (match) {
+        filename = match[1];
+      }
+    }
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
+  }
+
   async uploadExcel(file){
     const formData = new FormData();
     formData.append('file', file);
@@ -532,6 +574,13 @@ class Orders {
         this.filterCounter++;
         this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
         break;
+      case 'returned':
+        if (!this.createFilter('Kthime',['Kthime','E re'],this.filtersParent,'returned',this.fillerData,data)){
+          return;
+        };
+        this.filterCounter++;
+        this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
+        break;
       case 'dates':
         const uniqueDates = [
           ...new Set(
@@ -556,6 +605,8 @@ class Orders {
   }
 
   createFilter(type,data,parent,engType,fillerData,allData){
+    console.log(type,data,parent,engType,fillerData,allData);
+    
     if(data == null) return false;
     console.log(data);
     
@@ -625,7 +676,7 @@ class Orders {
       const regex = new RegExp(`^${e.target.value}`, "i");
       // console.log(e.target);
       // console.log(e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector'));
-      let selecotr = e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector')
+      let selector = e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector')
       
       filters.forEach(ele=>{
         if(!regex.test(ele.value)){
@@ -709,6 +760,18 @@ class Orders {
       );
 
       paramsURL.set(name, result || '');
+
+    } else if ('returned'){
+
+      const valueMap = {
+        'Kthime': true,
+        'E re': false
+      };
+
+      console.log(filter,name);
+      console.log(valueMap['Kthime']);
+
+      paramsURL.set(name, valueMap[filter]);
 
     } else {
 
@@ -857,7 +920,7 @@ class Orders {
     const res = await fetch(`/orders-inventory-done?${paramsURL}`);
     const data = await res.json();
     this.allOrders = data.orders;
-    console.log(this.allOrders);
+    // console.log(this.allOrders);
     
     
 
@@ -980,11 +1043,11 @@ class Orders {
             <div class="main-order__status-parent">
               <div class="status-wraper">
                 <p class="status-name">Status:</p>
-                <p class="status js-status">${order.status==0?'Krijuar':order.status==1?'Downloduar':order.status==2?'U Pranua':order.status==2?'Skanuar':'I Kthyer'}</p>
+                <p class="status js-status">${order.status==0?'Krijuar':order.status==1?'Downloduar':order.status==2?'U Pranua':order.status==3?'Skanuar':'I Kthyer'}</p>
               </div>
               <div class="origin-wraper">
-                <p class="origin-name">Origjina:</p>
-                <p class="origin">${order.created_from}</p>
+                <p class="origin-name">Lloji:</p>
+                <p class="origin">${order.returned?'Kthyer':'E re'}</p>
               </div>
               <div class="date-wraper">
                 <p class="date-name">Data:</p>
