@@ -164,6 +164,35 @@ export async function initDB(pool) {
 // initDB(pool);
 // showOrders(pool);
 
+async function addMissingColors(pool) {
+  const colors = [
+    'Coffee',
+    'Silver',
+    'Gold',
+    'Off White',
+    'Khaki',
+    'Black Shining',
+    'Beige'
+  ];
+
+  try {
+    await pool.query(
+      `
+      INSERT INTO colors (color)
+      SELECT UNNEST($1::text[])
+      ON CONFLICT (color) DO NOTHING
+      `,
+      [colors]
+    );
+
+    console.log('Colors added if missing');
+  } catch (err) {
+    console.error('Error adding colors:', err);
+  }
+}
+
+addMissingColors(pool);
+
 
 
 // populateProducts(pool,["Blue Oversized",2,3,1,1400,10,"Premium cotton fit",true]);
