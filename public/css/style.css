@@ -2503,6 +2503,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
 }
 .d-productOverlay__close-butt .icon {
   width: 100%;

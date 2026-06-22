@@ -107,12 +107,12 @@
     z-index: 2;
 
     .close_butt{
-      // border: 1px solid black;
       height: 24px;
       width: 24px;
       display: flex;
       justify-content: center;
       align-items: center;
+      cursor: pointer;
     }
 
     .icon{
