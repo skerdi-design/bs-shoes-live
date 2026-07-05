@@ -2664,15 +2664,19 @@ app.post('/orders', async (req, res) => {
     }, 0);
 
     console.log(order.user_email == '/');
-    if(order.user_email != '/'){
+    if(order.user_email != '/' && order.user_email != ''){
       await resend.emails.send({
-        from: 'BS Shoes <noreply@bsshoes.com>',
-        replyTo: 'bs.shoes.al@gmail.com',
+        from: 'BS Shoes <orders@bsshoes.com>',
         to: order.user_email,
         subject: `Porosia #ORD100${createdOrder.id} u krye me sukses`,
         html: `
           <!DOCTYPE html>
-            <html>
+            <html lang="sq">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width,initial-scale=1">
+              <title>Konfirmimi i porosise</title>
+            </head>
             <body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,sans-serif;">
               <table style='border-radius:4px;'  width="100%" cellpadding="0" cellspacing="0">
                 <tr>
@@ -2737,10 +2741,18 @@ app.post('/orders', async (req, res) => {
                   </td>
                 </tr>
               </table>
+              <hr style="margin-top:30px">
+
+              <p style="font-size:12px;color:#666;text-align:center;">
+              BS Shoes<br>
+              https://maycom.click<br>
+              Kontakt: bs.shoes.al@gmail.com
+              </p>
             </body>
             </html>
         `,
-        text: `Pershendetje ${order.user_name},
+        text: `
+          Pershendetje ${order.user_name},
 
           Faleminderit per blerjen.
 
@@ -2752,7 +2764,10 @@ app.post('/orders', async (req, res) => {
           Adresa: ${order.user_address}
 
           BS Shoes
-          https://maycom.click`
+          Website: https://maycom.click
+          Kontakt: bs.shoes.al@gmail.com
+          
+          `
       });
     }
     
@@ -2783,19 +2798,6 @@ app.post('/orders', async (req, res) => {
 
 
 //=================================================================================================================================
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -339,7 +339,6 @@ class Checkout {
     const inputs = [
       this.nameInput,
       this.surnameInput,
-      this.emailInput,
       this.addressInput,
       this.phoneInput
     ];
