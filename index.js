@@ -3136,6 +3136,7 @@ app.delete('/variants/:id',async(req,res)=>{
     await deleteVariant(client, variantId);
 
     await client.query("COMMIT");
+    await updateCache();
 
     res.json({ success: true });
 

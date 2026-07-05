@@ -1002,6 +1002,10 @@ body {
   justify-content: center;
   align-items: center;
 }
+.cart-overlay__items__child .buttons-wraper.out {
+  opacity: 0.5;
+  pointer-events: none;
+}
 .cart-overlay__items__child .buttons-wraper button {
   border: none;
   width: 30px;

@@ -422,12 +422,12 @@ class Cart {
 
     this.updateNumber ();
 
-
     this.fullData.forEach(item=>{
       const optimizedImg = item.img1.replace(
         "/upload/",
         "/upload/f_auto,q_auto,w_120/"
       );
+  
       let child = document.createElement('div');
       child.className = 'cart-overlay__items__wraper';
       child.innerHTML = `
@@ -444,9 +444,9 @@ class Cart {
             <p class="price">${item.price} Lek <span>*${item.amount}</span></p>
           </div>
           <div class="cart-overlay__items__child">
-            <div class="buttons-wraper">
+            <div class="buttons-wraper ${item.stock>0?'':'out'}">
               <button class="butt" data-subtract="subtract">-</button>
-              <button class="num">${item.amount}</button>
+              <button class="num">${item.stock>0?item.amount:'Out'}</button>
               <button class="butt" data-add="add">+</button>
             </div>
           </div>
@@ -520,15 +520,11 @@ class Cart {
   }
 
   async validateLocalStorage() {
-    console.log(this.data);
-    console.log(this.localData);
-
     const validUids = new Set(
       this.data.map(item =>
         `${item.product_id}${item.variant_id}${item.size_id}`
       )
     );
-
 
     this.localData = this.localData.filter(item =>
       validUids.has(item.uid)
@@ -538,7 +534,6 @@ class Cart {
       'cart',
       JSON.stringify(this.localData)
     );
-
     this.updateNumber();
   }
 

@@ -204,6 +204,11 @@
         justify-content: center;
         align-items: center;
 
+        &.out{
+          opacity: 0.5;
+          pointer-events: none;
+        }
+
         button{
           border: none;
           width: 30px;

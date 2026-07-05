@@ -665,10 +665,11 @@ const wishlist = new Wishlist();
   await wishlist.fetchData();
 
   await cart.getData();
-  await cart.mergeData();
   await cart.validateLocalStorage();
+  await cart.mergeData();
   
   cart.updateCart();
+
 
   // await cartPage.getData();
   // await cartPage.mergeData();
