@@ -193,20 +193,6 @@ async function addMissingColors(pool) {
 
 // addMissingColors(pool);
 
-async function addReturnedColumn(db) {
-  try {
-    await db.query(`
-      ALTER TABLE orders
-      ADD COLUMN IF NOT EXISTS returned BOOLEAN DEFAULT false;
-    `);
-
-    console.log("Returned column added successfully (or already exists)");
-  } catch (err) {
-    console.error("Error adding returned column:", err.message);
-  }
-}
-
-addReturnedColumn(pool);
 
 
 
