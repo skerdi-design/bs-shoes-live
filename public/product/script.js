@@ -615,8 +615,8 @@ class Product {
   buildProduct () {
     if(this.amount > this.stock){
       this.amount = this.stock;
-    }else if(this.amount == 0 && this.stock > 0){
-      this.amount = 1;
+    }else if(this.amount <= 0 && this.stock > 0){
+      this.amount = this.stock > 0 ? 1 : 0;
     }
     this.amountText.innerHTML = this.amount;
   }
@@ -667,7 +667,7 @@ class Product {
           let sizeIndex;
           let i = 0;
           while(i < variant.sizes.length){
-            if(variant.sizes[i].stock != 0){
+            if(variant.sizes[i].stock > 0){
               sizeIndex = i;
               break;
             }
@@ -682,7 +682,7 @@ class Product {
           let sizeIndex;
           let i = 0;
           while(i < variant.sizes.length){
-            if(variant.sizes[i].stock != 0){
+            if(variant.sizes[i].stock > 0){
               sizeIndex = i;
               break;
             }
@@ -717,7 +717,7 @@ class Product {
       child.innerHTML = `
         <p class="text">${size.size}</p>
       `;
-      if(size.stock == 0){
+      if(size.stock <= 0){
         child.classList.add('out');
       }
 
@@ -754,8 +754,8 @@ class Product {
 
     if(this.amount > this.stock){
       this.amount = this.stock;
-    }else if(this.amount == 0 && this.stock > 0){
-      this.amount = 1;
+    }else if(this.amount <= 0 && this.stock > 0){
+      this.amount = this.stock > 0 ? 1 : 0;
     }
     this.amountText.innerHTML = this.amount;
 
@@ -774,7 +774,7 @@ class Product {
       this.amountText.innerHTML = this.amount;
     })
     this.removeAmount.addEventListener('click',(e)=>{
-      if(this.amount == 1){
+      if(this.amount <= 1){
         return
       }
       this.amount--;

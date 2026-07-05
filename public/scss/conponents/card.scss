@@ -261,6 +261,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    // border: 1px solid black;
 
     .name{
       font-size: toRem(14.5);
@@ -268,8 +269,10 @@
       color: $main-dark-color;
       text-align: left;
       width: 60%;
+
       @include bp-max(phone){
         font-size: toRem(13.5);
+        line-height: 15px;
       }
     }
     .price{

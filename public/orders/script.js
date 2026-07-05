@@ -761,7 +761,7 @@ class Orders {
 
       paramsURL.set(name, result || '');
 
-    } else if ('returned'){
+    } else if (name == 'returned'){
 
       const valueMap = {
         'Kthime': true,

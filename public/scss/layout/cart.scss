@@ -186,6 +186,11 @@
       transform: translateX(0%);
     }
 
+    &.out{
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
 
     .butt{
       border: 1px solid $main-red-color;
@@ -242,8 +247,15 @@
       font-size: toRem(20);
       font-weight: 600;
       color: $main-dark-color;
+      // border: 1px solid black;
+      max-width: 17vw;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden; 
+
       @include bp-max(phone){
         font-size: toRem(16);
+        max-width: none;
       }
     }
     .model{
@@ -404,6 +416,45 @@
 
     &:hover{
       background-color: $main-hoverred-color;
+    }
+  }
+}
+
+
+.goBack{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 2rem;
+  background-color: $main-grey-color;
+
+  p{
+    text-align: center;
+    font-size: toRem(20);
+    color: $main-dark-color-alpha;
+    font-weight: 500;
+
+    @include bp-max(phone){
+      font-size: toRem(16);
+    }
+  }
+
+  a{
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: $main-red-color;
+
+    span{
+      color: $main-white-color;
+      @include bp-max(phone){
+        font-size: toRem(14);
+      }
     }
   }
 }

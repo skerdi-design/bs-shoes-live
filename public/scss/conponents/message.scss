@@ -1,0 +1,62 @@
+@use '../abstracts/variables.scss' as *;
+@use '../abstracts/mixins.scss' as *;
+@use '../abstracts/functions.scss' as *;
+
+.message{
+  border: 1px solid $main-red-color;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  width: 250px;
+  transform: translate(-50%,90%);
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: $main-white-color;
+  border-radius: 12px;
+  @include bp-max(phone){
+    width: 180px;
+  }
+
+  transition: 0.2s ease-in-out;
+  &.open{
+    transform: translate(-50%,0%);
+    opacity: 1;
+  }
+
+  &__wraper{
+    // border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.3rem 0.6rem;
+
+    p{
+      font-size: toRem(15);
+      color: $main-red-color;
+      @include bp-max(phone){
+        font-size: toRem(13);
+      }
+    }
+
+    svg{
+      width: 36px;
+      height: 36px;
+      position: absolute;
+      left: 93%;
+      background-color: $main-darkred-color;
+      border-radius: 50%;
+      padding: 0.2rem 0.2rem 0.3rem 0.2rem;
+      path{
+        fill: $main-white-color;
+      }
+
+      @include bp-max(phone){
+        width: 30px;
+        height: 30px;
+        left: 91%;
+      }
+    }
+  }
+}

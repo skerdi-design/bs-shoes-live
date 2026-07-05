@@ -276,9 +276,12 @@ class Cart {
   }
 
   updateCart(){
-    this.cartParent.innerHTML = '';
+    // this.cartParent.innerHTML = '';
+
+    this.checkTotal();
 
     this.updateNumber ();
+    // this.recalculateCart();
 
     this.fullData.forEach(item=>{
       
@@ -290,6 +293,8 @@ class Cart {
 
       const discountedPrice = Math.round(price - (price * discountPercent / 100));
 
+
+      
       const optimizedImg = item.img1.replace(
         "/upload/",
         "/upload/f_auto,q_auto,w_130/"
@@ -301,9 +306,9 @@ class Cart {
         </div>
         <div class="cart__info-parent">
           <p data-remove="remove" class="remove">Hiq</p>
-          <div class="buttons-wraper">
+          <div class="buttons-wraper ${item.stock>0?'':'out'}">
             <div class="butt" data-subtract="subtract"><span>-</span></div>
-            <div class="amount-butt"><span class="num">${item.amount}</span></div>
+            <div class="amount-butt"><span class="num">${item.stock>0?item.amount:'Out'}</span></div>
             <div class="butt" data-add="add"><span>+</span></div>
           </div>
           <div class="cart__left-container">
@@ -323,12 +328,25 @@ class Cart {
 
       child.addEventListener('click',(e)=>{
         if(e.target.hasAttribute('data-remove')){
-          let result = this.localData.filter(x => x.uid != item.uid);
-          this.localData = result;
-          localStorage.setItem('cart',JSON.stringify(this.localData));
+          this.localData = this.localData.filter(
+            x => x.uid != item.uid
+          );
+
+          this.fullData = this.fullData.filter(
+            x => x.uid != item.uid
+          );
+
+          localStorage.setItem(
+            'cart',
+            JSON.stringify(this.localData)
+          );
+
           child.remove();
-          this.updateNumber ();
-          this.updateTotal();
+          // this.updateNumber();
+          // this.updateTotal();
+          this.recalculateCart();
+          this.checkTotal();
+
         }
         if(e.target.hasAttribute('data-add')){
           if(item.amount < item.stock){
@@ -338,8 +356,9 @@ class Cart {
             localStorage.setItem('cart',JSON.stringify(this.localData));
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
-            this.updateNumber();
-            this.updateTotal();
+            // this.updateNumber();
+            // this.updateTotal();
+            this.recalculateCart();
           }else{
             return;
           }
@@ -352,8 +371,9 @@ class Cart {
             localStorage.setItem('cart',JSON.stringify(this.localData));
             let num = child.querySelector('.num').innerHTML = this.localData[index].amount;
             this.getData();
-            this.updateNumber();
-            this.updateTotal();
+            // this.updateNumber();
+            // this.updateTotal();
+            this.recalculateCart();
           }else if(item.amount == 1){
             return;
           }
@@ -383,6 +403,8 @@ class Cart {
   }
 
   updateNumber () {
+    console.log(this.totalAmount);
+    
     let totalItems = this.localData.length;
     this.cartNumber.innerHTML = totalItems;
     this.cartNumberMobile.innerHTML = totalItems;
@@ -410,7 +432,47 @@ class Cart {
       return sum + (discountedPrice * item.amount);
     }, 0);
 
+    console.log(this.totalAmount);
+    
     this.totalAmount.innerHTML = `${total.toFixed(2)} Lek`;
+  }
+
+  recalculateCart() {
+    const total = this.fullData.reduce((sum, item) => {
+      const price = Number(item.price);
+      const discount = Number(item.discount);
+
+      const discounted = price - (price * discount / 100);
+
+      return sum + (discounted * item.amount);
+    }, 0);
+
+    this.totalAmount.innerHTML = `${total.toFixed(2)} Lek`;
+
+    const totalItems = this.localData.reduce((sum, item) => sum + item.amount, 0);
+    this.cartNumber.innerHTML = totalItems;
+    this.cartNumberMobile.innerHTML = totalItems;
+  }
+
+  checkTotal(){
+    if(this.localData.length != 0) return;
+    
+    let emptyCard = document.createElement('div');
+    emptyCard.className = 'goBack';
+
+    emptyCard.innerHTML = `
+    <p>shporta eshte bosh!</p>
+    <a href="/shop">
+      <span>Kthehu tek Dyqani</span>
+    </a>
+    `;
+
+    this.cartParent.appendChild(emptyCard);
+
+
+
+    console.log('no total in the card');
+    
   }
 }
 

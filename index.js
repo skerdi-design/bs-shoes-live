@@ -2553,17 +2553,255 @@ app.post('/cart/products', async (req, res) => {
 
 //=================================================================================================================================
 
+// app.post('/orders', async (req, res) => {
+//   const client = await pool.connect();
+
+//   try {
+//     const {
+//       order,
+//       items
+//     } = req.body;
+
+//     // order = object
+//     // items = array of objects
+
+//     if (!order || !Array.isArray(items) || items.length === 0) {
+//       return res.status(400).json({
+//         error: 'Invalid data'
+//       });
+//     }
+
+//     await client.query('BEGIN');
+
+//     // ---------------- CREATE ORDER ----------------
+
+//     // console.log(order,'line 3075');
+    
+
+//     const orderQuery = `
+//       INSERT INTO orders (
+//         user_name,
+//         user_address,
+//         user_phone,
+//         user_email,
+//         created_from,
+//         returned
+//       )
+//       VALUES ($1, $2, $3, $4, $5, $6)
+//       RETURNING *
+//     `;
+
+//     const orderValues = [
+//       order.user_name,
+//       order.user_address,
+//       order.user_phone,
+//       order.user_email,
+//       order.created_from,
+//       order.returned
+//     ];
+
+//     const orderResult = await client.query(
+//       orderQuery,
+//       orderValues
+//     );
+
+//     const createdOrder = orderResult.rows[0];
+
+//     // ---------------- INSERT ORDER ITEMS ----------------
+
+//     for (const item of items) {
+
+//       const itemQuery = `
+//         INSERT INTO order_inventory (
+//           order_id,
+//           product_id,
+//           variant_id,
+//           size_id,
+//           quantity,
+//           price,
+//           discount
+//         )
+//         VALUES ($1, $2, $3, $4, $5, $6, $7)
+//       `;
+
+//       const itemValues = [
+//         createdOrder.id,
+//         item.product_id,
+//         item.variant_id,
+//         item.size_id,
+//         item.quantity,
+//         item.price,
+//         item.discount || 0
+//       ];
+
+//       await client.query(itemQuery, itemValues);
+
+//       // OPTIONAL STOCK UPDATE
+
+//       await client.query(
+//         `
+//         UPDATE stocks
+//         SET stock = stock - $1
+//         WHERE variant_id = $2
+//         AND size_id = $3
+//         `,
+//         [
+//           item.quantity,
+//           item.variant_id,
+//           item.size_id
+//         ]
+//       );
+//     }
+
+//     const total = items.reduce((sum, item) => {
+//       const price = Number(item.price);
+//       const discount = Number(item.discount || 0);
+
+//       const discountedPrice =
+//         price - (price * discount / 100);
+
+//       return sum + (discountedPrice * item.quantity);
+//     }, 0);
+
+//     console.log(order.user_email == '/');
+//     if(order.user_email != '/' && order.user_email != ''){
+//       await resend.emails.send({
+//         from: 'BS Shoes <orders@bsshoes.com>',
+//         to: order.user_email,
+//         subject: `Porosia #ORD100${createdOrder.id} u krye me sukses`,
+//         html: `
+//           <!DOCTYPE html>
+//             <html lang="sq">
+//             <head>
+//               <meta charset="UTF-8">
+//               <meta name="viewport" content="width=device-width,initial-scale=1">
+//               <title>Konfirmimi i porosise</title>
+//             </head>
+//             <body style="margin:0;padding:0;background:#f5f5f5;font-family:Arial,sans-serif;">
+//               <table style='border-radius:4px;'  width="100%" cellpadding="0" cellspacing="0">
+//                 <tr>
+//                   <td align="center" style="padding:40px 20px;">
+//                     <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+                      
+//                       <tr>
+//                         <td style="background:rgb(122, 48, 48);color:#fff;padding:20px;text-align:center; border-radius:8px 8px 0px 0px;">
+//                           <h1 style="margin:0;">Konfirmimi i porosise #ORD100${createdOrder.id}</h1>
+//                         </td>
+//                       </tr>
+
+//                       <tr style='color:rgb(61, 61, 61)'>
+//                         <td style="padding:30px;">
+//                           <p>Pershendetje ${order.user_name},</p>
+
+//                           <p>Faleminderit per Blerjen. Porosia u krye me sukses.</p>
+
+//                           <h3>Informacioni i prorosise</h3>
+
+//                           <table width="100%" cellpadding="10" cellspacing="0">
+//                             <tr>
+//                               <td><strong>Kodi i prorosise</strong></td>
+//                               <td>ORD100${createdOrder.id}</td>
+//                             </tr>
+
+//                             <tr>
+//                               <td><strong>Totali</strong></td>
+//                               <td>${total.toFixed(2)} Lek</td>
+//                             </tr>
+
+//                             <tr>
+//                               <td><strong>Telefon</strong></td>
+//                               <td>${order.user_phone}</td>
+//                             </tr>
+
+//                             <tr>
+//                               <td><strong>Adresa</strong></td>
+//                               <td>${order.user_address}</td>
+//                             </tr>
+//                           </table>
+
+//                           <div style="margin-top:30px;text-align:center;">
+//                             <a
+//                               href="https://maycom.click/"
+//                               style="
+//                                 background:rgb(122, 48, 48);
+//                                 color:#fff;
+//                                 text-decoration:none;
+//                                 padding:12px 24px;
+//                                 border-radius:4px;
+//                                 display:inline-block;
+//                               "
+//                             >
+//                               Shko tek faqja
+//                             </a>
+//                           </div>
+//                         </td>
+//                       </tr>
+
+//                     </table>
+//                   </td>
+//                 </tr>
+//               </table>
+//               <hr style="margin-top:30px">
+
+//               <p style="font-size:12px;color:#666;text-align:center;">
+//               BS Shoes<br>
+//               https://maycom.click<br>
+//               Kontakt: bs.shoes.al@gmail.com
+//               </p>
+//             </body>
+//             </html>
+//         `,
+//         text: `
+//           Pershendetje ${order.user_name},
+
+//           Faleminderit per blerjen.
+
+//           Porosia juaj u krye me sukses.
+
+//           Kodi: ORD100${createdOrder.id}
+//           Totali: ${total.toFixed(2)} Lek
+//           Telefon: ${order.user_phone}
+//           Adresa: ${order.user_address}
+
+//           BS Shoes
+//           Website: https://maycom.click
+//           Kontakt: bs.shoes.al@gmail.com
+          
+//           `
+//       });
+//     }
+    
+    
+
+//     await client.query('COMMIT');
+//     await updateCache();
+
+//     res.status(201).json({
+//       message: 'Order created',
+//       order: createdOrder
+//     });
+
+//   } catch (error) {
+
+//     await client.query('ROLLBACK');
+
+//     console.error(error);
+
+//     res.status(500).json({
+//       error: 'Server error'
+//     });
+
+//   } finally {
+//     client.release();
+//   }
+// });
+
+
 app.post('/orders', async (req, res) => {
   const client = await pool.connect();
 
   try {
-    const {
-      order,
-      items
-    } = req.body;
-
-    // order = object
-    // items = array of objects
+    const { order, items } = req.body;
 
     if (!order || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({
@@ -2573,10 +2811,59 @@ app.post('/orders', async (req, res) => {
 
     await client.query('BEGIN');
 
-    // ---------------- CREATE ORDER ----------------
+    // ---------------- STOCK VALIDATION ----------------
 
-    // console.log(order,'line 3075');
-    
+    for (const item of items) {
+
+      // quantity validation
+      if(item.quantity <= 0){
+        await client.query('ROLLBACK');
+
+        return res.status(400).json({
+          success:false,
+          message:'Invalid quantity'
+        });
+      }
+
+      const stockCheck = await client.query(
+      `
+      SELECT stock
+      FROM stocks
+      WHERE variant_id = $1
+      AND size_id = $2
+      FOR UPDATE
+      `,
+      [
+        item.variant_id,
+        item.size_id
+      ]);
+
+      // no stock row found
+      if(stockCheck.rows.length === 0){
+
+        await client.query('ROLLBACK');
+
+        return res.status(400).json({
+          success:false,
+          message:'Out of stock'
+        });
+      }
+
+      const currentStock = stockCheck.rows[0].stock;
+
+      // stock not enough
+      if(currentStock <= 0 || currentStock < item.quantity){
+
+        await client.query('ROLLBACK');
+
+        return res.status(400).json({
+          success:false,
+          message:'Out of stock'
+        });
+      }
+    }
+
+    // ---------------- CREATE ORDER ----------------
 
     const orderQuery = `
       INSERT INTO orders (
@@ -2587,7 +2874,7 @@ app.post('/orders', async (req, res) => {
         created_from,
         returned
       )
-      VALUES ($1, $2, $3, $4, $5, $6)
+      VALUES ($1,$2,$3,$4,$5,$6)
       RETURNING *
     `;
 
@@ -2607,24 +2894,24 @@ app.post('/orders', async (req, res) => {
 
     const createdOrder = orderResult.rows[0];
 
-    // ---------------- INSERT ORDER ITEMS ----------------
+    // ---------------- CREATE ITEMS + UPDATE STOCK ----------------
 
-    for (const item of items) {
+    for(const item of items){
 
-      const itemQuery = `
-        INSERT INTO order_inventory (
-          order_id,
-          product_id,
-          variant_id,
-          size_id,
-          quantity,
-          price,
-          discount
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
-      `;
-
-      const itemValues = [
+      await client.query(
+      `
+      INSERT INTO order_inventory (
+        order_id,
+        product_id,
+        variant_id,
+        size_id,
+        quantity,
+        price,
+        discount
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7)
+      `,
+      [
         createdOrder.id,
         item.product_id,
         item.variant_id,
@@ -2632,26 +2919,23 @@ app.post('/orders', async (req, res) => {
         item.quantity,
         item.price,
         item.discount || 0
-      ];
-
-      await client.query(itemQuery, itemValues);
-
-      // OPTIONAL STOCK UPDATE
+      ]);
 
       await client.query(
-        `
-        UPDATE stocks
-        SET stock = stock - $1
-        WHERE variant_id = $2
-        AND size_id = $3
-        `,
-        [
-          item.quantity,
-          item.variant_id,
-          item.size_id
-        ]
-      );
+      `
+      UPDATE stocks
+      SET stock = stock - $1
+      WHERE variant_id = $2
+      AND size_id = $3
+      `,
+      [
+        item.quantity,
+        item.variant_id,
+        item.size_id
+      ]);
     }
+
+    await client.query('COMMIT');
 
     const total = items.reduce((sum, item) => {
       const price = Number(item.price);
@@ -2770,31 +3054,33 @@ app.post('/orders', async (req, res) => {
           `
       });
     }
-    
-    
 
-    await client.query('COMMIT');
+
     await updateCache();
 
-    res.status(201).json({
-      message: 'Order created',
-      order: createdOrder
+    return res.status(201).json({
+      success:true,
+      message:'Order created',
+      order:createdOrder
     });
 
-  } catch (error) {
+  } catch(error){
 
     await client.query('ROLLBACK');
 
     console.error(error);
 
-    res.status(500).json({
-      error: 'Server error'
+    return res.status(500).json({
+      success:false,
+      message:'Server error'
     });
 
   } finally {
     client.release();
   }
 });
+
+
 
 
 //=================================================================================================================================

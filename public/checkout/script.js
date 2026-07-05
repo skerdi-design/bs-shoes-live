@@ -305,7 +305,10 @@ class Checkout {
     this.subtotalAmount = document.querySelector('.js-subtotal-amount');
     this.subtotalQuantity = document.querySelector('.js-submit-quantity');
 
-    this.checkboxWraper = document.querySelector('.js-checkbox-wraper')
+    this.checkboxWraper = document.querySelector('.js-checkbox-wraper');
+
+    this.warningMessage = document.querySelector('.js-warning-message');
+    this.warningTimer = null;
   }
 
   async getAuthUser () {
@@ -398,7 +401,7 @@ class Checkout {
 
       // console.log(data);
       
-      async function createOrder() {
+      const createOrder = async () => {
         const response = await fetch('/orders', {
           method: 'POST',
           headers: {
@@ -409,8 +412,8 @@ class Checkout {
         });
 
         const result = await response.json();
-        console.log(result);
-        if(result.message == 'Order created'){
+        console.log(result.success);
+        if(result.success){
           localStorage.removeItem('cart');
 
           if(!username){
@@ -418,7 +421,15 @@ class Checkout {
           }else{
             window.location.href = `/shop`;
           }
+        }else{
+          clearTimeout(this.warningTimer);
+          // show warning
+          this.warningMessage.classList.add('open');
 
+          // hide after 3 seconds
+          this.warningTimer = setTimeout(() => {
+              this.warningMessage.classList.remove('open');
+          },4000);
         }
       }
       
@@ -501,10 +512,13 @@ class Checkout {
         "/upload/f_auto,q_auto,w_130/"
       );
 
+      console.log(item);
+      
+
       child.innerHTML = `
         <div class="checkout__image-wraper">
-          <div class="checkout__number">
-            <span class="num">${item.amount}</span>
+          <div class="checkout__number ${item.sotck>0?'':'out'}">
+            <span class="num">${item.sotck>0?item.amount:'shitur'}</span>
           </div>
           <div class="img">
             <img src="${optimizedImg}" alt="${item.name}" >
