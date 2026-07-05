@@ -517,8 +517,8 @@ class Checkout {
 
       child.innerHTML = `
         <div class="checkout__image-wraper">
-          <div class="checkout__number ${item.sotck>0?'':'out'}">
-            <span class="num">${item.sotck>0?item.amount:'shitur'}</span>
+          <div class="checkout__number ${item.stock>0?'':'out'}">
+            <span class="num">${item.stock>0?item.amount:'shitur'}</span>
           </div>
           <div class="img">
             <img src="${optimizedImg}" alt="${item.name}" >
