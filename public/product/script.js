@@ -346,7 +346,6 @@ class Cart {
   }
 
   mergeData(){
-    // console.log(this.localData,this.data);
     
     this.fullData = this.data.map(product => {
 
@@ -354,12 +353,36 @@ class Cart {
 
       const match = this.localData.find(item => item.uid === uid);
 
+      let amount = match ? match.amount : 0;
+      const stock = Number(product.stock);
+
+      // =========================
+      // STOCK VALIDATION
+      // =========================
+      if (stock <= 0) {
+        amount = 0;
+      } else if (amount > stock) {
+        amount = stock;
+      }
+
       return {
         ...product,
-        amount: match ? match.amount : 0,
-        uid:uid
+        amount,
+        uid
       };
     });
+
+    // =========================
+    // CLEAN LOCAL STORAGE
+    // =========================
+    this.localData = this.fullData.map(item => ({
+      uid: item.uid,
+      variant_id: item.variant_id,
+      size_id: item.size_id,
+      amount: item.amount
+    }));
+
+    localStorage.setItem('cart', JSON.stringify(this.localData));
 
     console.log(this.fullData);
   }
@@ -399,7 +422,7 @@ class Cart {
         "/upload/",
         "/upload/f_auto,q_auto,w_120/"
       );
-
+  
       let child = document.createElement('div');
       child.className = 'cart-overlay__items__wraper';
       child.innerHTML = `

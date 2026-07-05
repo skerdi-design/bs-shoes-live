@@ -232,20 +232,45 @@ class Cart {
   }
 
   mergeData(){
-    console.log(this.localData,this.data);
-    
+    console.log(this.localData, this.data);
+
     this.fullData = this.data.map(product => {
 
       const uid = `${product.product_id}${product.variant_id}${product.size_id}`;
 
       const match = this.localData.find(item => item.uid === uid);
 
+      let amount = match ? match.amount : 0;
+
+      // ===============================
+      // STOCK VALIDATION LOGIC
+      // ===============================
+      const stock = Number(product.stock);
+
+      if (stock <= 0) {
+        amount = 0;
+      } else if (amount > stock) {
+        amount = stock;
+      }
+
       return {
         ...product,
-        amount: match ? match.amount : 0,
-        uid:uid
+        amount,
+        uid
       };
     });
+
+    // ===============================
+    // SYNC BACK TO LOCAL STORAGE
+    // ===============================
+    this.localData = this.fullData.map(item => ({
+      uid: item.uid,
+      variant_id: item.variant_id,
+      size_id: item.size_id,
+      amount: item.amount
+    }));
+
+    localStorage.setItem('cart', JSON.stringify(this.localData));
 
     console.log(this.fullData);
   }
