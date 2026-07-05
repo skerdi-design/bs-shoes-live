@@ -138,19 +138,19 @@ const pool = new Pool({
 
 export async function initDB(pool) {
   try {
-    await resetDB(pool);
+    // await resetDB(pool);
 
-    await createTables(pool);
+    // await createTables(pool);
 
-    await createIndexes(pool);
+    // await createIndexes(pool);
 
-    await seedCategories(pool);
-    await seedColors(pool);
-    await seedGender(pool);
-    await seedMaterials(pool);
-    await seedSizes(pool);
+    // await seedCategories(pool);
+    // await seedColors(pool);
+    // await seedGender(pool);
+    // await seedMaterials(pool);
+    // await seedSizes(pool);
 
-    await updateDateFunction(pool);
+    // await updateDateFunction(pool);
 
     // await getTableData(pool);
 
@@ -191,7 +191,7 @@ async function addMissingColors(pool) {
   }
 }
 
-addMissingColors(pool);
+// addMissingColors(pool);
 
 
 
