@@ -338,6 +338,8 @@ class Orders {
     this.radioButton.addEventListener('click', async (e)=>{
 
       paramsURL.set('page', '1');
+      url.search = paramsURL.toString();
+      window.history.pushState({}, '', url);
 
       if(!this.radioState){
         this.radioState = true;
