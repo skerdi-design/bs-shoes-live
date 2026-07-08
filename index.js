@@ -2948,7 +2948,7 @@ app.post('/orders', async (req, res) => {
       return sum + (discountedPrice * item.quantity);
     }, 0);
 
-    console.log(order.user_email == '/');
+    // console.log(order.user_email == '/');
     if(order.user_email != '/' && order.user_email != ''){
       await resend.emails.send({
         from: 'BS Shoes <orders@bsshoes.com>',
