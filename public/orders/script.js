@@ -337,6 +337,8 @@ class Orders {
 
     this.radioButton.addEventListener('click', async (e)=>{
 
+      paramsURL.set('page', '1');
+
       if(!this.radioState){
         this.radioState = true;
         this.radioButton.classList.add('clicked');
