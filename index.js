@@ -3661,9 +3661,18 @@ app.post('/orders/export', async (req, res) => {
       }, 0);
 
       // const allNames = order.orders.map(user => user.name).join(' ');
+      // const orderString = order.orders
+      //   .map(item => `${item.product_name} ${item.color} ${item.size}`)
+      //   .join(', ');
+
       const orderString = order.orders
-        .map(item => `${item.product_name} ${item.color} ${item.size}`)
-        .join(', ');
+      .map(item => {
+        const qty = Number(item.quantity) || 0;
+        const sizes = Array(qty).fill(item.size).join(' ');
+
+        return `${item.product_name} ${item.color} ${sizes}`;
+      })
+      .join(', ');
 
       // Column 1 → order_id
       row.getCell(1).value = `ORD100${order.id}`;
