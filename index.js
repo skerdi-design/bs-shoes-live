@@ -2813,39 +2813,38 @@ app.post('/orders', async (req, res) => {
       });
     }
 
-    let ip =
-      req.headers["x-forwarded-for"]?.split(",")[0].trim() ||
-      req.socket.remoteAddress;
+    // let ip =
+    //   req.headers["x-forwarded-for"]?.split(",")[0].trim() ||
+    //   req.socket.remoteAddress;
 
-    if (ip.startsWith("::ffff:")) {
-      ip = ip.substring(7);
-    }
+    // if (ip.startsWith("::ffff:")) {
+    //   ip = ip.substring(7);
+    // }
 
-    ip = '8.8.8.8';
 
-    if (ip !== "::1" && ip !== "127.0.0.1") {
-      try {
-        // const { data } = await axios.get(
-        //   `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
-        // );
-        console.log(process.env.IPINFO_TOKEN);
+    // if (ip !== "::1" && ip !== "127.0.0.1") {
+    //   try {
+    //     // const { data } = await axios.get(
+    //     //   `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
+    //     // );
+    //     console.log(process.env.IPINFO_TOKEN);
         
-        const { data } = await axios.get(
-          `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
-        );
+    //     const { data } = await axios.get(
+    //       `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
+    //     );
 
-        console.log(data.country);
+    //     console.log(data.country);
         
-        if (!data.country || data.country !== "AL") {
-          return res.status(400).json({
-            success: false,
-            message: "Orders are only available within Albania."
-          });
-        }
-      } catch (err) {
-        console.error("IP lookup failed:", err.response?.data || err.message);
-      }
-    }
+    //     if (!data.country || data.country !== "AL") {
+    //       return res.status(400).json({
+    //         success: false,
+    //         message: "Orders are only available within Albania."
+    //       });
+    //     }
+    //   } catch (err) {
+    //     console.error("IP lookup failed:", err.response?.data || err.message);
+    //   }
+    // }
 
     await client.query('BEGIN');
 
