@@ -2821,8 +2821,15 @@ app.post('/orders', async (req, res) => {
       ip = ip.substring(7);
     }
 
+    ip = '8.8.8.8';
+
     if (ip !== "::1" && ip !== "127.0.0.1") {
       try {
+        // const { data } = await axios.get(
+        //   `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
+        // );
+        console.log(process.env.IPINFO_TOKEN);
+        
         const { data } = await axios.get(
           `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
         );
