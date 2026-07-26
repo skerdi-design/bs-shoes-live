@@ -6,6 +6,7 @@ import { fileURLToPath } from "url";
 import pg from "pg";
 import dotenv from "dotenv";
 dotenv.config();
+import axios from "axios";
 import session from "client-sessions";
 import {v2 as cloudinary} from "cloudinary"; 
 import ExcelJS from "exceljs";
@@ -98,6 +99,8 @@ app.use(express.json({
 );
 
 app.use(cors());
+
+app.set('trust proxy', true);
 
 let User = process.env.USER;
 let host = process.env.HOST;
@@ -2808,6 +2811,33 @@ app.post('/orders', async (req, res) => {
       return res.status(400).json({
         error: 'Invalid data'
       });
+    }
+
+    let ip =
+      req.headers["x-forwarded-for"]?.split(",")[0].trim() ||
+      req.socket.remoteAddress;
+
+    if (ip.startsWith("::ffff:")) {
+      ip = ip.substring(7);
+    }
+
+    if (ip !== "::1" && ip !== "127.0.0.1") {
+      try {
+        const { data } = await axios.get(
+          `https://ipinfo.io/lite/${ip}/json?token=${process.env.IPINFO_TOKEN}`
+        );
+
+        console.log(data.country);
+        
+        if (!data.country || data.country !== "AL") {
+          return res.status(400).json({
+            success: false,
+            message: "Orders are only available within Albania."
+          });
+        }
+      } catch (err) {
+        console.error("IP lookup failed:", err.response?.data || err.message);
+      }
     }
 
     await client.query('BEGIN');

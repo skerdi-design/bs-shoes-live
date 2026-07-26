@@ -308,6 +308,7 @@ class Checkout {
     this.checkboxWraper = document.querySelector('.js-checkbox-wraper');
 
     this.warningMessage = document.querySelector('.js-warning-message');
+    this.warningMessageText = document.querySelector('.js-warning-message-text');
     this.warningTimer = null;
   }
 
@@ -422,14 +423,31 @@ class Checkout {
             window.location.href = `/shop`;
           }
         }else{
-          clearTimeout(this.warningTimer);
-          // show warning
-          this.warningMessage.classList.add('open');
 
-          // hide after 3 seconds
-          this.warningTimer = setTimeout(() => {
-              this.warningMessage.classList.remove('open');
-          },4000);
+          if(result.message == 'Orders are only available within Albania.'){
+            this.warningMessageText.innerHTML = 'Porosite pranohet vetem ne Shqiperi!';
+
+            clearTimeout(this.warningTimer);
+            // show warning
+            this.warningMessage.classList.add('open');
+
+            // hide after 3 seconds
+            this.warningTimer = setTimeout(() => {
+                this.warningMessage.classList.remove('open');
+            },4000);
+          }else{
+            this.warningMessageText.innerHTML = 'Nje nga produktet nuk ndodhet ne gjendje!'
+
+            clearTimeout(this.warningTimer);
+            // show warning
+            this.warningMessage.classList.add('open');
+
+            // hide after 3 seconds
+            this.warningTimer = setTimeout(() => {
+                this.warningMessage.classList.remove('open');
+            },4000);
+          }
+
         }
       }
       
