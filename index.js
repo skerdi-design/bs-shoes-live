@@ -169,13 +169,11 @@ export async function initDB(pool) {
 
 async function addMissingColors(pool) {
   const colors = [
-    'Coffee',
-    'Silver',
-    'Gold',
-    'Off White',
-    'Khaki',
-    'Black Shining',
-    'Beige'
+    'Pink',
+    'Wine',
+    'Camel',
+    'All Black',
+    'Burgundy'
   ];
 
   try {
@@ -194,8 +192,52 @@ async function addMissingColors(pool) {
   }
 }
 
-// addMissingColors(pool);
+export async function addMissingMaterials(pool) {
+  const materials = [
+    'Kamosh'
+  ];
 
+  try {
+    await pool.query(
+      `
+      INSERT INTO materials (material)
+      SELECT UNNEST($1::text[])
+      ON CONFLICT (material) DO NOTHING
+      `,
+      [materials]
+    );
+
+    console.log('Materials added if missing');
+  } catch (err) {
+    console.error('Error adding materials:', err);
+  }
+}
+
+export async function addMissingSizes(pool) {
+  const sizes = [
+    '46'
+  ];
+
+  try {
+    await pool.query(
+      `
+      INSERT INTO sizes (size)
+      SELECT UNNEST($1::text[])
+      ON CONFLICT (size) DO NOTHING
+      `,
+      [sizes]
+    );
+
+    console.log('Sizes added if missing');
+  } catch (err) {
+    console.error('Error adding sizes:', err);
+  }
+}
+
+
+addMissingColors(pool);
+addMissingMaterials(pool);
+addMissingSizes(pool);
 
 
 

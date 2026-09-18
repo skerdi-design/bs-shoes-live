@@ -168,7 +168,7 @@
     overflow-y: hidden;
   }
   &__menu.type--buttons &__bot-container{
-    overflow-y: hidden;
+    overflow-y: auto;
   }
   &__menu.type--price-slider &__bot-container{
     overflow-y: hidden;
@@ -221,6 +221,7 @@
     flex-direction: column;
     gap: 8px;
     // border: 1px solid red;
+    // border: 1px solid green;
     padding: 0.2rem 0 1rem 0;
   }
   &__bot-track.checked{
