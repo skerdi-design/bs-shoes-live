@@ -234,10 +234,32 @@ export async function addMissingSizes(pool) {
   }
 }
 
+export async function addMissingCategories(pool) {
+  const categories = [
+    'UGG'
+  ];
+
+  try {
+    await pool.query(
+      `
+      INSERT INTO categories (categorie)
+      SELECT UNNEST($1::text[])
+      ON CONFLICT (categorie) DO NOTHING
+      `,
+      [categories]
+    );
+
+    console.log('categories added if missing');
+  } catch (err) {
+    console.error('Error adding categories:', err);
+  }
+}
+
 
 addMissingColors(pool);
 addMissingMaterials(pool);
 addMissingSizes(pool);
+addMissingCategories(pool);
 
 
 
