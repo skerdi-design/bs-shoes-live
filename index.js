@@ -194,7 +194,7 @@ async function addMissingColors(pool) {
 
 export async function addMissingMaterials(pool) {
   const materials = [
-    'Kamosh'
+    'Imitim lekure'
   ];
 
   try {
