@@ -73,17 +73,34 @@
     background-repeat: no-repeat;
     background-size: cover;
 
-    &:nth-child(1) {
-      background-image: url('/image/home_image1.png');
+    @include bp-min(phone){
+      &:nth-child(1) {
+        background-image: url('/image/home_image1.jpeg');
+      }
+      &:nth-child(2) {
+        background-image: url('/image/home_image2.jpeg');
+      }
+      &:nth-child(3) {
+        background-image: url('/image/home_image3.jpeg');
+      }
+      &:nth-child(4) {
+        background-image: url('/image/home_image1.jpeg');
+      }
     }
-    &:nth-child(2) {
-      background-image: url('/image/home_image2.png');
-    }
-    &:nth-child(3) {
-      background-image: url('/image/home_image3.png');
-    }
-    &:nth-child(4) {
-      background-image: url('/image/home_image1.png');
+
+    @include bp-max(phone){
+      &:nth-child(1) {
+        background-image: url('/image/home_image1_phone.jpeg');
+      }
+      &:nth-child(2) {
+        background-image: url('/image/home_image2_phone.jpeg');
+      }
+      &:nth-child(3) {
+        background-image: url('/image/home_image3_phone.jpeg');
+      }
+      &:nth-child(4) {
+        background-image: url('/image/home_image1_phone.jpeg');
+      }
     }
   }
 

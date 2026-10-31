@@ -3714,17 +3714,33 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
 }
-.hero__image-holder:nth-child(1) {
-  background-image: url("/image/home_image1.png");
+@media (min-width: 769px) {
+  .hero__image-holder:nth-child(1) {
+    background-image: url("/image/home_image1.jpeg");
+  }
+  .hero__image-holder:nth-child(2) {
+    background-image: url("/image/home_image2.jpeg");
+  }
+  .hero__image-holder:nth-child(3) {
+    background-image: url("/image/home_image3.jpeg");
+  }
+  .hero__image-holder:nth-child(4) {
+    background-image: url("/image/home_image1.jpeg");
+  }
 }
-.hero__image-holder:nth-child(2) {
-  background-image: url("/image/home_image2.png");
-}
-.hero__image-holder:nth-child(3) {
-  background-image: url("/image/home_image3.png");
-}
-.hero__image-holder:nth-child(4) {
-  background-image: url("/image/home_image1.png");
+@media (max-width: 769px) {
+  .hero__image-holder:nth-child(1) {
+    background-image: url("/image/home_image1_phone.jpeg");
+  }
+  .hero__image-holder:nth-child(2) {
+    background-image: url("/image/home_image2_phone.jpeg");
+  }
+  .hero__image-holder:nth-child(3) {
+    background-image: url("/image/home_image3_phone.jpeg");
+  }
+  .hero__image-holder:nth-child(4) {
+    background-image: url("/image/home_image1_phone.jpeg");
+  }
 }
 .hero__overlay {
   width: 100%;
