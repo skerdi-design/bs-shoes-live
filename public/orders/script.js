@@ -3,10 +3,8 @@ const fileInput = document.getElementById('fileInput');
 
 const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
 
-// Open file picker on click
 dropArea.addEventListener('click', () => fileInput.click());
 
-// Highlight on drag
 dropArea.addEventListener('dragover', (e) => {
   e.preventDefault();
   dropArea.classList.add('dragover');
@@ -16,14 +14,12 @@ dropArea.addEventListener('dragleave', () => {
   dropArea.classList.remove('dragover');
 });
 
-// Handle drop
 dropArea.addEventListener('drop', (e) => {
   e.preventDefault();
   dropArea.classList.remove('dragover');
   handleFiles(e.dataTransfer.files);
 });
 
-// Handle manual selection
 fileInput.addEventListener('change', () => {
   handleFiles(fileInput.files);
 });
@@ -80,7 +76,6 @@ async function getFillerData() {
 
     let data = await response.json();
     fillerData = data;
-    // fillerData.returned = [{'kthime':true,'E re':false}]
     return data;
 
   } catch (error) {
@@ -145,7 +140,6 @@ class Orders {
         }else{
           this.filterData = await this.getDoneFilterData(e.target.getAttribute('data-value'));
         }
-        //if there are no objects ====================================================================================================================
         this.createFilters(e.target.getAttribute('data-value'),this.filterData);
         
         if (this.filterData.ids == null) {
@@ -173,10 +167,8 @@ class Orders {
       if(this.orders.length == 0) return;
 
       let response = await this.updateStatuses(this.orders,'downloaded');
-      //prepare for excel downloading ==================================================================
 
       if(!response.success) return;
-      // console.log(data);
 
       this.downloadExcel();
 
@@ -201,7 +193,6 @@ class Orders {
         if (newStatus) {
           item.data.status = newStatus;
 
-          // update class
           item.ele.classList.remove('pending', 'checked', 'scanned');
           item.ele.classList.add('downloaded');
           item.ele.querySelector('.js-status').innerHTML = 'Downloduar';
@@ -212,7 +203,6 @@ class Orders {
 
     })
 
-    // // Handle drop
     this.dropArea.addEventListener('dragenter',(e)=>{
       e.preventDefault();
     })
@@ -411,7 +401,6 @@ class Orders {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(this.orders)
-      // body: JSON.stringify({ ids })
     });
 
     const blob = await res.blob();
@@ -440,12 +429,7 @@ class Orders {
   }
 
   async downloadOrdersExel(){
-    // console.log('getting exel on orders done');
     const res = await fetch(`/orders/done/export?${paramsURL}`);
-    // let data = await res.json();
-    // console.log(data);
-
-    // return;
 
     const blob = await res.blob();
 
@@ -503,20 +487,12 @@ class Orders {
   }
 
   createFilters(type,data){
-    //if there are no objects ====================================================================================================================
     if (!data || typeof data !== 'object' || Object.keys(data).length === 0) {
       console.log('No filter data available');
       return;
     }
     
     
-    // console.log(!data || typeof data !== 'object' || Object.keys(data).length === 0);
-    
-    //if there are no objects ====================================================================================================================
-    // if (!Array.isArray(data) || data.length === 0) {
-    //   console.log('No filter data available');
-    //   return;
-    // }
     switch (type) {
       case 'names':
         if (!this.createFilter('Emri',data.names,this.filtersParent,type,this.fillerData,data)){
@@ -624,12 +600,10 @@ class Orders {
 
     filter.addEventListener('click',(e)=>{
       
-      // checking if i clicked the remove element
       if(e.target.hasAttribute('data-remove')){
         filter.remove();
         this.filterCounter--;
         this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
-        //Update Table
         this.removeFilter(engType);
       }
       
@@ -678,8 +652,6 @@ class Orders {
 
     searchInput.addEventListener('input',(e)=>{
       const regex = new RegExp(`^${e.target.value}`, "i");
-      // console.log(e.target);
-      // console.log(e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector'));
       let selector = e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector')
       
       filters.forEach(ele=>{
@@ -695,18 +667,15 @@ class Orders {
       if (e.key === "Enter") {
         selector.innerHTML = e.target.value;
         await this.getData(engType,e.target.value,fillerData,allData)
-        // this.updateTable(engType,e.target.value,fillerData,allData);
         this.buildOrders();
         drop.classList.toggle('open');
       }
     })
 
-    //if there are no objects ====================================================================================================================
     if (!data || typeof data !== 'object' || Object.keys(data).length === 0) {
       console.log('No filter data available');
       return;
     }
-    //if there are no objects ====================================================================================================================
     data.forEach(element => {
       let ele = document.createElement('div');
       ele.className= 'd-dropmenu__category';
@@ -717,7 +686,6 @@ class Orders {
         selector.innerHTML = element;
         selector.dataset.filter = element;
         await this.getData(engType,element,fillerData,allData)
-        // this.updateTable(engType,element,fillerData,allData);
         this.buildOrders();
       })
       drop.querySelector('.d-dropmenu__filter-categories').appendChild(ele);
@@ -800,82 +768,6 @@ class Orders {
 
 
 
-
-
-    //  if(name == 'colors'||name == 'sizes'){
-    //   let id = undefined;
-      
-    //   id = fillerData.colors.find(item => item.color == filter);
-    //   if(id == undefined){
-    //     id = fillerData.sizes.find(item => item.size == filter);
-    //   }
-    //   if(paramsURL.has(name)){
-    //     if(id == undefined){
-    //       id = {id:''}
-    //     }
-    //       paramsURL.set(name,id.id);
-    //       paramsURL.set('page',1)
-    //       url.search = paramsURL.toString();
-    //       window.history.pushState({}, '', url);
-    //   }else{
-    //     if(id == undefined){
-    //       id = {id:''}
-    //     }
-    //     paramsURL.append(name,id.id);
-    //     paramsURL.set('page',1)
-    //     url.search = paramsURL.toString();
-    //     window.history.pushState({}, '', url);
-    //   }
-    // } else if (name == 'dates'){
-    //   const input = filter;
-
-    //   const [day, month, year] = input.split('/');
-
-    //   // convert input → yyyy-mm-dd
-    //   const target = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-
-    //   // find matches (ignore time part)
-    //   // const result = allData.date_created.filter(d => d.slice(0, 10) === target);
-    //   const result = allData.dates.filter(
-    //     d => d.slice(0, 10) === target
-    //   );
-
-    //   // console.log(name,filter,fillerData,allData);
-      
-    //   if(paramsURL.has(name)){
-    //     paramsURL.set(name,result[0]);
-    //     paramsURL.set('page',1)
-    //     url.search = paramsURL.toString();
-    //     window.history.pushState({}, '', url);
-    //   }else{
-    //     paramsURL.append(name,result[0]);
-    //     paramsURL.set('page',1)
-    //     url.search = paramsURL.toString();
-    //     window.history.pushState({}, '', url);
-    //   }
-    // }else{
-    //   if(paramsURL.has(name)){
-    //     paramsURL.set(name,filter);
-    //     paramsURL.set('page',1)
-    //     url.search = paramsURL.toString();
-    //     window.history.pushState({}, '', url);
-    //   }else{
-    //     paramsURL.append(name,filter);
-    //     paramsURL.set('page',1)
-    //     url.search = paramsURL.toString();
-    //     window.history.pushState({}, '', url);
-    //   }
-    // }
-
-    // // fetchProducts();
-    // if(!this.radioState){
-    //   await this.fetchOrders();
-    //   // this.buildPagination();
-    // }else{
-    //   await this.fetchDoneOrders();
-    //   // this.buildPagination();
-    // }
-
   }
 
   async removeFilter(name){
@@ -924,7 +816,6 @@ class Orders {
     const res = await fetch(`/orders-inventory-done?${paramsURL}`);
     const data = await res.json();
     this.allOrders = data.orders;
-    // console.log(this.allOrders);
     
     
 
@@ -1196,7 +1087,6 @@ class Orders {
       }
       setTimeout(() => {
         this.buildOrders();
-        // this.buildPagination();
       }, 400);
     })
 
@@ -1225,7 +1115,6 @@ class Orders {
       }
       setTimeout(() => {
         this.buildOrders();
-        // this.buildPagination();
       }, 400);
     })
 
@@ -1257,7 +1146,6 @@ class Orders {
 
           setTimeout(() => {
             this.buildOrders();
-            // this.buildPagination();
           }, 400);
         }
         this.scrollDom.scrollIntoView({
@@ -1308,11 +1196,6 @@ async function getAuthUser () {
 
 let logout = document.querySelector('.logout-button');
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 logout.addEventListener('click',async (e)=>{
   const response = await fetch(`/logout`);

@@ -53,30 +53,6 @@ observer.observe(shop1);
 
 
 
-// const cartButt = document.querySelector("#navbar-cart-butt");
-// const removeMenuButt = document.querySelector('#remove-menu-butt');
-// const cartButtMobile = document.querySelector("#navbar-cart-butt-mobile");
-// const removeButt = document.querySelector("#remove-overlay-butt");
-// const overlayOption = document.querySelector("#overlay-option");
-// const overlay = document.querySelector('.overlay');
-
-// removeButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButtMobile.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// overlay.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-
 let menuOverlay = document.querySelector('.js-menu-overlay');
 let menuOverlayButt = document.querySelector(".js-menu-overlay-butt");
 let removeButt = document.querySelector(".js-remove-menu");
@@ -355,9 +331,6 @@ class Cart {
       let amount = match ? match.amount : 0;
       const stock = Number(product.stock);
 
-      // =========================
-      // STOCK VALIDATION
-      // =========================
       if (stock <= 0) {
         amount = 0;
       } else if (amount > stock) {
@@ -371,9 +344,6 @@ class Cart {
       };
     });
 
-    // =========================
-    // CLEAN LOCAL STORAGE
-    // =========================
     this.localData = this.fullData.map(item => ({
       uid: item.uid,
       variant_id: item.variant_id,
@@ -613,13 +583,6 @@ const fetchProducts = async () => {
 
 
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
-
-// shop.eventlistener();
 
 
 
@@ -634,12 +597,6 @@ const fetchProducts = async () => {
   cart.eventListener();
   cart.validateLocalStorage();
 
-  // await shop.getProducts();
-  // await fetchProducts();
-  // shop.fillerData = await getFillerData();
-  // await getFilterData();
-  // shop.buildDropdowns();
-  // shop.applyQueryFilters();
 })();
 
 
@@ -676,18 +633,4 @@ filterMenus.forEach(filter=>{
 const filerButt = document.querySelector('.sort-filter__button-wraper');
 const overlaySort = document.querySelector('.overlay__filter-sort');
 const removeFilter = document.querySelector('#remove-filter-butt');
-
-// removeFilter.addEventListener("click",(e)=>{
-//   overlaySort.classList.toggle('open');
-// })
-
-// filerButt.addEventListener("click",(e)=>{
-//   overlaySort.classList.toggle('open');
-// })
-
-
-
-
-
-
 

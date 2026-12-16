@@ -22,7 +22,6 @@ window.addEventListener('scroll', () => {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      // console.log('Element is visible!' , entry);
       removeClass(entry.target,'loading');
     }else{
       // console.log('Element is not visible!' , entry);
@@ -59,38 +58,6 @@ overlay.addEventListener('click',(e)=>{
   menuOverlay.classList.remove('open');
   overlay.classList.remove('open');
 });
-
-
-
-// const cartButt = document.querySelector("#navbar-cart-butt");
-// const removeMenuButt = document.querySelector('#remove-menu-butt');
-// const cartButtMobile = document.querySelector("#navbar-cart-butt-mobile");
-// const removeButt = document.querySelector("#remove-overlay-butt");
-// const overlayOption = document.querySelector("#overlay-option");
-// const overlay = document.querySelector('.overlay');
-
-// removeButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButt.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// cartButtMobile.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-// overlay.addEventListener('click',()=>{
-//   overlayOption.classList.toggle('open');
-//   overlay.classList.toggle('open')
-// })
-
-
-
-
-
-
 
 
 

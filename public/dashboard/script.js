@@ -297,12 +297,10 @@ class Table {
 
     filter.addEventListener('click',(e)=>{
       
-      // checking if i clicked the remove element
       if(e.target.hasAttribute('data-remove')){
         filter.remove();
         this.filterCounter--;
         this.filterNotification.querySelector('.number').innerHTML = `${this.filterCounter}`;
-        //Update Table
         this.removeFilter(engType);
       }
       
@@ -352,7 +350,6 @@ class Table {
     searchInput.addEventListener('input',(e)=>{
       const regex = new RegExp(`^${e.target.value}`, "i");
       console.log(e.target);
-      // console.log(e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector'));
       let selecotr = e.target.parentElement.parentElement.parentElement.querySelector('.d-topmenu').querySelector('.selector')
       
       filters.forEach(ele=>{
@@ -439,10 +436,8 @@ class Table {
 
       const [day, month, year] = input.split('/');
 
-      // convert input → yyyy-mm-dd
       const target = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 
-      // find matches (ignore time part)
       const result = allData.date_created.filter(d => d.slice(0, 10) === target);
 
       if(paramsURL.has(name)){
@@ -594,7 +589,6 @@ class Overlay {
   eventListeners(){
     this.nameInput.addEventListener('input',(e)=>{
       this.productInfo.name = e.target.value;
-      // console.log(this.productInfo);
       this.removeClass();
     })
     this.categorieInput.addEventListener('click',(e)=>{
@@ -614,7 +608,6 @@ class Overlay {
       this.productInfo.price = e.target.value;
       this.removeClass ()
     })
-    //event to add .00 at the end
     this.priceInput.addEventListener('blur', () => {
       let value = parseFloat(this.priceInput.value);
 
@@ -630,7 +623,6 @@ class Overlay {
       this.productInfo.discount = e.target.value;
       this.removeClass ()
     })
-    //event to add .00 at the end
     this.discountInput.addEventListener('blur', () => {
       let value = parseFloat(this.discountInput.value);
 
@@ -673,7 +665,6 @@ class Overlay {
       e.target.classList.add('selected');
       this.currentImage = {ele:e.target,index :e.target.getAttribute('data-index')};
       this.imageOverlay.querySelector('.img').src = e.target.querySelector('img').src;
-      // console.log(this.currentImage.index);
     })
 
 
@@ -710,7 +701,6 @@ class Overlay {
       }
     })
     this.imageUpload.addEventListener('change', (e) => {
-      // handleFiles(this.imageUplaod.files);
       if(this.currentVariant==undefined) return;
       this.updateImages(e.target.files);
       this.imageUpload.value = '';
@@ -733,8 +723,6 @@ class Overlay {
     })
 
     this.sliderButton.addEventListener('click', async (e)=>{
-      // console.log(this.currentVariant);
-      // console.log(this.variants[this.currentVariant.index].images);
       let permition = this.variants[this.currentVariant.index].images.every(image =>{
         try{
           new URL(image.url);
@@ -806,25 +794,12 @@ class Overlay {
 
 
     this.deleteButton.addEventListener('click',async (e)=>{
-      console.log('deleating');
-      // console.log(this.currentVariant);
-      // const response = await fetch(`/variants/${this.currentVariant.id}`, {
-      //   method: "DELETE"
-      // });
-      // const data = await response.json();
-      // if(data.success){
-      //   this.currentVariant.row.remove();
-      //   this.currentVariant = {};
-      // }
 
       if (!this.currentVariant) return;
 
       const variantIndex = this.currentVariant.index;
       const variant = this.variants[variantIndex];
 
-      // ==================================
-      // EXISTING VARIANT -> DELETE SERVER
-      // ==================================
       if (variant.variant_id) {
 
         const response = await fetch(
@@ -842,9 +817,7 @@ class Overlay {
         }
       }
 
-      // ==================================
-      // LOCAL DELETE
-      // ==================================
+
       this.variants.splice(variantIndex, 1);
       this.imageURLPlaceholder.splice(variantIndex, 1);
 
@@ -852,7 +825,6 @@ class Overlay {
 
       this.buildTable();
 
-      // select first variant if available
       if (this.rowArray.length > 0) {
         this.rowArray[0].click();
       }
@@ -889,7 +861,6 @@ class Overlay {
     this.finishButton.addEventListener('click',async (e)=>{
       
       let permition = this.addClass()
-      // this.addClass();
 
       if(!permition) return;
 
@@ -1094,7 +1065,6 @@ class Overlay {
 
 
   buildDropdowns(){
-    //add dropdown categories for d-dropdown
     fillerData.categories.forEach(categorie=>{
       let ele = document.createElement('div');
       ele.className = "d-dropmenu__category";
@@ -1149,7 +1119,6 @@ class Overlay {
       this.genderDrop.querySelector('.d-dropmenu__filter-categories').appendChild(ele);
     })
 
-    //handeling the rows and sizes 
 
     fillerData.sizes.forEach(size=>{
       let ele = document.createElement('div');
@@ -1292,7 +1261,6 @@ class Overlay {
     <div class="spacer js-head-spacer"></div>`;
     this.tableData.innerHTML = '';
 
-    //builds header =========================================================================================================================
     
     if(this.variants.length == 0){
       return;
@@ -1324,13 +1292,11 @@ class Overlay {
 
           const sizeObj = variant.sizes[sizeIndex];
 
-          // existing stock in DB
           if (sizeObj.stock_id) {
 
             console.log('removing from db');
             
 
-            // placeholder route
             fetch(`/stocks/${sizeObj.stock_id}`, {
               method: 'DELETE'
             }).catch(console.error);
@@ -1344,10 +1310,8 @@ class Overlay {
       this.headData.appendChild(ele);
     })
 
-    //builds table =========================================================================================================================
     
     this.variants.forEach((variant,indexX)=>{
-      // console.log(this.variants);
       
       let row = document.createElement('div');
       row.className = 'row'
@@ -1368,7 +1332,6 @@ class Overlay {
         const exists = this.sliderData.some(item => item.variant_id == this.currentVariant.id);
         const exists2 = this.catalogData.some(item => item.variant_id == this.currentVariant.id);
 
-        // console.log(exists)
         
         if(exists){
           this.sliderButton.classList.add('selected');
@@ -1410,14 +1373,9 @@ class Overlay {
           this.variants[indexX].sizes[indexY].stock = Number(e.target.value);
         });
 
-        // console.log(this.variants);
         row.insertBefore(col,spacer);
       })
-      // row.insertBefore(this.addSizes(variation.stock,index),spacer);
-      // })
       
-      // console.log(this.inputValues);
-      // this.rowArray.push(ele);
       this.tableData.appendChild(row);
     })
   }
@@ -1426,10 +1384,8 @@ class Overlay {
 
 
   updateImages(files){
-    // console.log(this.variants[this.currentVariant.index]);
     if(files.length == 0) return;
     const file = files[0];
-    // return;
     this.variants[this.currentVariant.index].images[this.currentImage.index].url = file;
 
     const url = URL.createObjectURL(file);
@@ -1503,7 +1459,6 @@ class Overlay {
 
 
   async openOverlayData(productOverlay,overlay,dataPromise){
-    // console.log(this.sliderData,this.catalogData);
 
     productOverlay.classList.add('open');
     overlay.classList.add('open');
@@ -1512,7 +1467,6 @@ class Overlay {
 
     let x = await dataPromise;
     let data = x.data;
-    // console.log(data);
 
     this.productInfo = data.product;
     this.variants = data.variants;
@@ -1528,7 +1482,6 @@ class Overlay {
 
     this.variants.forEach(variant=>{
       if(!Array.isArray(variant.images) || variant.images.length === 0){
-      // if(variant.images.length == 0){
         variant.images = arr;
       }
     })
@@ -1555,21 +1508,6 @@ class Overlay {
     
     this.buildTable();
 
-    // this.inputValues = {
-    //   name: x.data.product.name,
-    //   categorie: x.data.product.categorie,
-    //   material: x.data.product.material,
-    //   gender: x.data.product.gender,
-    //   price: x.data.product.price,
-    //   discount: x.data.product.discount,
-    //   inshop: x.data.product.inshop,
-    //   description: x.data.product.description,
-    //   variations: x.data.variants,
-    // }
-
-    // console.log(this.inputValues);
-    
-    // this.nameInput.value = x.data.product.name;
   }
 
 
@@ -1631,7 +1569,6 @@ async function getFillerData() {
 
 const overlay = new Overlay();
 const table = new Table();
-// table.eventListeners();
 
 
 
@@ -1672,7 +1609,6 @@ async function getAuthUser () {
   await table.initTable();
   table.fillerData = fillerData;
   table.eventListeners();
-  // table.buildTable(Products);
 
 
   overlay.eventListeners();
@@ -1701,11 +1637,6 @@ async function getFilterData (object) {
 
 let logout = document.querySelector('.logout-button');
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 logout.addEventListener('click',async (e)=>{
   const response = await fetch(`/logout`);

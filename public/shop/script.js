@@ -56,7 +56,6 @@ observer.observe(shop1);
 const cartButt = document.querySelector("#navbar-cart-butt");
 const removeMenuButt = document.querySelector('#remove-menu-butt');
 const cartButtMobile = document.querySelector("#navbar-cart-butt-mobile");
-// const removeButt = document.querySelector("#remove-overlay-butt");
 const overlayOption = document.querySelector("#overlay-option");
 const overlay = document.querySelector('.overlay');
 
@@ -80,53 +79,7 @@ overlay.addEventListener('click',(e)=>{
 
 
 
-// class Wishlist {
-//   constructor () {
-//     this.localData = [];
 
-//     this.wishlistNumber = document.querySelector('.js-wishlist-number');
-//     this.wishlistNumberMobile = document.querySelector('.js-wishlist-number-mobile');
-
-//   }
-
-//   getData () {
-//     this.localData = JSON.parse(localStorage.getItem('wishlist')) || [];
-//     this.updateNumber();
-//   }
-
-//   updateNumber () {
-//     let totalItems = this.localData.length;
-//     this.wishlistNumber.innerHTML = totalItems;
-//     this.wishlistNumberMobile.innerHTML = totalItems;
-//   }
-
-//   addWishlist (product) {
-//     let index = this.localData.findIndex(item => item.uid == product.uid);
-
-//     if(index >= 0){
-//       let array = this.localData.filter(item => item.uid != product.uid);
-//       this.localData = array;
-//       console.log(this.localData);
-//       localStorage.setItem('wishlist',JSON.stringify(this.localData));
-//       this.updateNumber();
-//       return false;
-//     }else{
-//       this.localData.push(product);
-//       console.log(this.localData);
-//       localStorage.setItem('wishlist',JSON.stringify(this.localData));
-//       this.updateNumber()
-//       return true;
-//     }
-//   }
-
-//   checkWishlist(uid){
-//     let index = this.localData.findIndex(item => item.uid == uid);
-//     if(index >= 0){
-//       return true;
-//     }
-//     return false;
-//   }
-// }
 
 class Wishlist {
   constructor () {
@@ -384,9 +337,6 @@ class Cart {
       let amount = match ? match.amount : 0;
       const stock = Number(product.stock);
 
-      // =========================
-      // STOCK VALIDATION
-      // =========================
       if (stock <= 0) {
         amount = 0;
       } else if (amount > stock) {
@@ -400,9 +350,6 @@ class Cart {
       };
     });
 
-    // =========================
-    // CLEAN LOCAL STORAGE
-    // =========================
     this.localData = this.fullData.map(item => ({
       uid: item.uid,
       variant_id: item.variant_id,
@@ -606,7 +553,6 @@ async function getFilterData(object = 'names') {
     }
 
     const data = await response.json();
-    // console.log(data);
     
     return data;
   } catch (error) {
@@ -634,7 +580,6 @@ const fetchProducts = async () => {
 
   const res = await fetch(`/inventory?${params}`);
   const data = await res.json();
-  // console.log(data);
   
   return data;
 };
@@ -1199,13 +1144,7 @@ class Shop {
     params.set('sort',value);
     params.set('page',1);
     url.search = params.toString();
-    // window.history.pushState({}, '', url);
     await this.getProducts();
-    // this.inventory = data.data;
-    // this.pagination = data.pagination;
-
-
-    // console.log(this.inventory);
   }
 
   buildFilter(){
@@ -1250,11 +1189,8 @@ class Shop {
         let removeButton = ele.querySelector('.remove');
         removeButton.addEventListener('click',(e)=>{
 
-          // this.filterArr.splice(index,1);
-          // filter.ele?.classList.remove('checked');
 
           this.filterArr.splice(index, 1);
-          // document.querySelector(`[data-uid="${filter.uid}"]`)?.classList.remove('checked');
           document.querySelectorAll(`[data-uid="${filter.uid}"]`).forEach(el => el.classList.remove('checked'));
           
           this.buildFilter();
@@ -1455,8 +1391,6 @@ class Shop {
         behavior: "smooth",
         block: "start"
       }) 
-      // const url = new URL(window.location.href);
-      // url.searchParams.set('page', this.pagination.page-1);
       url.search = params.toString();
       window.history.pushState({}, '', url);
       this.getProducts(false);
@@ -1481,8 +1415,6 @@ class Shop {
         behavior: "smooth",
         block: "start"
       })
-      // const url = new URL(window.location.href);
-      // url.searchParams.set('page', this.pagination.page+1);
       url.search = params.toString();
       window.history.pushState({}, '', url);
       this.getProducts(false);
@@ -1508,8 +1440,6 @@ class Shop {
         if(i != Number(params.get('page'))){
           params.set('page', `${i}`);
 
-          // const url = new URL(window.location.href);
-          // url.searchParams.set('page', i);
           url.search = params.toString();
           window.history.pushState({}, '', url);
           this.getProducts(false);
@@ -1554,7 +1484,6 @@ async function getAuthUser () {
 
   await wishlist.getData();
   await wishlist.fetchData();
-  // wishlist.validateLocalStorage();
 
   await cart.getData();
   await cart.mergeData();
@@ -1578,30 +1507,8 @@ async function getAuthUser () {
   }
 
   
-  // await fetchProducts();
-  
-  
-
   getAuthUser();
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 
 
@@ -1641,10 +1548,4 @@ removeFilter.addEventListener("click",(e)=>{
 filerButt.addEventListener("click",(e)=>{
   overlaySort.classList.toggle('open');
 })
-
-
-
-
-
-
 

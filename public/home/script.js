@@ -428,9 +428,6 @@ class Cart {
       let amount = match ? match.amount : 0;
       const stock = Number(product.stock);
 
-      // =========================
-      // STOCK VALIDATION
-      // =========================
       if (stock <= 0) {
         amount = 0;
       } else if (amount > stock) {
@@ -444,9 +441,6 @@ class Cart {
       };
     });
 
-    // =========================
-    // CLEAN LOCAL STORAGE
-    // =========================
     this.localData = this.fullData.map(item => ({
       uid: item.uid,
       variant_id: item.variant_id,
@@ -893,11 +887,6 @@ function updateContent(number,ele){
   }
 }
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 (async () => {
   await wishlist.getData();

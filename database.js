@@ -38,7 +38,6 @@ export async function showOrders(pool) {
   try {
     const { rows } = await pool.query(query);
 
-    // console.log(rows);
 
   } catch (error) {
     console.error('Error:', error);
@@ -324,7 +323,6 @@ export async function getTableData(pool) {
 
   try {
     const tables =  await pool.query(query);
-    // console.log(tables);
   } catch (error) {
     console.error("Error checking tables", error.message);
   }
@@ -516,7 +514,7 @@ export async function populateProducts(pool,data){
         data[2],                        // material_id
         data[3],                        // gender_id
         data[4],                        // price
-        data[5],                       // discount
+        data[5],                        // discount
         data[6],
         data[7]
       ]
@@ -601,9 +599,9 @@ export async function populateStocks(pool,data){
       [
         data[0],
 
-        data[1], data[2], // S stock
-        data[3], data[4], // M stock
-        data[5], data[6]  // L stock
+        data[1], data[2], 
+        data[3], data[4], 
+        data[5], data[6]  
       ]
     );
 

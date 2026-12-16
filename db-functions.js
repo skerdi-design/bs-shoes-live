@@ -55,27 +55,6 @@ export async function getMaterials(pool) {
   }
 }
 
-// export async function getProducts(pool) {
-//   const query = `SELECT 
-//     p.*,
-//     COALESCE(SUM(s.stock), 0) AS total_stock,
-//     COUNT(DISTINCT i.id) AS total_variants
-//     FROM products p
-//     LEFT JOIN inventory i ON i.product_id = p.id
-//     LEFT JOIN stocks s ON s.variant_id = i.id
-//     GROUP BY p.id
-//     `
-//   ;
-
-//   try {
-//     const data =  await pool.query(query);
-//     console.log(data.rows);
-    
-//     return data.rows;
-//   } catch (error) {
-//     console.error("Didn't get products", error.message);
-//   }
-// }
 
 export async function getProducts(pool,data) {
   try {
@@ -96,9 +75,6 @@ export async function getProducts(pool,data) {
     let where = [];
     let i = 1;
     
-    // -----------------------------------
-    // BASIC PRODUCT FILTERS
-    // -----------------------------------
 
     if (name) {
       where.push(`p.name ILIKE $${i++}`);
@@ -125,27 +101,17 @@ export async function getProducts(pool,data) {
       values.push(inshop);
     }
 
-    // -----------------------------------
-    // PRICE
-    // -----------------------------------
-
     if (price) {
       where.push(`p.price = $${i++}`);
       values.push(price);
     }
 
-    // -----------------------------------
-    // DISCOUNT
-    // -----------------------------------
 
     if (discount) {
       where.push(`p.discount >= $${i++}`);
       values.push(discount);
     }
 
-    // -----------------------------------
-    // DATE
-    // -----------------------------------
 
     if (date) {
       const dayStart = new Date(date);
@@ -158,9 +124,6 @@ export async function getProducts(pool,data) {
       values.push(dayStart, dayEnd);
     }
 
-    // -----------------------------------
-    // HAVING FILTERS (aggregates)
-    // -----------------------------------
 
     let having = [];
 
@@ -174,9 +137,6 @@ export async function getProducts(pool,data) {
       values.push(variation);
     }
 
-    // -----------------------------------
-    // FINAL QUERY
-    // -----------------------------------
 
     const sql = `
       SELECT
@@ -215,19 +175,11 @@ export async function getProducts(pool,data) {
     const result = await pool.query(sql, values);
 
     return result.rows;
-    // res.json({
-    //   success: true,
-    //   count: result.rows.length,
-    //   data: result.rows
-    // });
+
 
   } catch (err) {
     console.error(err);
 
-    // res.status(500).json({
-    //   success: false,
-    //   error: "Server error"
-    // });
   }
 }
 
@@ -531,24 +483,7 @@ export async function addProduct(pool, data) {
   try {
     await client.query('BEGIN');
 
-    /*
-      BODY FORMAT:
-      {
-        name,
-        categorie,
-        material,
-        gender,
-        price,
-        discount,
-        inshop,
-        description,
-        variations:[...]
-      }
-    */
-
-    // --------------------------------------------------
-    // 4. INSERT PRODUCT
-    // --------------------------------------------------
+  
     let result = await client.query(
       `
       INSERT INTO products (
@@ -578,12 +513,8 @@ export async function addProduct(pool, data) {
 
     const product_id = result.rows[0].id;
 
-    // --------------------------------------------------
-    // 5. INSERT VARIATIONS
-    // --------------------------------------------------
     for (const variation of data.variations) {
 
-      // ---------- INVENTORY ----------
       result = await client.query(
         `
         INSERT INTO inventory (
@@ -619,7 +550,6 @@ export async function addProduct(pool, data) {
 
       const variant_id = result.rows[0].id;
 
-      // ---------- SIZES / STOCK ----------
       for (const sizeItem of variation.sizes) {
 
         await client.query(
@@ -688,7 +618,6 @@ export async function getInventory(pool) {
 
   try {
     const data =  await pool.query(query);
-    // console.log(data.rows);
   } catch (error) {
     console.error("Didn't get inventory", error.message);
   }
@@ -699,14 +628,12 @@ export async function getStocks(pool) {
 
   try {
     const data =  await pool.query(query);
-    // console.log(data.rows);
   } catch (error) {
     console.error("Didn't get stocks", error.message);
   }
 }
 
 export async function deleteProduct(pool,id) {
-  // console.log(id)
    const query = `DELETE
     FROM products
     WHERE id=$1`
@@ -714,7 +641,6 @@ export async function deleteProduct(pool,id) {
 
   try {
     const data =  await pool.query(query,[id]);
-    // console.log('data removed');
   } catch (error) {
     console.error("Didn't remove data", error.message);
   }
@@ -724,193 +650,3 @@ export async function deleteProduct(pool,id) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// app.get('/inventory', async (req, res) => {
-//   try {
-//     const sql = `
-//       SELECT
-//         inv.id AS inventory_id,
-
-//         inv.product_id,
-//         p.name,
-//         p.categorie_id,
-//         p.material_id,
-//         p.gender_id,
-//         p.price,
-//         p.discount,
-//         p.description,
-//         p.inshop,
-//         p.created_at,
-//         p.updated_at,
-
-//         inv.color_id,
-//         c.color,
-
-//         inv.img1,
-//         inv.img1_id,
-//         inv.img2,
-//         inv.img2_id,
-//         inv.img3,
-//         inv.img3_id,
-
-//         COALESCE(SUM(st.stock), 0) AS total_stock,
-//         COUNT(st.id) AS total_sizes
-
-//       FROM inventory inv
-
-//       JOIN products p
-//         ON p.id = inv.product_id
-
-//       LEFT JOIN colors c
-//         ON c.id = inv.color_id
-
-//       LEFT JOIN stocks st
-//         ON st.variant_id = inv.id
-
-//       GROUP BY
-//         inv.id,
-//         inv.product_id,
-//         p.id,
-//         c.id
-
-//       ORDER BY inv.id DESC
-//     `;
-
-//     const result = await pool.query(sql);
-
-//     res.json({
-//       success: true,
-//       count: result.rows.length,
-//       data: result.rows
-//     });
-
-//   } catch (err) {
-//     console.error(err);
-
-//     res.status(500).json({
-//       success: false,
-//       error: 'Server error'
-//     });
-//   }
-// });
-
-
-// {
-//   "success": true,
-//   "count": 3,
-//   "data": [
-//     {
-//       "inventory_id": "7",
-//       "product_id": "2",
-
-//       "name": "Blue Oversized T-Shirt",
-//       "categorie_id": "2",
-//       "material_id": "1",
-//       "gender_id": "1",
-
-//       "price": "20.00",
-//       "discount": "10.00",
-//       "description": "Premium cotton oversized fit",
-//       "inshop": false,
-
-//       "created_at": "2026-04-27T21:55:50.049Z",
-//       "updated_at": "2026-04-27T21:55:50.049Z",
-
-//       "color_id": "3",
-//       "color": "Blue",
-
-//       "img1": "blue-shirt-front.jpg",
-//       "img1_id": "img_101",
-
-//       "img2": "blue-shirt-back.jpg",
-//       "img2_id": "img_102",
-
-//       "img3": "blue-shirt-side.jpg",
-//       "img3_id": "img_103",
-
-//       "total_stock": "45",
-//       "total_sizes": "3"
-//     },
-
-//     {
-//       "inventory_id": "8",
-//       "product_id": "2",
-
-//       "name": "Blue Oversized T-Shirt",
-//       "categorie_id": "2",
-//       "material_id": "1",
-//       "gender_id": "1",
-
-//       "price": "20.00",
-//       "discount": "10.00",
-//       "description": "Premium cotton oversized fit",
-//       "inshop": false,
-
-//       "created_at": "2026-04-27T21:55:50.049Z",
-//       "updated_at": "2026-04-27T21:55:50.049Z",
-
-//       "color_id": "5",
-//       "color": "Black",
-
-//       "img1": "black-shirt-front.jpg",
-//       "img1_id": "img_104",
-
-//       "img2": "black-shirt-back.jpg",
-//       "img2_id": "img_105",
-
-//       "img3": "black-shirt-side.jpg",
-//       "img3_id": "img_106",
-
-//       "total_stock": "28",
-//       "total_sizes": "2"
-//     },
-
-//     {
-//       "inventory_id": "9",
-//       "product_id": "3",
-
-//       "name": "Classic White Sneakers",
-//       "categorie_id": "1",
-//       "material_id": "3",
-//       "gender_id": "3",
-
-//       "price": "65.00",
-//       "discount": "0.00",
-//       "description": "Everyday casual sneakers",
-//       "inshop": true,
-
-//       "created_at": "2026-04-28T10:12:00.000Z",
-//       "updated_at": "2026-04-28T10:12:00.000Z",
-
-//       "color_id": "1",
-//       "color": "White",
-
-//       "img1": "white-sneaker-1.jpg",
-//       "img1_id": "img_201",
-
-//       "img2": "white-sneaker-2.jpg",
-//       "img2_id": "img_202",
-
-//       "img3": "white-sneaker-3.jpg",
-//       "img3_id": "img_203",
-
-//       "total_stock": "60",
-//       "total_sizes": "4"
-//     }
-//   ]
-// }

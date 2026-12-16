@@ -19,7 +19,6 @@ let images = document.querySelectorAll('.js-image-holder');
 
 
 sales.addEventListener('click',(e)=>{
-  // console.log(e.target.getAttribute('data-number'));
   if(e.target.hasAttribute('data-number')){
     openOverlay(e.target.getAttribute('data-number'),e.target.getAttribute('data-type'),e.target);
   }
@@ -45,8 +44,6 @@ function handleFiles(files) {
   currentFileImage = files[0];
   const blobUrl = URL.createObjectURL(currentFileImage);
   currentBlobImage = blobUrl;
-  // Example: display selected file names
-  // dropValue.querySelector('.placeholder').innerHTML = [...files].map(file => file.name).join('<br>');
 
   images.forEach(image=>{
     image.src = currentBlobImage;
@@ -89,19 +86,10 @@ dropArea.addEventListener('drop', (e) => {
 
 
 function updateImages(files){
-  // console.log(this.variants[this.currentVariant.index]);
   if(files.length == 0) return;
   const file = files[0];
-  // return;
   console.log(file);
   
-  // this.variants[this.currentVariant.index].images[this.currentImage.index].url = file;
-
-  // const url = URL.createObjectURL(file);
-  // this.imageURLPlaceholder[this.currentVariant.index][this.currentImage.index] = url;
-  
-  // this.currentImage.ele.querySelector('img').src = url;
-  // this.imageOverlay.querySelector('.img').src = url;
 }
 
 input.addEventListener('input',(e)=>{
@@ -324,11 +312,6 @@ async function getAuthUser () {
 
 let logout = document.querySelector('.logout-button');
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 logout.addEventListener('click',async (e)=>{
   const response = await fetch(`/logout`);

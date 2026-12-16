@@ -21,7 +21,6 @@ window.addEventListener('scroll', () => {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      // console.log('Element is visible!' , entry);
       removeClass(entry.target,'loading');
     }else{
       // console.log('Element is not visible!' , entry);
@@ -356,9 +355,6 @@ class Cart {
       let amount = match ? match.amount : 0;
       const stock = Number(product.stock);
 
-      // =========================
-      // STOCK VALIDATION
-      // =========================
       if (stock <= 0) {
         amount = 0;
       } else if (amount > stock) {
@@ -372,9 +368,6 @@ class Cart {
       };
     });
 
-    // =========================
-    // CLEAN LOCAL STORAGE
-    // =========================
     this.localData = this.fullData.map(item => ({
       uid: item.uid,
       variant_id: item.variant_id,
@@ -993,11 +986,6 @@ const slider = new Slider();
 
 
 
-// window.addEventListener('pageshow', (event) => {
-//   if (event.persisted) {
-//     window.location.reload();
-//   }
-// });
 
 
 
@@ -1025,7 +1013,6 @@ async function getAuthUser () {
   await wishlist.getData();
   await wishlist.fetchData();
 
-  // this.productData = {};
 
   await cart.getData();
   await cart.mergeData();
